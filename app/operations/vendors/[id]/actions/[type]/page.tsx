@@ -11,16 +11,16 @@ type ActionType = "suspend" | "activate" | "delete";
 
 const actionConfig = {
   suspend: {
-    confirmTitle: "Are you sure, you want to suspend this user?",
-    successTitle: "You've successfully suspended a user!",
+    confirmTitle: "Suspend this vendor?",
+    successTitle: "The vendor has been suspended.",
   },
   activate: {
-    confirmTitle: "Are you sure, you want to activate this user?",
-    successTitle: "The account has been activated successfully!",
+    confirmTitle: "Activate this vendor?",
+    successTitle: "The vendor account has been activated.",
   },
   delete: {
-    confirmTitle: "Are you sure, you want to delete this account?",
-    successTitle: "The account has successfully been deleted!",
+    confirmTitle: "Delete this vendor account? This cannot be undone.",
+    successTitle: "The vendor account has been deleted.",
   },
 };
 

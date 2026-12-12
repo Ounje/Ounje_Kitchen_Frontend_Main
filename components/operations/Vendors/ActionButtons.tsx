@@ -52,7 +52,7 @@ export function ActionButtons({
           )
         }
         className={`px-5 py-2.5 rounded-xl text-sm font-bold hover:opacity-90 transition-opacity ${
-          isSuspended ? "bg-[#1a3f1c] text-white" : "bg-amber-400 text-[#1a3f1c]"
+          isSuspended ? "bg-primary text-white" : "bg-amber-400 text-primary"
         }`}
       >
         {isSuspended ? "Activate Account" : "Suspend Account"}

@@ -85,7 +85,7 @@ export const superAdminService = {
   },
 
   async getSystemStats() {
-    const res = await apiClient.get(`${ENDPOINTS.SUPERADMIN.DASHBOARD}/stats`);
+    const res = await apiClient.get(ENDPOINTS.SUPERADMIN.DASHBOARD); // backend has no /dashboard/stats;
     return res;
   },
 
@@ -218,7 +218,7 @@ export const superAdminService = {
   },
 
   async overrideOrder(id: string, data: Record<string, any>) {
-    const res = await apiClient.post(ENDPOINTS.SUPERADMIN.ORDER_OVERRIDE(id), data);
+    const res = await apiClient.put(ENDPOINTS.SUPERADMIN.ORDER_OVERRIDE(id), data);
     return res;
   },
 
@@ -242,12 +242,12 @@ export const superAdminService = {
   },
 
   async assignQuery(id: string, assignedTo: string) {
-    const res = await apiClient.post(ENDPOINTS.SUPERADMIN.QUERY_ASSIGN(id), { assignedTo });
+    const res = await apiClient.put(ENDPOINTS.SUPERADMIN.QUERY_ASSIGN(id), { assignedTo });
     return res;
   },
 
   async resolveQuery(id: string, resolution: string) {
-    const res = await apiClient.post(ENDPOINTS.SUPERADMIN.QUERY_RESOLVE(id), { resolution });
+    const res = await apiClient.put(ENDPOINTS.SUPERADMIN.QUERY_RESOLVE(id), { resolution });
     return res;
   },
 

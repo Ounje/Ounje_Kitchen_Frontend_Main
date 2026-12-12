@@ -178,7 +178,7 @@ export default function MapFeatureTab({ order }: MapFeatureTabProps) {
           <span
             className={`w-2 h-2 rounded-full ${riderPos ? "bg-green-500 animate-pulse" : "bg-gray-400"}`}
           />
-          <span className="text-[10px] font-black uppercase tracking-widest text-[#1a3f1c]">
+          <span className="text-[10px] font-black uppercase tracking-widest text-primary">
             {riderPos ? "Live Tracking" : riderId ? "Waiting for rider" : "No rider assigned"}
           </span>
         </div>
@@ -197,10 +197,10 @@ function AddressCards({ order }: { order: any }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div className="p-4 bg-muted/50 rounded-xl border border-border shadow-sm">
-        <h3 className="text-[10px] font-black uppercase tracking-widest text-[#1a3f1c]/50 mb-1">
+        <h3 className="text-[10px] font-black uppercase tracking-widest text-primary/50 mb-1">
           Pickup From
         </h3>
-        <p className="font-bold text-[#1a3f1c] text-sm leading-snug">
+        <p className="font-bold text-primary text-sm leading-snug">
           {order.vendor?.address || "—"}
         </p>
       </div>

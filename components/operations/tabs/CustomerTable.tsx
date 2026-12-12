@@ -15,15 +15,15 @@ export function CustomerTable({ customers, currentPage }: CustomerTableProps) {
   return (
     <div className="bg-white rounded-xl overflow-hidden">
       <div className="overflow-x-auto">
-        <table className="w-full">
+        <table className="modern-table">
           <thead>
             <tr className="bg-green-600">
-              <th className="px-4 py-3 text-left text-white font-medium text-sm">S/N</th>
-              <th className="px-4 py-3 text-left text-white font-medium text-sm">Name</th>
-              <th className="px-4 py-3 text-left text-white font-medium text-sm">Email</th>
-              <th className="px-4 py-3 text-left text-white font-medium text-sm">Account Status</th>
-              <th className="px-4 py-3 text-left text-white font-medium text-sm">Orders</th>
-              <th className="px-4 py-3 text-left text-white font-medium text-sm">Actions</th>
+              <th className="text-left text-white text-sm">S/N</th>
+              <th className="text-left text-white text-sm">Name</th>
+              <th className="text-left text-white text-sm">Email</th>
+              <th className="text-left text-white text-sm">Account Status</th>
+              <th className="text-left text-white text-sm">Orders</th>
+              <th className="text-left text-white text-sm">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -36,37 +36,33 @@ export function CustomerTable({ customers, currentPage }: CustomerTableProps) {
                 }}
               >
                 {/* Serial Number */}
-                <td className="px-4 py-4 text-sm text-[#1a3f1c]">
-                  {(currentPage - 1) * 8 + index + 1}
-                </td>
+                <td className="text-sm text-primary">{(currentPage - 1) * 8 + index + 1}</td>
 
                 {/* Avatar + Name */}
-                <td className="px-4 py-4">
+                <td>
                   <div className="flex items-center gap-3">
                     <img
                       src={customer.avatar}
                       alt={customer.name}
                       className="w-10 h-10 rounded-full object-cover"
                     />
-                    <span className="text-sm font-medium text-[#1a3f1c]">{customer.name}</span>
+                    <span className="text-sm font-medium text-primary">{customer.name}</span>
                   </div>
                 </td>
 
                 {/* Email */}
-                <td className="px-4 py-4 text-sm text-[#1a3f1c]">{customer.email}</td>
+                <td className="text-sm text-primary">{customer.email}</td>
 
                 {/* Account Status */}
-                <td className="px-4 py-4">
+                <td>
                   <StatusBadge status={customer.accountStatus} size="sm" />
                 </td>
 
                 {/* Orders Count */}
-                <td className="px-4 py-4 text-sm font-medium text-[#1a3f1c]">
-                  {customer.totalOrders}
-                </td>
+                <td className="text-sm font-medium text-primary">{customer.totalOrders}</td>
 
                 {/* Action Buttons */}
-                <td className="px-4 py-4">
+                <td>
                   <div className="flex items-center gap-2">
                     {/* View Button - Green Circle */}
                     <Link

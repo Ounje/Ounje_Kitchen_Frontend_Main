@@ -245,7 +245,7 @@ export const vendorService = {
 
   // Alert vendor — sends a notification (PUT to warn endpoint via reviews controller)
   async alertVendor(id: string): Promise<{ message: string }> {
-    const res = await apiClient.put(ENDPOINTS.OPERATIONS.REVIEWS_WARN("vendor", id));
+    const res = await apiClient.post(ENDPOINTS.OPERATIONS.REVIEWS_WARN("vendor", id));
     return res as { message: string };
   },
 

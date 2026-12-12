@@ -28,6 +28,11 @@
   --chart-4: #66bb6a;
   --chart-5: #4caf50;
   --radius: 0.625rem;
+  /* Ounje brand extras — use these instead of hard-coded hex values */
+  --brand-yellow: #ffca3a;
+  --brand-yellow-foreground: #1a3f1c;
+  --success: #37a449;
+  --success-foreground: #ffffff;
   --sidebar: #1b4332;
   --sidebar-foreground: #ffffff;
   --sidebar-primary: #d4ef8f;
@@ -69,6 +74,10 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --color-brand-yellow: var(--brand-yellow);
+  --color-brand-yellow-foreground: var(--brand-yellow-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -247,24 +256,27 @@
 }
 
 /* ── Modern Table Utilities ──────────────────────────────────────────────── */
-.modern-table-container {
-  @apply bg-white rounded-2xl border border-gray-100 shadow-sm;
-  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.04);
-  overflow-x: auto;
-}
-.modern-table {
-  @apply w-full text-sm text-left border-collapse;
-}
-.modern-table thead th {
-  @apply px-5 py-4 font-bold text-[11px] uppercase tracking-wider text-gray-500 bg-gray-50/80 border-b border-gray-100;
-  backdrop-filter: blur(8px);
-}
-.modern-table tbody tr {
-  @apply border-b border-gray-50 hover:bg-primary/5 transition-all duration-200 cursor-default;
-}
-.modern-table tbody tr:hover td {
-  @apply text-gray-900;
-}
-.modern-table tbody td {
-  @apply px-5 py-4 align-middle transition-colors duration-200;
+/* In @layer components so per-cell utility classes can still override. */
+@layer components {
+  .modern-table-container {
+    @apply bg-white rounded-2xl border border-gray-100 shadow-sm;
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.04);
+    overflow-x: auto;
+  }
+  .modern-table {
+    @apply w-full text-sm text-left border-collapse;
+  }
+  .modern-table thead th {
+    @apply px-5 py-4 font-bold text-[11px] uppercase tracking-wider text-gray-500 bg-gray-50/80 border-b border-gray-100;
+    backdrop-filter: blur(8px);
+  }
+  .modern-table tbody tr {
+    @apply border-b border-gray-50 hover:bg-primary/5 transition-all duration-200;
+  }
+  .modern-table tbody tr:hover td {
+    @apply text-gray-900;
+  }
+  .modern-table tbody td {
+    @apply px-5 py-4 align-middle transition-colors duration-200;
+  }
 }

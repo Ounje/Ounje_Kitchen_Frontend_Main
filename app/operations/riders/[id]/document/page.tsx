@@ -15,8 +15,8 @@ export default function RiderDocumentPage() {
     return (
       <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
         <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 mx-auto mb-4 border-[#1a3f1c]" />
-          <p className="text-[#1a3f1c]">Loading document...</p>
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 mx-auto mb-4 border-primary" />
+          <p className="text-primary">Loading document...</p>
         </div>
       </div>
     );
@@ -43,27 +43,27 @@ export default function RiderDocumentPage() {
         {/* Header */}
         <div className="flex items-start justify-between mb-6">
           <div className="flex-1 min-w-0">
-            <h1 className="text-2xl sm:text-3xl font-bold text-[#1a3f1c]">Document Upload</h1>
+            <h1 className="text-2xl sm:text-3xl font-bold text-primary">Document Upload</h1>
             <div className="h-1 w-full mt-2 rounded" style={{ backgroundColor: "#1E90FF" }} />
           </div>
           <button
             onClick={() => router.back()}
             className="ml-4 w-10 h-10 rounded-full flex items-center justify-center hover:bg-white/60 transition-colors flex-shrink-0"
           >
-            <X className="w-6 h-6 text-[#1a3f1c]" />
+            <X className="w-6 h-6 text-primary" />
           </button>
         </div>
 
         {/* Document Card */}
         <div className="bg-white rounded-xl p-4 sm:p-6 w-full">
-          <h2 className="text-lg sm:text-xl font-bold mb-4 text-[#1a3f1c]">Rider&apos;s NIN</h2>
+          <h2 className="text-lg sm:text-xl font-bold mb-4 text-primary">Rider&apos;s NIN</h2>
 
           {error || !hasDoc ? (
             <div className="text-center py-12">
               <p className="text-gray-500 mb-4">No document available for this rider.</p>
               <button
                 onClick={() => router.back()}
-                className="px-6 py-2 rounded-lg text-white bg-[#1a3f1c]"
+                className="px-6 py-2 rounded-lg text-white bg-primary"
               >
                 Go Back
               </button>

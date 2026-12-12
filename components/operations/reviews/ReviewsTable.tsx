@@ -63,7 +63,7 @@ function ActionButtons({
       <button
         type="button"
         onClick={() => onOpen(id, entityType)}
-        className="flex items-center gap-1 text-[#1A3F1C] text-sm font-semibold hover:underline"
+        className="flex items-center gap-1 text-primary text-sm font-semibold hover:underline"
       >
         <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-yellow-400">
           <Star size={12} fill="white" className="text-white" />
@@ -73,7 +73,7 @@ function ActionButtons({
       <button
         type="button"
         onClick={() => onOpen(id, entityType, "mixed")}
-        className="text-[#1A3F1C] text-sm font-semibold hover:underline"
+        className="text-primary text-sm font-semibold hover:underline"
       >
         Mixed Rating
       </button>
@@ -92,13 +92,12 @@ export default function ReviewsTable({
   onPageSizeChange,
   onOpenDetail,
 }: ReviewsTableProps) {
-  const thCls =
-    "px-4 py-3 text-left text-sm font-semibold text-[#1A3F1C] bg-[#c8f0c8] first:rounded-tl-lg last:rounded-tr-lg";
+  const thCls = "text-left";
 
   return (
     <div className="border border-gray-200 rounded-xl overflow-hidden">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[600px]">
+        <table className="modern-table min-w-[600px]">
           <thead>
             <tr>
               <th className={thCls} style={{ width: 50 }}>
@@ -154,12 +153,12 @@ export default function ReviewsTable({
                 return (
                   <tr
                     key={row.id}
-                    className="border-b border-gray-100 hover:bg-[#f7fdf7] transition-colors"
+                    className="border-b border-gray-100 hover:bg-secondary/10 transition-colors"
                   >
-                    <td className="px-4 py-3 text-sm text-gray-700">{sn}</td>
+                    <td className="text-sm text-gray-700">{sn}</td>
 
                     {/* Name + photo */}
-                    <td className="px-4 py-3">
+                    <td>
                       <div className="flex items-center gap-2">
                         <div className="relative w-9 h-9 rounded-lg overflow-hidden shrink-0 bg-gray-100">
                           {row.photo ? (
@@ -182,7 +181,7 @@ export default function ReviewsTable({
 
                     {/* Type badge — only in "all" mode */}
                     {type === "all" && (
-                      <td className="px-4 py-3">
+                      <td>
                         <span
                           className={`inline-block px-2 py-0.5 rounded-full text-xs font-bold ${
                             allRow.entityType === "vendor"
@@ -196,13 +195,13 @@ export default function ReviewsTable({
                     )}
 
                     {/* Location */}
-                    <td className="px-4 py-3 text-sm text-gray-600">{location}</td>
+                    <td className="text-sm text-gray-600">{location}</td>
 
                     {/* Total Ratings */}
-                    <td className="px-4 py-3 text-sm text-gray-700">{row.totalRatings}</td>
+                    <td className="text-sm text-gray-700">{row.totalRatings}</td>
 
                     {/* Actions */}
-                    <td className="px-4 py-3">
+                    <td>
                       <ActionButtons
                         id={row.id}
                         entityType={entityType}

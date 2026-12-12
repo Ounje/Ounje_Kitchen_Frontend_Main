@@ -22,6 +22,13 @@ import { format } from "date-fns";
 import Pagination from "@/components/Pagination";
 import { toast } from "sonner";
 import { downloadCSV } from "@/lib/utils/exportCSV";
+import { StatusPill } from "@/components/shared/StatusPill";
+import {
+  ORDER_STATUS_FILTERS,
+  orderStatusMeta,
+  orderSubStatusLabel,
+  paymentStatusMeta,
+} from "@/lib/order-status";
 
 function getDateRange(period: string): { startDate: string; endDate: string } | null {
   if (period === "all") return null;
@@ -81,45 +88,6 @@ function resolveOrderImage(order: any): string {
     if (img) return img;
   }
   return order.vendor?.photo ?? "";
-}
-
-function statusBadgeColor(status: string): string {
-  const s = (status ?? "").toLowerCase();
-  if (["delivered", "completed"].includes(s)) return "text-green-700 font-bold";
-  if (["in_transit", "picked_up", "riding"].includes(s)) return "text-blue-700 font-bold";
-  if (["cancelled", "declined"].includes(s)) return "text-red-600 font-bold";
-  if (["assigned", "preparing"].includes(s)) return "text-purple-700 font-bold";
-  if (["confirming"].includes(s)) return "text-orange-600 font-bold";
-  return "text-yellow-700 font-bold";
-}
-
-function statusLabel(status: string): string {
-  const map: Record<string, string> = {
-    in_transit: "RIDING",
-    picked_up: "RIDING",
-    delivered: "DELIVERED",
-    completed: "DELIVERED",
-    cancelled: "CANCELLED",
-    declined: "CANCELLED",
-    confirming: "CONFIRMING",
-    pending: "PENDING",
-    assigned: "ASSIGNED",
-    preparing: "PREPARING",
-    riding: "RIDING",
-  };
-  return map[(status ?? "").toLowerCase()] ?? (status ?? "PENDING").toUpperCase();
-}
-
-function paymentBadgeClass(status: string): string {
-  const s = (status ?? "").toLowerCase();
-  if (s === "paid") return "bg-green-100 text-green-700 border border-green-300";
-  if (s === "refunded") return "bg-blue-100 text-blue-700 border border-blue-300";
-  return "bg-red-100 text-red-600 border border-red-300";
-}
-
-function formatSubStatus(sub: string): string {
-  if (!sub) return "—";
-  return sub.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 function formatOrderTime(dateStr: string): string {
@@ -201,7 +169,7 @@ function SkeletonCard() {
 // ── Labelled row component ────────────────────────────────────────────────────
 function InfoRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <p className="text-xs text-[#1a3f1c] flex items-center gap-1 flex-wrap">
+    <p className="text-xs text-primary flex items-center gap-1 flex-wrap">
       <span className="font-bold shrink-0">{label}:</span>
       {children}
     </p>
@@ -303,10 +271,11 @@ export default function OperationsOrdersPage() {
       const flatData = data.map((o: any) => ({
         "Order ID": o.orderNumber ?? o._id ?? "",
         Customer: resolveName(o.customer),
-        Vendor: o.vendor?.storeName ?? o.vendor?.businessName ?? o.vendor?.name ?? "—",
+        Vendor:
+          o.vendor?.storeDetails?.[0]?.storeName ?? o.vendor?.storeName ?? o.vendor?.name ?? "—",
         Rider: o.rider ? resolveName(o.rider.user ?? o.rider, "Assigned") : "Not Assigned",
-        Status: statusLabel(o.status),
-        "Sub-Status": formatSubStatus(o.subStatus),
+        Status: orderStatusMeta(o.status).label,
+        "Sub-Status": orderSubStatusLabel(o.subStatus),
         Payment: o.paymentStatus ?? "unpaid",
         "Total (NGN)": o.totalFee ?? o.total ?? o.totalPrice ?? 0,
         Date: o.createdAt ? new Date(o.createdAt).toLocaleString("en-NG") : "",
@@ -345,7 +314,7 @@ export default function OperationsOrdersPage() {
   if (!shouldRender || Reloading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] gap-3">
-        <Loader2 className="h-10 w-10 animate-spin text-[#1a3f1c]" />
+        <Loader2 className="h-10 w-10 animate-spin text-primary" />
         <p className="text-sm text-gray-400">Verifying session...</p>
       </div>
     );
@@ -374,7 +343,7 @@ export default function OperationsOrdersPage() {
         <Button
           onClick={handleExportCSV}
           disabled={exporting || loading || orders.length === 0}
-          className="bg-[#1a3f1c] text-white hover:bg-[#1a3f1c]/90 h-10 px-6 font-bold shadow-sm rounded-xl flex items-center gap-2"
+          className="bg-primary text-white hover:bg-primary/90 h-10 px-6 font-bold shadow-sm rounded-xl flex items-center gap-2"
         >
           {exporting ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -396,7 +365,7 @@ export default function OperationsOrdersPage() {
               { label: "Order Reference", key: "orderId", placeholder: "OUN-XXX-XXXX" },
             ].map((f) => (
               <div key={f.key}>
-                <Label className="text-[10px] font-black uppercase tracking-widest text-[#1a3f1c]/50 mb-1.5 block">
+                <Label className="text-[10px] font-black uppercase tracking-widest text-primary/50 mb-1.5 block">
                   {f.label}
                 </Label>
                 <Input
@@ -419,20 +388,9 @@ export default function OperationsOrdersPage() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {[
-                    "all",
-                    "pending",
-                    "confirming",
-                    "assigned",
-                    "preparing",
-                    "riding",
-                    "in_transit",
-                    "delivered",
-                    "cancelled",
-                    "declined",
-                  ].map((v) => (
-                    <SelectItem key={v} value={v}>
-                      {v === "in_transit" ? "In Transit" : v.charAt(0).toUpperCase() + v.slice(1)}
+                  {ORDER_STATUS_FILTERS.map((opt) => (
+                    <SelectItem key={opt.value} value={opt.value}>
+                      {opt.label}
                     </SelectItem>
                   ))}
                 </SelectContent>
@@ -508,7 +466,7 @@ export default function OperationsOrdersPage() {
             <Button
               onClick={handleReset}
               variant="outline"
-              className="border-border text-[#1a3f1c] h-11 px-10 font-black rounded-xl hover:bg-muted/50 transition-all"
+              className="border-border text-primary h-11 px-10 font-black rounded-xl hover:bg-muted/50 transition-all"
             >
               Reset
             </Button>
@@ -562,7 +520,7 @@ export default function OperationsOrdersPage() {
               <tr>
                 <td colSpan={10} className="p-12 text-center">
                   <p className="text-red-500 font-medium mb-3">{error}</p>
-                  <Button onClick={() => fetchOrders(1)} className="bg-[#1a3f1c] text-white gap-2">
+                  <Button onClick={() => fetchOrders(1)} className="bg-primary text-white gap-2">
                     <RefreshCw className="h-4 w-4" /> Retry
                   </Button>
                 </td>
@@ -584,7 +542,12 @@ export default function OperationsOrdersPage() {
                 const orderTime = order.createdAt ?? order.placedAt ?? "";
                 const customer = order.customer ?? {};
                 const vendor = order.vendor ?? {};
-                const vendorName = vendor.storeName ?? vendor.businessName ?? vendor.name ?? "—";
+                const vendorName =
+                  vendor.storeDetails?.[0]?.storeName ??
+                  vendor.storeName ??
+                  vendor.businessName ??
+                  vendor.name ??
+                  "—";
                 const rider = order.rider;
                 const riderLabel = rider
                   ? resolveName(rider.user ?? rider, "Assigned")
@@ -592,7 +555,7 @@ export default function OperationsOrdersPage() {
 
                 return (
                   <tr
-                    key={id || Math.random()}
+                    key={id}
                     className="cursor-pointer"
                     onClick={() => router.push(`/operations/orders/${id}`)}
                   >
@@ -601,7 +564,7 @@ export default function OperationsOrdersPage() {
                         {image ? (
                           <img src={image} alt="order" className="w-full h-full object-cover" />
                         ) : (
-                          <div className="w-full h-full bg-gradient-to-br from-[#98ef9b]/50 to-[#1a3f1c]/50" />
+                          <div className="w-full h-full bg-gradient-to-br from-secondary/50 to-primary/50" />
                         )}
                       </div>
                     </td>
@@ -614,21 +577,17 @@ export default function OperationsOrdersPage() {
                     <td className="text-xs text-gray-700 max-w-[130px] truncate">{vendorName}</td>
                     <td className="text-xs text-gray-600 whitespace-nowrap">{riderLabel}</td>
                     <td className="whitespace-nowrap">
-                      <span
-                        className={`uppercase text-[11px] font-bold ${statusBadgeColor(status)}`}
-                      >
-                        {statusLabel(status)}
-                      </span>
+                      <StatusPill tone={orderStatusMeta(status).tone}>
+                        {orderStatusMeta(status).label}
+                      </StatusPill>
                     </td>
                     <td className="text-xs text-gray-500 whitespace-nowrap">
-                      {formatSubStatus(subStatus)}
+                      {orderSubStatusLabel(subStatus)}
                     </td>
                     <td className="whitespace-nowrap">
-                      <span
-                        className={`text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full border ${paymentBadgeClass(paymentStatus)}`}
-                      >
-                        {paymentStatus}
-                      </span>
+                      <StatusPill tone={paymentStatusMeta(paymentStatus).tone} dot={false}>
+                        {paymentStatusMeta(paymentStatus).label}
+                      </StatusPill>
                     </td>
                     <td className="text-[11px] text-gray-500 whitespace-nowrap">
                       {formatOrderTime(orderTime)}
@@ -636,7 +595,7 @@ export default function OperationsOrdersPage() {
                     <td onClick={(e) => e.stopPropagation()}>
                       <Button
                         size="sm"
-                        className="bg-[#1a3f1c] hover:bg-[#164016] text-white h-8 px-4 text-xs font-bold rounded-lg"
+                        className="bg-primary hover:bg-primary/90 text-white h-8 px-4 text-xs font-bold rounded-lg"
                         onClick={(e) => {
                           e.stopPropagation();
                           router.push(`/operations/orders/${id}`);

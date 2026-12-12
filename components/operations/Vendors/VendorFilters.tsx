@@ -1,5 +1,6 @@
 "use client";
 
+import { NativeSelect } from "@/components/ui/native-select";
 import { useState } from "react";
 
 interface VendorFiltersProps {
@@ -32,7 +33,7 @@ export function VendorFilters({ onSearch, onReset }: VendorFiltersProps) {
   };
 
   const inputCls =
-    "w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#37A449]";
+    "w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-success";
   const labelCls = "block text-sm font-medium mb-1.5";
 
   return (
@@ -41,7 +42,7 @@ export function VendorFilters({ onSearch, onReset }: VendorFiltersProps) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Name */}
         <div>
-          <label className={"labelCls text-[#1a3f1c]"}>Name</label>
+          <label className={`${labelCls} text-primary`}>Name</label>
           <input
             type="text"
             value={filters.name}
@@ -54,44 +55,42 @@ export function VendorFilters({ onSearch, onReset }: VendorFiltersProps) {
 
         {/* Account Status */}
         <div>
-          <label className={"labelCls text-[#1a3f1c]"}>Account Status</label>
-          <select
+          <label className={`${labelCls} text-primary`}>Account Status</label>
+          <NativeSelect
             value={filters.accountStatus}
             onChange={(e) => handleInputChange("accountStatus", e.target.value)}
-            className={inputCls}
           >
             <option value="">Select Status</option>
             <option value="active">Active</option>
             <option value="suspended">Suspended</option>
-          </select>
+          </NativeSelect>
         </div>
 
         {/* Business Status */}
         <div>
-          <label className={"labelCls text-[#1a3f1c]"}>Business Status</label>
-          <select
+          <label className={`${labelCls} text-primary`}>Business Status</label>
+          <NativeSelect
             value={filters.businessStatus}
             onChange={(e) => handleInputChange("businessStatus", e.target.value)}
-            className={inputCls}
           >
             <option value="">Select Status</option>
             <option value="registered">Registered</option>
             <option value="unregistered">Unregistered</option>
             <option value="pending">Pending</option>
-          </select>
+          </NativeSelect>
         </div>
 
         {/* Buttons */}
         <div className="flex gap-3 items-end">
           <button
             onClick={handleSearch}
-            className="flex-1 h-[42px] px-4 text-white rounded-xl text-sm font-bold hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all duration-300 bg-gradient-to-r from-[#1a3f1c] to-[#2a5c2d]"
+            className="flex-1 h-[42px] px-4 text-white rounded-xl text-sm font-bold hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all duration-300 bg-gradient-to-r from-primary to-primary/90"
           >
             Search
           </button>
           <button
             onClick={handleReset}
-            className="flex-1 h-[42px] px-4 text-[#1a3f1c] rounded-xl text-sm font-bold border border-[#1a3f1c]/20 hover:bg-[#1a3f1c]/5 active:scale-95 transition-all duration-300 bg-white shadow-sm"
+            className="flex-1 h-[42px] px-4 text-primary rounded-xl text-sm font-bold border border-primary/20 hover:bg-primary/5 active:scale-95 transition-all duration-300 bg-white shadow-sm"
           >
             Reset
           </button>

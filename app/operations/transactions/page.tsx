@@ -302,7 +302,7 @@ export default function OperationsTransactionsPage() {
   if (!shouldRender || Reloading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] gap-3">
-        <Loader2 className="h-10 w-10 animate-spin text-[#1a3f1c]" />
+        <Loader2 className="h-10 w-10 animate-spin text-primary" />
         <p className="text-sm text-gray-400">Verifying session...</p>
       </div>
     );
@@ -321,7 +321,7 @@ export default function OperationsTransactionsPage() {
         <Button
           onClick={handleExport}
           disabled={exporting || loading || transactions.length === 0}
-          className="bg-[#1a3f1c] text-white hover:bg-[#1a3f1c]/90 h-10 px-6 font-bold rounded-xl flex items-center gap-2"
+          className="bg-primary text-white hover:bg-primary/90 h-10 px-6 font-bold rounded-xl flex items-center gap-2"
         >
           {exporting ? (
             <Loader2 className="h-4 w-4 animate-spin" />
@@ -339,7 +339,7 @@ export default function OperationsTransactionsPage() {
           label="Total Revenue"
           value={statsLoading ? "—" : fmt(stats?.totalRevenue)}
           sub={statsLoading ? "" : `${stats?.successful ?? 0} successful payments`}
-          color="bg-[#1a3f1c]"
+          color="bg-primary"
         />
         <StatCard
           icon={<CheckCircle2 className="h-5 w-5 text-white" />}
@@ -367,7 +367,7 @@ export default function OperationsTransactionsPage() {
         <CardContent className="p-4 sm:p-6 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <Label className="text-[10px] font-black uppercase tracking-widest text-[#1a3f1c]/50 mb-1.5 block">
+              <Label className="text-[10px] font-black uppercase tracking-widest text-primary/50 mb-1.5 block">
                 Search
               </Label>
               <Input
@@ -383,7 +383,7 @@ export default function OperationsTransactionsPage() {
               const key = lbl === "From" ? "dateFrom" : "dateTo";
               return (
                 <div key={lbl}>
-                  <Label className="text-[10px] font-black uppercase tracking-widest text-[#1a3f1c]/50 mb-1.5 block">
+                  <Label className="text-[10px] font-black uppercase tracking-widest text-primary/50 mb-1.5 block">
                     {lbl}
                   </Label>
                   <Popover>
@@ -423,7 +423,7 @@ export default function OperationsTransactionsPage() {
             <Button
               onClick={handleReset}
               variant="outline"
-              className="border-border text-[#1a3f1c] h-10 px-8 font-black rounded-xl"
+              className="border-border text-primary h-10 px-8 font-black rounded-xl"
             >
               Reset
             </Button>
@@ -440,8 +440,8 @@ export default function OperationsTransactionsPage() {
             onClick={() => handleTabChange(tab.value)}
             className={`px-4 py-2 rounded-xl text-sm font-bold transition-colors ${
               activeTab === tab.value
-                ? "bg-[#1a3f1c] text-white"
-                : "bg-[#98ef9b]/40 text-[#1a3f1c] hover:bg-[#98ef9b]/70"
+                ? "bg-primary text-white"
+                : "bg-secondary/40 text-primary hover:bg-secondary/70"
             }`}
           >
             {tab.label}
@@ -494,7 +494,7 @@ export default function OperationsTransactionsPage() {
                     <p className="text-red-500 font-medium mb-3">{error}</p>
                     <Button
                       onClick={() => fetchTransactions(1)}
-                      className="bg-[#1a3f1c] text-white gap-2"
+                      className="bg-primary text-white gap-2"
                     >
                       <RefreshCw className="h-4 w-4" /> Retry
                     </Button>
@@ -529,7 +529,7 @@ export default function OperationsTransactionsPage() {
                       {tx.vendorName ?? "—"}
                     </td>
                     <td className="whitespace-nowrap">
-                      <div className="text-xs font-black text-[#1a3f1c]">{fmt(tx.amount)}</div>
+                      <div className="text-xs font-black text-primary">{fmt(tx.amount)}</div>
                       {tx.deliveryFee > 0 && (
                         <div className="text-[10px] text-gray-400 font-semibold">
                           +{fmt(tx.deliveryFee)} delivery

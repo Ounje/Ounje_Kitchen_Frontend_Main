@@ -10,6 +10,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { notificationService } from "@/lib/api/services/notification.service";
 import { NotificationDetailModal } from "@/components/ui/notification-detail-modal";
+import { useConfirm } from "@/components/shared/ConfirmDialog";
 
 interface NotificationBellProps {
   className?: string;
@@ -42,6 +43,7 @@ export function NotificationBell({ className, portal }: NotificationBellProps) {
   const [activeTab, setActiveTab] = useState<BellTab>("notifications");
   const [selectedNotification, setSelectedNotification] = useState<any | null>(null);
   const queryClient = useQueryClient();
+  const confirm = useConfirm();
 
   const inboxBase = (portal && inboxRouteMap[portal]) || null;
 
@@ -118,7 +120,7 @@ export function NotificationBell({ className, portal }: NotificationBellProps) {
           sideOffset={8}
         >
           {/* Tabs header */}
-          <div className="bg-[#1A3F1C]">
+          <div className="bg-primary">
             <div className="flex">
               <button
                 type="button"
@@ -211,7 +213,7 @@ export function NotificationBell({ className, portal }: NotificationBellProps) {
               <Link
                 href={viewAllHref}
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-1 text-[11px] font-semibold text-[#1A3F1C] hover:underline"
+                className="flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline"
               >
                 <ExternalLink className="h-3 w-3" />
                 View all
@@ -225,9 +227,14 @@ export function NotificationBell({ className, portal }: NotificationBellProps) {
                 variant="ghost"
                 size="sm"
                 className="text-[10px] h-7 text-red-600 hover:text-red-700 hover:bg-red-50 gap-1 px-2"
-                onClick={(e) => {
+                onClick={async (e) => {
                   e.stopPropagation();
-                  if (confirm("Clear all notifications?")) clearMutation.mutate();
+                  const ok = await confirm({
+                    title: "Clear all notifications?",
+                    confirmText: "Clear all",
+                    destructive: true,
+                  });
+                  if (ok) clearMutation.mutate();
                 }}
                 disabled={clearMutation.isPending}
               >

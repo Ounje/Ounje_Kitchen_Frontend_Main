@@ -1,5 +1,6 @@
 "use client";
 
+import { NativeSelect } from "@/components/ui/native-select";
 import { useState, useCallback, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -96,8 +97,8 @@ export default function RewardsPage() {
       {/* Page Header */}
       <div>
         <div className="flex items-center gap-2">
-          <Gift className="w-6 h-6 text-[#1a3f1c]" />
-          <h1 className="text-2xl font-bold text-[#1a3f1c]">Rewards</h1>
+          <Gift className="w-6 h-6 text-primary" />
+          <h1 className="text-2xl font-bold text-primary">Rewards</h1>
         </div>
         <p className="text-sm text-gray-500 mt-1">
           Configure reward catalog, view redemptions, and run Lucky Order draws
@@ -115,7 +116,7 @@ export default function RewardsPage() {
               onClick={() => setTab(tab.id)}
               className={`flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 transition-colors ${
                 isActive
-                  ? "border-[#1a3f1c] text-[#1a3f1c]"
+                  ? "border-primary text-primary"
                   : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
               }`}
             >
@@ -244,7 +245,7 @@ function CatalogTab() {
           }}
         >
           <DialogTrigger asChild>
-            <Button className="bg-[#1a3f1c] hover:bg-[#1a3f1c]/90 text-white gap-2">
+            <Button className="bg-primary hover:bg-primary/90 text-white gap-2">
               <Plus className="w-4 h-4" />
               New Item
             </Button>
@@ -267,9 +268,9 @@ function CatalogTab() {
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <label className="text-sm font-medium">Category *</label>
-                  <select
+                  <NativeSelect
+                    className="w-full"
                     required
-                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
                     value={form.category}
                     onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
                   >
@@ -279,14 +280,14 @@ function CatalogTab() {
                         {c.label}
                       </option>
                     ))}
-                  </select>
+                  </NativeSelect>
                 </div>
 
                 <div className="space-y-1">
                   <label className="text-sm font-medium">Reward Type *</label>
-                  <select
+                  <NativeSelect
+                    className="w-full"
                     required
-                    className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
                     value={form.rewardType}
                     onChange={(e) => setForm((f) => ({ ...f, rewardType: e.target.value }))}
                   >
@@ -296,7 +297,7 @@ function CatalogTab() {
                         {t.label}
                       </option>
                     ))}
-                  </select>
+                  </NativeSelect>
                 </div>
               </div>
 
@@ -363,7 +364,7 @@ function CatalogTab() {
               <Button
                 type="submit"
                 disabled={isPending}
-                className="w-full bg-[#1a3f1c] hover:bg-[#1a3f1c]/90 text-white"
+                className="w-full bg-primary hover:bg-primary/90 text-white"
               >
                 {isPending ? "Saving…" : editing ? "Update Item" : "Create Item"}
               </Button>
@@ -374,16 +375,16 @@ function CatalogTab() {
 
       {/* Table */}
       <div className="rounded-xl border border-gray-200 overflow-hidden">
-        <table className="w-full text-sm">
+        <table className="modern-table">
           <thead className="bg-gray-50 text-gray-500 text-xs uppercase tracking-wide">
             <tr>
-              <th className="px-4 py-3 text-left">Label</th>
-              <th className="px-4 py-3 text-left">Category</th>
-              <th className="px-4 py-3 text-left">Type</th>
-              <th className="px-4 py-3 text-left">Trigger</th>
-              <th className="px-4 py-3 text-left">Value</th>
-              <th className="px-4 py-3 text-left">Status</th>
-              <th className="px-4 py-3 text-left">Actions</th>
+              <th className="text-left">Label</th>
+              <th className="text-left">Category</th>
+              <th className="text-left">Type</th>
+              <th className="text-left">Trigger</th>
+              <th className="text-left">Value</th>
+              <th className="text-left">Status</th>
+              <th className="text-left">Actions</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
@@ -391,7 +392,7 @@ function CatalogTab() {
               Array.from({ length: 4 }).map((_, i) => (
                 <tr key={i}>
                   {Array.from({ length: 8 }).map((_, j) => (
-                    <td key={j} className="px-4 py-3">
+                    <td key={j}>
                       <div className="h-4 bg-gray-100 rounded animate-pulse w-20" />
                     </td>
                   ))}
@@ -406,18 +407,18 @@ function CatalogTab() {
             ) : (
               items.map((item) => (
                 <tr key={item._id} className="hover:bg-gray-50 transition-colors">
-                  <td className="px-4 py-3 font-medium text-gray-900">{item.label}</td>
-                  <td className="px-4 py-3 text-gray-600 capitalize">{item.category}</td>
-                  <td className="px-4 py-3 text-gray-600 capitalize">{item.rewardType}</td>
-                  <td className="px-4 py-3 text-gray-600">
+                  <td className="font-medium text-gray-900">{item.label}</td>
+                  <td className="text-gray-600 capitalize">{item.category}</td>
+                  <td className="text-gray-600 capitalize">{item.rewardType}</td>
+                  <td className="text-gray-600">
                     {item.triggerValue != null ? `Every ${item.triggerValue}` : "—"}
                   </td>
-                  <td className="px-4 py-3 text-gray-600">
+                  <td className="text-gray-600">
                     {item.rewardType === "wallet credit"
                       ? `₦${item.walletCreditAmount?.toLocaleString()}`
                       : item.freeItemDescription || "—"}
                   </td>
-                  <td className="px-4 py-3">
+                  <td>
                     <span
                       className={`text-xs font-medium px-2 py-0.5 rounded-full ${
                         item.active ? "bg-green-100 text-green-700" : "bg-gray-100 text-gray-500"
@@ -426,11 +427,11 @@ function CatalogTab() {
                       {item.active ? "Active" : "Inactive"}
                     </span>
                   </td>
-                  <td className="px-4 py-3">
+                  <td>
                     <div className="flex items-center gap-2">
                       <button
                         onClick={() => openEdit(item)}
-                        className="text-gray-400 hover:text-[#1a3f1c] transition-colors"
+                        className="text-gray-400 hover:text-primary transition-colors"
                         title="Edit"
                       >
                         <Pencil className="w-4 h-4" />
@@ -560,16 +561,12 @@ function LedgerTab() {
       {/* Filter */}
       <div className="flex items-center gap-3">
         <div className="relative">
-          <select
-            className="appearance-none pl-3 pr-8 py-2 text-sm rounded-lg border border-gray-200 bg-white focus:outline-none focus:ring-2 focus:ring-[#1a3f1c]/20"
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-          >
+          <NativeSelect value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
             <option value="">All statuses</option>
             <option value="unlocked">Unlocked</option>
             <option value="redeemed">Redeemed</option>
             <option value="expired">Expired</option>
-          </select>
+          </NativeSelect>
           <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" />
         </div>
         <span className="text-sm text-gray-400">{pagination.total} records</span>
@@ -577,16 +574,16 @@ function LedgerTab() {
 
       {/* Table */}
       <div className="rounded-xl border border-gray-200 overflow-hidden">
-        <table className="w-full text-sm">
+        <table className="modern-table">
           <thead className="bg-gray-50 text-gray-500 text-xs uppercase tracking-wide">
             <tr>
-              <th className="px-4 py-3 text-left">Customer</th>
-              <th className="px-4 py-3 text-left">Reward</th>
-              <th className="px-4 py-3 text-left">Type</th>
-              <th className="px-4 py-3 text-left">Value</th>
-              <th className="px-4 py-3 text-left">Status</th>
-              <th className="px-4 py-3 text-left">Date</th>
-              <th className="px-4 py-3 text-left">Action</th>
+              <th className="text-left">Customer</th>
+              <th className="text-left">Reward</th>
+              <th className="text-left">Type</th>
+              <th className="text-left">Value</th>
+              <th className="text-left">Status</th>
+              <th className="text-left">Date</th>
+              <th className="text-left">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-100">
@@ -594,7 +591,7 @@ function LedgerTab() {
               Array.from({ length: 5 }).map((_, i) => (
                 <tr key={i}>
                   {Array.from({ length: 7 }).map((_, j) => (
-                    <td key={j} className="px-4 py-3">
+                    <td key={j}>
                       <div className="h-4 bg-gray-100 rounded animate-pulse w-24" />
                     </td>
                   ))}
@@ -609,34 +606,34 @@ function LedgerTab() {
             ) : (
               entries.map((entry) => (
                 <tr key={entry._id} className="hover:bg-gray-50 transition-colors">
-                  <td className="px-4 py-3">
+                  <td>
                     <div>
                       <p className="font-medium text-gray-900">{entry.customer?.name ?? "—"}</p>
                       <p className="text-xs text-gray-400">{entry.customer?.phone ?? ""}</p>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-gray-700">{entry.label}</td>
-                  <td className="px-4 py-3 text-gray-600 capitalize">{entry.rewardType}</td>
-                  <td className="px-4 py-3 text-gray-600">
+                  <td className="text-gray-700">{entry.label}</td>
+                  <td className="text-gray-600 capitalize">{entry.rewardType}</td>
+                  <td className="text-gray-600">
                     {entry.rewardType === "wallet credit"
                       ? `₦${entry.walletCreditAmount?.toLocaleString()}`
                       : "—"}
                   </td>
-                  <td className="px-4 py-3">
+                  <td>
                     <span
                       className={`text-xs font-medium px-2 py-0.5 rounded-full ${STATUS_COLORS[entry.status] ?? ""}`}
                     >
                       {entry.status}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-gray-500 text-xs">
+                  <td className="text-gray-500 text-xs">
                     {new Date(entry.createdAt).toLocaleDateString("en-NG", {
                       day: "numeric",
                       month: "short",
                       year: "numeric",
                     })}
                   </td>
-                  <td className="px-4 py-3">
+                  <td>
                     {entry.status === "unlocked" &&
                       ["free delivery", "free item", "priority delivery"].includes(
                         entry.rewardType
@@ -749,8 +746,8 @@ function LuckyOrderTab() {
         {/* Eligible pool card */}
         <div className="bg-white rounded-xl border border-gray-200 p-5">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#1a3f1c]/10 flex items-center justify-center">
-              <Users className="w-5 h-5 text-[#1a3f1c]" />
+            <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
+              <Users className="w-5 h-5 text-primary" />
             </div>
             <div>
               <p className="text-sm text-gray-500">Eligible Customers</p>
@@ -773,7 +770,7 @@ function LuckyOrderTab() {
           <Button
             onClick={runDraw}
             disabled={drawing || alreadyRanToday}
-            className="mt-4 bg-[#ffca3a] hover:bg-[#ffca3a]/90 text-[#1a3f1c] font-semibold gap-2 disabled:opacity-50"
+            className="mt-4 bg-brand-yellow hover:bg-brand-yellow/90 text-primary font-semibold gap-2 disabled:opacity-50"
           >
             <Trophy className="w-4 h-4" />
             {drawing ? "Running draw…" : alreadyRanToday ? "Draw Already Run" : "Run Today's Draw"}
@@ -783,10 +780,10 @@ function LuckyOrderTab() {
 
       {/* Today's winner */}
       {todayDraw && (
-        <div className="bg-gradient-to-r from-[#ffca3a]/20 to-[#ffca3a]/10 border border-[#ffca3a]/40 rounded-xl p-5">
+        <div className="bg-gradient-to-r from-brand-yellow/20 to-brand-yellow/10 border border-brand-yellow/40 rounded-xl p-5">
           <div className="flex items-center gap-2 mb-3">
-            <Trophy className="w-5 h-5 text-[#1a3f1c]" />
-            <h3 className="font-semibold text-[#1a3f1c]">Today&apos;s Winner</h3>
+            <Trophy className="w-5 h-5 text-primary" />
+            <h3 className="font-semibold text-primary">Today&apos;s Winner</h3>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-sm">
             <div>
@@ -815,15 +812,15 @@ function LuckyOrderTab() {
       <div>
         <h3 className="text-sm font-semibold text-gray-700 mb-3">Draw History</h3>
         <div className="rounded-xl border border-gray-200 overflow-hidden">
-          <table className="w-full text-sm">
+          <table className="modern-table">
             <thead className="bg-gray-50 text-gray-500 text-xs uppercase tracking-wide">
               <tr>
-                <th className="px-4 py-3 text-left">Date</th>
-                <th className="px-4 py-3 text-left">Winner</th>
-                <th className="px-4 py-3 text-left">Phone</th>
-                <th className="px-4 py-3 text-left">Reward</th>
-                <th className="px-4 py-3 text-left">Pool Size</th>
-                <th className="px-4 py-3 text-left">Run By</th>
+                <th className="text-left">Date</th>
+                <th className="text-left">Winner</th>
+                <th className="text-left">Phone</th>
+                <th className="text-left">Reward</th>
+                <th className="text-left">Pool Size</th>
+                <th className="text-left">Run By</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
@@ -831,7 +828,7 @@ function LuckyOrderTab() {
                 Array.from({ length: 4 }).map((_, i) => (
                   <tr key={i}>
                     {Array.from({ length: 6 }).map((_, j) => (
-                      <td key={j} className="px-4 py-3">
+                      <td key={j}>
                         <div className="h-4 bg-gray-100 rounded animate-pulse w-20" />
                       </td>
                     ))}
@@ -846,14 +843,12 @@ function LuckyOrderTab() {
               ) : (
                 history.map((draw) => (
                   <tr key={draw._id} className="hover:bg-gray-50 transition-colors">
-                    <td className="px-4 py-3 font-medium text-gray-900">{draw.date}</td>
-                    <td className="px-4 py-3 text-gray-700">{draw.winner?.name ?? "—"}</td>
-                    <td className="px-4 py-3 text-gray-500">{draw.winner?.phone ?? "—"}</td>
-                    <td className="px-4 py-3 text-gray-600">
-                      {draw.rewardCatalogItem?.label ?? "—"}
-                    </td>
-                    <td className="px-4 py-3 text-gray-600">{draw.eligiblePoolSize}</td>
-                    <td className="px-4 py-3 text-gray-500">
+                    <td className="font-medium text-gray-900">{draw.date}</td>
+                    <td className="text-gray-700">{draw.winner?.name ?? "—"}</td>
+                    <td className="text-gray-500">{draw.winner?.phone ?? "—"}</td>
+                    <td className="text-gray-600">{draw.rewardCatalogItem?.label ?? "—"}</td>
+                    <td className="text-gray-600">{draw.eligiblePoolSize}</td>
+                    <td className="text-gray-500">
                       {draw.triggeredBy
                         ? `${draw.triggeredBy.firstName} ${draw.triggeredBy.lastName}`
                         : "—"}

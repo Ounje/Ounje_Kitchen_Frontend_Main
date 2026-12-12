@@ -70,7 +70,7 @@ export default function OperationsSidebar({ isOpen, onClose }: OperationsSidebar
         className={`
           fixed lg:sticky top-0 left-0 z-50 h-screen
           w-64 flex flex-col
-          bg-[#1a3f1c]/95 backdrop-blur-xl border-r border-white/10
+          bg-primary/95 backdrop-blur-xl border-r border-white/10
           shadow-[0_0_40px_rgba(26,63,28,0.2)]
           transition-transform duration-300 ease-in-out
           lg:translate-x-0
@@ -103,13 +103,13 @@ export default function OperationsSidebar({ isOpen, onClose }: OperationsSidebar
           <div className="flex items-center gap-3">
             <Avatar className="h-10 w-10 flex-shrink-0 ring-2 ring-white/20">
               {avatarUrl && <AvatarImage src={avatarUrl} alt={fullName} className="object-cover" />}
-              <AvatarFallback className="bg-[#98ef9b] text-[#1a3f1c] font-bold text-sm">
+              <AvatarFallback className="bg-secondary text-primary font-bold text-sm">
                 {initials}
               </AvatarFallback>
             </Avatar>
             <div className="min-w-0">
               <p className="text-white font-semibold text-sm truncate">{fullName}</p>
-              <span className="inline-block mt-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#ffca3a]/20 text-[#ffca3a] px-2 py-0.5 rounded-full">
+              <span className="inline-block mt-0.5 text-[10px] font-bold uppercase tracking-wider bg-brand-yellow/20 text-brand-yellow px-2 py-0.5 rounded-full">
                 Operations
               </span>
             </div>
@@ -141,16 +141,16 @@ export default function OperationsSidebar({ isOpen, onClose }: OperationsSidebar
                       text-sm font-semibold transition-all duration-300 group overflow-hidden
                       ${
                         isActive
-                          ? "bg-gradient-to-r from-[#ffca3a]/90 to-[#ffca3a] text-[#1a3f1c] shadow-[0_4px_12px_rgba(255,202,58,0.3)] hover-lift"
+                          ? "bg-gradient-to-r from-brand-yellow/90 to-brand-yellow text-primary shadow-[0_4px_12px_rgba(255,202,58,0.3)] hover-lift"
                           : "text-white/60 hover:text-white hover:bg-white/10"
                       }
                     `}
                   >
                     {isActive && (
-                      <span className="absolute left-0 top-0 bottom-0 w-1 bg-[#1a3f1c]/30" />
+                      <span className="absolute left-0 top-0 bottom-0 w-1 bg-primary/30" />
                     )}
                     <Icon
-                      className={`h-[18px] w-[18px] flex-shrink-0 transition-transform duration-300 ${isActive ? "text-[#1a3f1c] scale-110" : "text-white/50 group-hover:text-white/80 group-hover:scale-110"}`}
+                      className={`h-[18px] w-[18px] flex-shrink-0 transition-transform duration-300 ${isActive ? "text-primary scale-110" : "text-white/50 group-hover:text-white/80 group-hover:scale-110"}`}
                     />
                     <span className="truncate tracking-wide">{item.name}</span>
                   </Link>

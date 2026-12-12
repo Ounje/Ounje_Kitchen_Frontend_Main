@@ -18,7 +18,7 @@ function StarRating({ rating }: { rating: number }) {
       {[1, 2, 3, 4, 5].map((i) => (
         <Star
           key={i}
-          className={`w-3.5 h-3.5 ${i <= Math.round(rating) ? "fill-[#ffca3a] text-[#ffca3a]" : "text-gray-200"}`}
+          className={`w-3.5 h-3.5 ${i <= Math.round(rating) ? "fill-brand-yellow text-brand-yellow" : "text-gray-200"}`}
         />
       ))}
       <span className="ml-1 text-xs text-gray-500 tabular-nums">
@@ -57,7 +57,7 @@ export function VendorDetailsHeader({ vendor }: VendorDetailsHeaderProps) {
               className="w-16 h-16 rounded-xl object-cover ring-2 ring-gray-100"
             />
           ) : (
-            <div className="w-16 h-16 rounded-xl bg-[#98ef9b]/40 flex items-center justify-center text-xl font-bold text-[#1a3f1c]">
+            <div className="w-16 h-16 rounded-xl bg-secondary/40 flex items-center justify-center text-xl font-bold text-primary">
               {(vendor.name ?? "?").charAt(0).toUpperCase()}
             </div>
           )}
@@ -106,7 +106,7 @@ export function VendorDetailsHeader({ vendor }: VendorDetailsHeaderProps) {
             type="button"
             onClick={handleAlertVendor}
             disabled={alerting}
-            className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-[#1a3f1c] text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
+            className="text-xs font-semibold px-3 py-1.5 rounded-lg bg-primary text-white hover:opacity-90 disabled:opacity-50 transition-opacity"
           >
             {alerting ? "Alerting…" : "Alert Vendor"}
           </button>

@@ -28,10 +28,19 @@ export async function subscribeToPushNotifications(): Promise<void> {
   if (typeof window === "undefined") return;
   if (!("serviceWorker" in navigator) || !("PushManager" in window)) return;
 
-  const vapidKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
-  if (!vapidKey) return;
-
   try {
+    // Prefer the build-time key; otherwise ask the backend (public endpoint), so
+    // push still works when NEXT_PUBLIC_VAPID_PUBLIC_KEY was not set at build time.
+    let vapidKey = process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY;
+    if (!vapidKey) {
+      const { apiClient } = await import("@/lib/client");
+      const res = await apiClient.get<{ publicKey?: string }>(ENDPOINTS.SHARED.PUSH_VAPID_KEY, {
+        requiresAuth: false,
+      });
+      vapidKey = res?.publicKey;
+    }
+    if (!vapidKey) return;
+
     const registration = await navigator.serviceWorker.register("/sw.js");
     await navigator.serviceWorker.ready;
 

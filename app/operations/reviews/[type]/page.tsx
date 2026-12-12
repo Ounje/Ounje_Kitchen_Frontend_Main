@@ -4,6 +4,7 @@
  * /reviews/[type]/page.tsx
  */
 
+import { toast } from "sonner";
 import { useParams } from "next/navigation";
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
@@ -56,10 +57,11 @@ export default function ReviewTypePage() {
   // ── Stats ─────────────────────────────────────────────────
   useEffect(() => {
     setStatsLoading(true);
-    operationsService.getReviewStats(type).then((s) => {
-      setStats(s);
-      setStatsLoading(false);
-    });
+    operationsService
+      .getReviewStats(type)
+      .then((s) => setStats(s))
+      .catch(() => toast.error("Couldn't load review stats. Please refresh the page."))
+      .finally(() => setStatsLoading(false));
   }, [type]);
 
   // ── Table ─────────────────────────────────────────────────
@@ -126,7 +128,7 @@ export default function ReviewTypePage() {
     <div className="px-4 sm:px-8 xl:px-14 py-6 min-h-screen bg-white">
       <Link
         href="/reviews"
-        className="inline-flex items-center gap-1.5 text-sm text-[#1A3F1C] font-semibold hover:underline mb-4"
+        className="inline-flex items-center gap-1.5 text-sm text-primary font-semibold hover:underline mb-4"
       >
         <ChevronLeft size={16} />
         Back to Reviews
@@ -134,7 +136,7 @@ export default function ReviewTypePage() {
 
       <div className="flex items-center justify-between mb-6">
         <h1 className="text-2xl font-bold text-gray-900">{capitalised} Reviews &amp; Rating</h1>
-        <span className="px-4 py-1.5 bg-[#e8f8e8] text-[#1A3F1C] text-sm font-bold rounded-full border border-[#98EF9B]">
+        <span className="px-4 py-1.5 bg-secondary/20 text-primary text-sm font-bold rounded-full border border-secondary">
           {capitalised}
         </span>
       </div>

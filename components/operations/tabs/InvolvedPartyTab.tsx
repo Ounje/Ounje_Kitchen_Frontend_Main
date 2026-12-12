@@ -19,7 +19,7 @@ export default function InvolvedPartyTab({ order, onAssignRider }: InvolvedParty
           <div className="flex items-start gap-3">
             <Avatar className="h-12 w-12 sm:h-14 sm:w-14">
               <AvatarImage src={customer.avatar} alt={customer.name} />
-              <AvatarFallback className="bg-[#98ef9b] text-[#1a3f1c] font-bold">
+              <AvatarFallback className="bg-secondary text-primary font-bold">
                 {customer.name
                   .split(" ")
                   .map((n: string) => n[0])
@@ -51,7 +51,7 @@ export default function InvolvedPartyTab({ order, onAssignRider }: InvolvedParty
           <div className="flex items-start gap-3">
             <Avatar className="h-12 w-12 sm:h-14 sm:w-14">
               <AvatarImage src={vendor.avatar} alt={vendor.name} />
-              <AvatarFallback className="bg-[#98ef9b] text-[#1a3f1c] font-bold">
+              <AvatarFallback className="bg-secondary text-primary font-bold">
                 {vendor.name
                   .split(" ")
                   .map((n: string) => n[0])
@@ -61,7 +61,7 @@ export default function InvolvedPartyTab({ order, onAssignRider }: InvolvedParty
             <div className="flex-1 min-w-0">
               <h3 className="font-bold text-sm sm:text-base">{vendor.name}</h3>
               <div className="flex items-center gap-1 mt-1">
-                <Star className="h-3 w-3 sm:h-4 sm:w-4 fill-[#ffca3a] text-[#ffca3a]" />
+                <Star className="h-3 w-3 sm:h-4 sm:w-4 fill-brand-yellow text-brand-yellow" />
                 <span className="text-xs sm:text-sm">
                   Rating: {vendor.rating} ({vendor.reviews})
                 </span>
@@ -87,7 +87,7 @@ export default function InvolvedPartyTab({ order, onAssignRider }: InvolvedParty
           <div className="flex items-start gap-3">
             <Avatar className="h-12 w-12 sm:h-14 sm:w-14">
               <AvatarImage src={rider.avatar} alt={rider.name} />
-              <AvatarFallback className="bg-[#98ef9b] text-[#1a3f1c] font-bold">
+              <AvatarFallback className="bg-secondary text-primary font-bold">
                 {rider.name
                   .split(" ")
                   .map((n: string) => n[0])
@@ -97,7 +97,7 @@ export default function InvolvedPartyTab({ order, onAssignRider }: InvolvedParty
             <div className="flex-1 min-w-0">
               <h3 className="font-bold text-sm sm:text-base">{rider.name}</h3>
               <div className="flex items-center gap-1 mt-1">
-                <Star className="h-3 w-3 sm:h-4 sm:w-4 fill-[#ffca3a] text-[#ffca3a]" />
+                <Star className="h-3 w-3 sm:h-4 sm:w-4 fill-brand-yellow text-brand-yellow" />
                 <span className="text-xs sm:text-sm">
                   Rating: {rider.rating} ({rider.reviews})
                 </span>
@@ -119,7 +119,7 @@ export default function InvolvedPartyTab({ order, onAssignRider }: InvolvedParty
         <div className="flex justify-center pt-4">
           <Button
             onClick={onAssignRider}
-            className="bg-[#1a3f1c] hover:bg-[#164016] text-white px-8 py-6 text-base font-semibold"
+            className="bg-primary hover:bg-primary/90 text-white px-8 py-6 text-base font-semibold"
           >
             Assign a Rider
           </Button>

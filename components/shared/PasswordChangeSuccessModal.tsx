@@ -32,7 +32,7 @@ export default function PasswordChangeSuccessModal({
 
         <div className="p-8 text-center space-y-6">
           <div className="flex justify-center">
-            <CheckCircle className="h-16 w-16 text-[#98ef9b]" />
+            <CheckCircle className="h-16 w-16 text-secondary" />
           </div>
 
           <div className="space-y-2">

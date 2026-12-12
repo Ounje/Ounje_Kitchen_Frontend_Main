@@ -29,7 +29,7 @@ export function RidersTableSkeleton() {
                 "Mode of Delivery",
                 "Actions",
               ].map((h) => (
-                <th key={h} className={`${thCls} text-[#1a3f1c]`}>
+                <th key={h} className={`${thCls} text-primary`}>
                   {h}
                 </th>
               ))}

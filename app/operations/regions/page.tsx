@@ -223,7 +223,7 @@ export default function RegionsPage() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-            <MapPin className="w-6 h-6 text-[#1A3F1C]" />
+            <MapPin className="w-6 h-6 text-primary" />
             Region Management
           </h1>
           <p className="text-sm text-gray-500 mt-1">
@@ -235,7 +235,7 @@ export default function RegionsPage() {
           <DialogTrigger asChild>
             <Button
               onClick={openCreate}
-              className="bg-[#1A3F1C] hover:bg-[#1A3F1C]/90 text-white gap-2"
+              className="bg-primary hover:bg-primary/90 text-white gap-2"
             >
               <Plus className="w-4 h-4" />
               New Region
@@ -255,7 +255,7 @@ export default function RegionsPage() {
                   value={form.name}
                   onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
                   placeholder="e.g. Lekki Phase 1"
-                  className="bg-gray-50 border-gray-200 focus:border-[#1A3F1C] h-9 text-sm"
+                  className="bg-gray-50 border-gray-200 focus:border-primary h-9 text-sm"
                 />
               </div>
               <div className="space-y-1">
@@ -266,7 +266,7 @@ export default function RegionsPage() {
                   value={form.description}
                   onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                   placeholder="Optional description"
-                  className="bg-gray-50 border-gray-200 focus:border-[#1A3F1C] h-9 text-sm"
+                  className="bg-gray-50 border-gray-200 focus:border-primary h-9 text-sm"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
@@ -281,7 +281,7 @@ export default function RegionsPage() {
                     step={0.01}
                     value={form.markupRate}
                     onChange={(e) => setForm((f) => ({ ...f, markupRate: Number(e.target.value) }))}
-                    className="bg-gray-50 border-gray-200 focus:border-[#1A3F1C] h-9 text-sm"
+                    className="bg-gray-50 border-gray-200 focus:border-primary h-9 text-sm"
                   />
                   <p className="text-xs text-gray-400">Current: {fmtRate(form.markupRate)}</p>
                 </div>
@@ -298,7 +298,7 @@ export default function RegionsPage() {
                     onChange={(e) =>
                       setForm((f) => ({ ...f, serviceFeeRate: Number(e.target.value) }))
                     }
-                    className="bg-gray-50 border-gray-200 focus:border-[#1A3F1C] h-9 text-sm"
+                    className="bg-gray-50 border-gray-200 focus:border-primary h-9 text-sm"
                   />
                   <p className="text-xs text-gray-400">Current: {fmtRate(form.serviceFeeRate)}</p>
                 </div>
@@ -314,7 +314,7 @@ export default function RegionsPage() {
                   type="button"
                   onClick={() => setForm((f) => ({ ...f, freeDelivery: !f.freeDelivery }))}
                   className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                    form.freeDelivery ? "bg-[#1A3F1C]" : "bg-gray-300"
+                    form.freeDelivery ? "bg-primary" : "bg-gray-300"
                   }`}
                 >
                   <span
@@ -340,7 +340,7 @@ export default function RegionsPage() {
                     onChange={(e) =>
                       setForm((f) => ({ ...f, deliveryFeeMultiplier: Number(e.target.value) }))
                     }
-                    className="bg-gray-50 border-gray-200 focus:border-[#1A3F1C] h-9 text-sm"
+                    className="bg-gray-50 border-gray-200 focus:border-primary h-9 text-sm"
                   />
                   <p className="text-xs text-gray-400">
                     {form.deliveryFeeMultiplier < 1
@@ -355,7 +355,7 @@ export default function RegionsPage() {
               <Button
                 type="submit"
                 disabled={isPending}
-                className="w-full bg-[#1A3F1C] hover:bg-[#1A3F1C]/90 text-white"
+                className="w-full bg-primary hover:bg-primary/90 text-white"
               >
                 {isPending ? "Saving…" : editing ? "Update Region" : "Create Region"}
               </Button>
@@ -417,7 +417,7 @@ export default function RegionsPage() {
                   key={region._id}
                   className={`cursor-pointer transition-colors ${
                     expandedRegion === region._id
-                      ? "bg-[#1A3F1C]/5 dark:bg-[#1A3F1C]/20"
+                      ? "bg-primary/5 dark:bg-primary/20"
                       : "hover:bg-gray-50 dark:hover:bg-gray-800"
                   }`}
                   onClick={() => {
@@ -429,7 +429,7 @@ export default function RegionsPage() {
                   <TableCell>
                     <div className="flex items-center gap-2">
                       {expandedRegion === region._id ? (
-                        <ChevronUp className="w-4 h-4 text-[#1A3F1C]" />
+                        <ChevronUp className="w-4 h-4 text-primary" />
                       ) : (
                         <ChevronDown className="w-4 h-4 text-gray-400" />
                       )}
@@ -487,7 +487,7 @@ export default function RegionsPage() {
                         type="button"
                         title="Edit region"
                         onClick={() => openEdit(region)}
-                        className="p-1.5 rounded hover:bg-gray-100 text-gray-500 hover:text-[#1A3F1C]"
+                        className="p-1.5 rounded hover:bg-gray-100 text-gray-500 hover:text-primary"
                       >
                         <Edit2 className="w-4 h-4" />
                       </button>
@@ -571,12 +571,12 @@ export default function RegionsPage() {
           const selected = regions.find((r) => r._id === expandedRegion);
           if (!selected) return null;
           return (
-            <div className="rounded-xl border border-[#1A3F1C]/20 bg-white dark:bg-gray-900 p-5 space-y-4">
+            <div className="rounded-xl border border-primary/20 bg-white dark:bg-gray-900 p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Users className="w-5 h-5 text-[#1A3F1C]" />
+                  <Users className="w-5 h-5 text-primary" />
                   <h2 className="text-base font-semibold text-gray-900 dark:text-white">
-                    Vendors in <span className="text-[#1A3F1C]">{selected.name}</span>
+                    Vendors in <span className="text-primary">{selected.name}</span>
                   </h2>
                 </div>
                 <button
@@ -599,7 +599,7 @@ export default function RegionsPage() {
                   regionDetail.vendors.map((v) => (
                     <div
                       key={v._id}
-                      className="flex items-center gap-1.5 bg-[#1A3F1C]/5 border border-[#1A3F1C]/20 rounded-full px-3 py-1.5 text-sm"
+                      className="flex items-center gap-1.5 bg-primary/5 border border-primary/20 rounded-full px-3 py-1.5 text-sm"
                     >
                       <span className="text-gray-800 dark:text-gray-200 font-medium">{v.name}</span>
                       <button
@@ -643,7 +643,7 @@ export default function RegionsPage() {
                           setVendorSearch("");
                           setVendorSearchResults([]);
                         }}
-                        className="w-full text-left px-4 py-3 text-sm font-medium hover:bg-[#1A3F1C]/5 text-gray-800 dark:text-gray-200 border-b border-gray-100 last:border-0"
+                        className="w-full text-left px-4 py-3 text-sm font-medium hover:bg-primary/5 text-gray-800 dark:text-gray-200 border-b border-gray-100 last:border-0"
                       >
                         {v.name}
                       </button>

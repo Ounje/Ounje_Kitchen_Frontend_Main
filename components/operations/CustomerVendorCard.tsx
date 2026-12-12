@@ -32,9 +32,9 @@ export function CustomerVendorCard({ vendor, loading = false }: CustomerVendorCa
   }
 
   return (
-    <div className="glass-card hover-lift rounded-2xl p-5 sm:p-7 mb-6 w-full flex flex-col sm:flex-row items-start sm:items-center gap-5 bg-gradient-to-br from-[#1a3f1c] to-[#2a5c2d] border border-white/10 shadow-[0_8px_30px_rgb(26,63,28,0.15)] relative overflow-hidden group">
+    <div className="glass-card hover-lift rounded-2xl p-5 sm:p-7 mb-6 w-full flex flex-col sm:flex-row items-start sm:items-center gap-5 bg-gradient-to-br from-primary to-primary/90 border border-white/10 shadow-[0_8px_30px_rgb(26,63,28,0.15)] relative overflow-hidden group">
       {/* Decorative background accent */}
-      <div className="absolute -right-20 -top-20 w-64 h-64 bg-[#ffca3a] rounded-full mix-blend-overlay filter blur-3xl opacity-20 group-hover:opacity-30 transition-opacity duration-500" />
+      <div className="absolute -right-20 -top-20 w-64 h-64 bg-brand-yellow rounded-full mix-blend-overlay filter blur-3xl opacity-20 group-hover:opacity-30 transition-opacity duration-500" />
       {/* Vendor Photo */}
       <div className="flex-shrink-0">
         <img
@@ -51,7 +51,7 @@ export function CustomerVendorCard({ vendor, loading = false }: CustomerVendorCa
         </p>
         <h3 className="text-xl sm:text-2xl font-black text-white mb-2">{vendor.name}</h3>
         <div className="flex items-center gap-2 mb-1.5">
-          <Star className="w-4 h-4 text-[#FFCA3A] fill-[#FFCA3A] flex-shrink-0" />
+          <Star className="w-4 h-4 text-brand-yellow fill-brand-yellow flex-shrink-0" />
           <span className="text-white text-sm">
             {vendor.rating} ({vendor.ratingCount})
           </span>
@@ -64,10 +64,10 @@ export function CustomerVendorCard({ vendor, loading = false }: CustomerVendorCa
 
       {/* Orders Count Badge */}
       <div className="bg-white/95 backdrop-blur-sm rounded-xl px-5 sm:px-8 py-4 sm:py-5 text-center flex-shrink-0 self-start sm:self-center shadow-lg border border-white/20 group-hover:scale-105 transition-transform duration-500 z-10">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#1a3f1c]/70 mb-1">
+        <p className="text-xs font-bold uppercase tracking-widest text-primary/70 mb-1">
           Orders Here
         </p>
-        <p className="text-4xl sm:text-5xl font-black text-[#1a3f1c]">{vendor.ordersCount}</p>
+        <p className="text-4xl sm:text-5xl font-black text-primary">{vendor.ordersCount}</p>
       </div>
     </div>
   );

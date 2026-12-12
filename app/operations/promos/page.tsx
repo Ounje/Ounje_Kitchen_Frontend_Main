@@ -1,5 +1,6 @@
 "use client";
 
+import { NativeSelect } from "@/components/ui/native-select";
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { promoService } from "@/lib/api/services/promo.service";
@@ -16,6 +17,7 @@ import {
 import { toast } from "sonner";
 import { Tag, Plus, Trash2, ToggleLeft, ToggleRight, Clock, Calendar, Edit2 } from "lucide-react";
 import Pagination from "@/components/Pagination";
+import { useConfirm } from "@/components/shared/ConfirmDialog";
 
 const STATUS_CONFIG: Record<string, { label: string; className: string }> = {
   active: { label: "Active", className: "bg-green-100 text-green-700" },
@@ -26,6 +28,7 @@ const STATUS_CONFIG: Record<string, { label: string; className: string }> = {
 
 export default function PromosPage() {
   const queryClient = useQueryClient();
+  const confirm = useConfirm();
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [selectedPromo, setSelectedPromo] = useState<any | null>(null);
   const [page, setPage] = useState(1);
@@ -167,7 +170,7 @@ export default function PromosPage() {
     setFormData((prev: any) => ({ ...prev, [field]: value }));
   };
 
-  const inputCls = "bg-gray-50 border-gray-200 focus:border-[#1A3F1C] h-9 text-sm";
+  const inputCls = "bg-gray-50 border-gray-200 focus:border-primary h-9 text-sm";
   const labelCls = "text-xs font-semibold text-gray-600 uppercase tracking-wide";
 
   return (
@@ -175,25 +178,22 @@ export default function PromosPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#1A3F1C]">Promo Codes</h1>
+          <h1 className="text-2xl font-bold text-primary">Promo Codes</h1>
           <p className="text-sm text-gray-500 mt-0.5">
             Create and manage discount codes (require Admin approval)
           </p>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
           <DialogTrigger asChild>
-            <Button
-              onClick={openCreate}
-              className="bg-[#1A3F1C] hover:bg-[#1A3F1C]/90 gap-2 shadow-sm"
-            >
+            <Button onClick={openCreate} className="bg-primary hover:bg-primary/90 gap-2 shadow-sm">
               <Plus className="w-4 h-4" /> Create Promo
             </Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-[500px] bg-white rounded-xl shadow-2xl">
             <DialogHeader>
               <div className="flex items-center gap-2">
-                <Tag className="w-5 h-5 text-[#1A3F1C]" />
-                <DialogTitle className="text-[#1A3F1C]">
+                <Tag className="w-5 h-5 text-primary" />
+                <DialogTitle className="text-primary">
                   {selectedPromo ? "Edit Promo Code" : "Create New Promo Code"}
                 </DialogTitle>
               </div>
@@ -281,17 +281,17 @@ export default function PromosPage() {
                   <Label htmlFor="type" className={labelCls}>
                     Discount Type
                   </Label>
-                  <select
+                  <NativeSelect
                     id="type"
                     name="type"
                     required
                     value={formData.type}
                     onChange={(e) => handleInputChange("type", e.target.value)}
-                    className="h-9 w-full rounded-lg border border-gray-200 bg-gray-50 px-3 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#1A3F1C]/30 focus:border-[#1A3F1C] transition"
+                    className="w-full"
                   >
                     <option value="percentage">Percentage (%)</option>
                     <option value="fixed_amount">Fixed Amount (₦)</option>
-                  </select>
+                  </NativeSelect>
                 </div>
                 <div className="grid gap-1.5">
                   <Label htmlFor="value" className={labelCls}>
@@ -363,17 +363,17 @@ export default function PromosPage() {
                   <Label htmlFor="applicableTo" className={labelCls}>
                     Applicable To
                   </Label>
-                  <select
+                  <NativeSelect
                     id="applicableTo"
                     name="applicableTo"
                     required
                     value={formData.applicableTo}
                     onChange={(e) => handleInputChange("applicableTo", e.target.value)}
-                    className="h-9 w-full rounded-lg border border-gray-200 bg-gray-50 px-3 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#1A3F1C]/30 focus:border-[#1A3F1C] transition"
+                    className="w-full"
                   >
                     <option value="all">Entire Order</option>
                     <option value="combo">Combo Meals Only</option>
-                  </select>
+                  </NativeSelect>
                 </div>
               </div>
 
@@ -396,7 +396,7 @@ export default function PromosPage() {
               <Button
                 type="submit"
                 disabled={createMutation.isPending || updateMutation.isPending}
-                className="w-full bg-[#1A3F1C] hover:bg-[#1A3F1C]/90 gap-2"
+                className="w-full bg-primary hover:bg-primary/90 gap-2"
               >
                 <Tag className="w-4 h-4" />
                 {selectedPromo
@@ -428,36 +428,18 @@ export default function PromosPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="modern-table">
               <thead>
-                <tr className="bg-gray-50 border-b border-gray-100">
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                    Code
-                  </th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                    Event
-                  </th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                    Discount
-                  </th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                    Min Order
-                  </th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                    Valid Until
-                  </th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                    Usage
-                  </th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                    Uses
-                  </th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                    Status
-                  </th>
-                  <th className="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                    Actions
-                  </th>
+                <tr>
+                  <th className="text-left">Code</th>
+                  <th className="text-left">Event</th>
+                  <th className="text-left">Discount</th>
+                  <th className="text-left">Min Order</th>
+                  <th className="text-left">Valid Until</th>
+                  <th className="text-left">Usage</th>
+                  <th className="text-left">Uses</th>
+                  <th className="text-left">Status</th>
+                  <th className="text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
@@ -469,25 +451,23 @@ export default function PromosPage() {
                       key={promo.id || promo._id}
                       className="hover:bg-gray-50/80 transition-colors"
                     >
-                      <td className="px-4 py-3.5">
-                        <span className="font-mono font-bold text-[#1A3F1C] bg-[#1A3F1C]/5 px-2 py-0.5 rounded text-xs tracking-wider">
+                      <td>
+                        <span className="font-mono font-bold text-primary bg-primary/5 px-2 py-0.5 rounded text-xs tracking-wider">
                           {promo.code}
                         </span>
                       </td>
-                      <td className="px-4 py-3.5 text-gray-600 text-xs">
-                        {promo.eventName || "—"}
-                      </td>
-                      <td className="px-4 py-3.5 font-semibold text-gray-800">
+                      <td className="text-gray-600 text-xs">{promo.eventName || "—"}</td>
+                      <td className="font-semibold text-gray-800">
                         {promo.type === "percentage" ? `${promo.value}%` : `₦${promo.value}`}
                         <span className="text-xs text-gray-400 font-normal ml-1 capitalize">
                           ({promo.type})
                         </span>
-                        <div className="text-[10px] text-[#1A3F1C] font-normal uppercase">
+                        <div className="text-[10px] text-primary font-normal uppercase">
                           Applies to: {promo.applicableTo || "all"}
                         </div>
                       </td>
-                      <td className="px-4 py-3.5 text-gray-600 text-xs">₦{promo.minOrderValue}</td>
-                      <td className="px-4 py-3.5 text-gray-500 text-xs whitespace-nowrap">
+                      <td className="text-gray-600 text-xs">₦{promo.minOrderValue}</td>
+                      <td className="text-gray-500 text-xs whitespace-nowrap">
                         {promo.validUntil ? (
                           <span className="flex items-center gap-1">
                             <Calendar className="w-3 h-3" />
@@ -497,22 +477,22 @@ export default function PromosPage() {
                           "—"
                         )}
                       </td>
-                      <td className="px-4 py-3.5 text-gray-500 text-xs whitespace-nowrap">
+                      <td className="text-gray-500 text-xs whitespace-nowrap">
                         {promo.maxUsesPerUser}/user
                         <span className="text-gray-300 mx-1">·</span>
                         {promo.usageLimit || promo.maxTotalUses} total
                       </td>
-                      <td className="px-4 py-3.5 text-gray-500 text-xs font-semibold">
+                      <td className="text-gray-500 text-xs font-semibold">
                         {promo.uniqueUsersCount || 0} users
                       </td>
-                      <td className="px-4 py-3.5">
+                      <td>
                         <span
                           className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold ${statusCfg.className}`}
                         >
                           {statusCfg.label}
                         </span>
                       </td>
-                      <td className="px-4 py-3.5 text-right">
+                      <td className="text-right">
                         <div className="flex items-center justify-end gap-1">
                           <Button
                             variant="ghost"
@@ -526,7 +506,7 @@ export default function PromosPage() {
                           <Button
                             variant="ghost"
                             size="sm"
-                            className="h-8 w-8 p-0 text-gray-400 hover:text-[#1A3F1C] hover:bg-[#1A3F1C]/5"
+                            className="h-8 w-8 p-0 text-gray-400 hover:text-primary hover:bg-primary/5"
                             onClick={() => toggleMutation.mutate(promo.id || promo._id)}
                             disabled={toggleMutation.isPending}
                             title="Toggle status"
@@ -541,11 +521,17 @@ export default function PromosPage() {
                             variant="ghost"
                             size="sm"
                             className="h-8 w-8 p-0 text-red-400 hover:text-red-600 hover:bg-red-50"
-                            onClick={() => {
-                              if (confirm("Delete this promo code?")) {
-                                deleteMutation.mutate(promo.id || promo._id);
-                              }
+                            onClick={async () => {
+                              const ok = await confirm({
+                                title: "Delete this promo code?",
+                                description:
+                                  "Customers will no longer be able to use it. This cannot be undone.",
+                                confirmText: "Delete",
+                                destructive: true,
+                              });
+                              if (ok) deleteMutation.mutate(promo.id || promo._id);
                             }}
+                            aria-label="Delete promo"
                             disabled={deleteMutation.isPending}
                             title="Delete promo"
                           >

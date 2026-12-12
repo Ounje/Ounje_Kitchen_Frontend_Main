@@ -1,5 +1,6 @@
 "use client";
 
+import { NativeSelect } from "@/components/ui/native-select";
 import { useState } from "react";
 
 export interface FilterValues {
@@ -32,7 +33,7 @@ export function FiltersBar({ onSearch, onReset }: FiltersBarProps) {
   };
 
   const inputCls =
-    "w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#37A449]";
+    "w-full px-4 py-2.5 border border-gray-300 rounded-lg text-sm bg-white focus:outline-none focus:ring-2 focus:ring-success";
   const labelCls = "block text-sm font-medium mb-1.5";
 
   return (
@@ -41,7 +42,7 @@ export function FiltersBar({ onSearch, onReset }: FiltersBarProps) {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {/* Name — wider on large screens */}
         <div className="lg:col-span-2">
-          <label className={"labelCls text-[#1a3f1c]"}>Name</label>
+          <label className={`${labelCls} text-primary`}>Name</label>
           <input
             type="text"
             value={filters.name}
@@ -54,44 +55,42 @@ export function FiltersBar({ onSearch, onReset }: FiltersBarProps) {
 
         {/* Rider Status */}
         <div>
-          <label className={"labelCls text-[#1a3f1c]"}>Rider Status</label>
-          <select
+          <label className={`${labelCls} text-primary`}>Rider Status</label>
+          <NativeSelect
             value={filters.status}
             onChange={(e) => handleInputChange("status", e.target.value)}
-            className={inputCls}
           >
             <option value="">All Status</option>
             <option value="active">Active</option>
             <option value="suspended">Suspended</option>
-          </select>
+          </NativeSelect>
         </div>
 
         {/* Mode of Delivery */}
         <div>
-          <label className={"labelCls text-[#1a3f1c]"}>Mode of Delivery</label>
-          <select
+          <label className={`${labelCls} text-primary`}>Mode of Delivery</label>
+          <NativeSelect
             value={filters.modeOfDelivery}
             onChange={(e) => handleInputChange("modeOfDelivery", e.target.value)}
-            className={inputCls}
           >
             <option value="">All Modes</option>
             <option value="motorcycle">Motorcycle</option>
             <option value="bicycle">Bicycle</option>
             <option value="car">Car</option>
-          </select>
+          </NativeSelect>
         </div>
 
         {/* Buttons */}
         <div className="flex gap-3 items-end sm:col-span-2 lg:col-span-1">
           <button
             onClick={handleSearch}
-            className="flex-1 h-[42px] px-4 text-white rounded-xl text-sm font-bold hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all duration-300 bg-gradient-to-r from-[#1a3f1c] to-[#2a5c2d]"
+            className="flex-1 h-[42px] px-4 text-white rounded-xl text-sm font-bold hover:shadow-lg hover:-translate-y-0.5 active:scale-95 transition-all duration-300 bg-gradient-to-r from-primary to-primary/90"
           >
             Search
           </button>
           <button
             onClick={handleReset}
-            className="flex-1 h-[42px] px-4 text-[#1a3f1c] rounded-xl text-sm font-bold border border-[#1a3f1c]/20 hover:bg-[#1a3f1c]/5 active:scale-95 transition-all duration-300 bg-white shadow-sm"
+            className="flex-1 h-[42px] px-4 text-primary rounded-xl text-sm font-bold border border-primary/20 hover:bg-primary/5 active:scale-95 transition-all duration-300 bg-white shadow-sm"
           >
             Reset
           </button>

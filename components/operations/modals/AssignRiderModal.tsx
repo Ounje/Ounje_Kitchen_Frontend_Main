@@ -1,5 +1,6 @@
 "use client";
 
+import { NativeSelect } from "@/components/ui/native-select";
 import { useState, useEffect, useCallback } from "react";
 import { operationsService } from "@/lib/api/services/operations.service";
 import { Star, Phone, MapPin, X, Loader2 } from "lucide-react";
@@ -156,7 +157,7 @@ function RiderCard({
         {photo ? (
           <img src={photo} alt={name} className="w-full h-full object-cover" />
         ) : (
-          <div className="w-full h-full flex items-center justify-center bg-[#1a3f1c] text-white font-bold text-lg">
+          <div className="w-full h-full flex items-center justify-center bg-primary text-white font-bold text-lg">
             {name.charAt(0).toUpperCase()}
           </div>
         )}
@@ -378,10 +379,10 @@ export default function AssignRiderModal({ open, orderId, orderZone, onClose, on
           {/* Zone */}
           <div className="flex flex-col gap-1">
             <label className="text-xs font-semibold text-gray-700">Zone</label>
-            <select
+            <NativeSelect
               value={zoneFilter}
               onChange={(e) => setZoneFilter(e.target.value)}
-              className="h-9 rounded-lg border border-gray-300 bg-white text-sm px-3 focus:outline-none focus:ring-2 focus:ring-[#1a3f1c] min-w-[130px]"
+              className="min-w-[130px]"
             >
               <option value="all">All Zones</option>
               {zones.map((z) => (
@@ -389,21 +390,21 @@ export default function AssignRiderModal({ open, orderId, orderZone, onClose, on
                   {z}
                 </option>
               ))}
-            </select>
+            </NativeSelect>
           </div>
 
           {/* Availability */}
           <div className="flex flex-col gap-1">
             <label className="text-xs font-semibold text-gray-700">Availability</label>
-            <select
+            <NativeSelect
               value={availabilityFilter}
               onChange={(e) => setAvailabilityFilter(e.target.value)}
-              className="h-9 rounded-lg border border-gray-300 bg-white text-sm px-3 focus:outline-none focus:ring-2 focus:ring-[#1a3f1c] min-w-[150px]"
+              className="min-w-[150px]"
             >
               <option value="all">All Riders</option>
               <option value="available">Available only</option>
               <option value="unavailable">Unavailable only</option>
-            </select>
+            </NativeSelect>
           </div>
 
           <button
@@ -416,7 +417,7 @@ export default function AssignRiderModal({ open, orderId, orderZone, onClose, on
 
           <button
             onClick={fetchRiders}
-            className="h-9 px-4 rounded-lg text-sm text-[#1a3f1c] border border-[#1a3f1c] hover:bg-[#98ef9b] transition-colors"
+            className="h-9 px-4 rounded-lg text-sm text-primary border border-primary hover:bg-secondary transition-colors"
           >
             Reload
           </button>
@@ -447,7 +448,7 @@ export default function AssignRiderModal({ open, orderId, orderZone, onClose, on
         <div className="flex-1 overflow-y-auto px-6 pb-6 space-y-3 min-h-0">
           {loading ? (
             <div className="flex items-center justify-center py-16">
-              <Loader2 className="h-8 w-8 animate-spin text-[#1a3f1c]" />
+              <Loader2 className="h-8 w-8 animate-spin text-primary" />
             </div>
           ) : filtered.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-16 gap-3 text-gray-400">

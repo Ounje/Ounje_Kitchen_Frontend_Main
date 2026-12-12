@@ -53,11 +53,11 @@ export function RidersTable({ riders, currentPage, pageLimit }: RidersTableProps
                 </td>
                 <td>
                   <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-full overflow-hidden shrink-0 bg-[#98ef9b]/40 ring-2 ring-white shadow-sm flex items-center justify-center">
+                    <div className="w-9 h-9 rounded-full overflow-hidden shrink-0 bg-secondary/40 ring-2 ring-white shadow-sm flex items-center justify-center">
                       {r.photo ? (
                         <img src={r.photo} alt={r.name} className="w-full h-full object-cover" />
                       ) : (
-                        <span className="text-[10px] font-black text-[#1a3f1c] select-none">
+                        <span className="text-[10px] font-black text-primary select-none">
                           {(r.name || "?")
                             .split(" ")
                             .map((w: string) => w[0])
@@ -86,7 +86,7 @@ export function RidersTable({ riders, currentPage, pageLimit }: RidersTableProps
                 <td className="text-right">
                   <Link
                     href={`/operations/riders/${r.id}`}
-                    className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-full bg-gray-50 text-xs font-bold text-[#1a3f1c] hover:bg-[#1a3f1c] hover:text-white transition-all"
+                    className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-full bg-gray-50 text-xs font-bold text-primary hover:bg-primary hover:text-white transition-all"
                   >
                     Details <ChevronRight className="h-3.5 w-3.5" />
                   </Link>

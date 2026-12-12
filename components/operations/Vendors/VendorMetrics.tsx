@@ -35,9 +35,9 @@ export function VendorMetrics({ vendor }: VendorMetricsProps) {
       label: "Total",
       value: vendor.totalOrders,
       icon: Hash,
-      color: "text-[#1a3f1c]",
-      bg: "bg-[#98ef9b]/20",
-      border: "border-[#98ef9b]/40",
+      color: "text-primary",
+      bg: "bg-secondary/20",
+      border: "border-secondary/40",
     },
   ];
 

@@ -8,6 +8,8 @@
 
 import { useParams, useSearchParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { toast } from "sonner";
+import { useConfirm } from "@/components/shared/ConfirmDialog";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, Smile, ThumbsDown, ThumbsUp, X } from "lucide-react";
@@ -33,8 +35,8 @@ function StarTabs({ active, onChange }: { active: number; onChange: (s: number) 
           onClick={() => onChange(s)}
           className={`flex items-center gap-1 px-4 py-2 rounded-full border text-sm font-medium transition-all ${
             active === s
-              ? "bg-[#1A3F1C] text-white border-[#1A3F1C]"
-              : "bg-white text-gray-700 border-gray-300 hover:border-[#1A3F1C] hover:text-[#1A3F1C]"
+              ? "bg-primary text-white border-primary"
+              : "bg-white text-gray-700 border-gray-300 hover:border-primary hover:text-primary"
           }`}
         >
           {s} Star
@@ -52,19 +54,19 @@ function ActionButtons({ onAction }: { onAction: (a: string) => void }) {
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
       <button
         onClick={() => onAction("warn")}
-        className="py-3.5 rounded-xl bg-[#D0021B] text-white font-bold text-sm hover:bg-red-700 transition-colors"
+        className="py-3.5 rounded-xl bg-destructive text-white font-bold text-sm hover:bg-red-700 transition-colors"
       >
         Warn Account
       </button>
       <button
         onClick={() => onAction("suspend")}
-        className="py-3.5 rounded-xl bg-[#FFCA3A] text-gray-900 font-bold text-sm hover:bg-yellow-400 transition-colors"
+        className="py-3.5 rounded-xl bg-brand-yellow text-gray-900 font-bold text-sm hover:bg-yellow-400 transition-colors"
       >
         Suspend Account
       </button>
       <button
         onClick={() => onAction("commend")}
-        className="py-3.5 rounded-xl bg-[#1A3F1C] text-white font-bold text-sm hover:bg-[#16341a] transition-colors"
+        className="py-3.5 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary/90 transition-colors"
       >
         Commend Account
       </button>
@@ -110,6 +112,7 @@ export default function ReviewDetailPage() {
   const params = useParams();
   const searchParams = useSearchParams();
   const router = useRouter();
+  const confirm = useConfirm();
 
   const rawType = params?.type as string;
   const id = params?.id as string;
@@ -168,18 +171,48 @@ export default function ReviewDetailPage() {
         ? operationsService.getVendorReviewDetail(id, params)
         : operationsService.getRiderReviewDetail(id, params);
 
-    request.then((d: any) => {
-      setReviews(d.reviews);
-      setReviewsLoading(false);
-    });
+    request
+      .then((d: any) => setReviews(d?.reviews ?? []))
+      .catch(() => toast.error("Couldn't load reviews for this filter. Please try again."))
+      .finally(() => setReviewsLoading(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeStar, activeFilter]);
 
   const handleAction = async (action: string) => {
-    if (action === "warn") await operationsService.warnReviewAccount(type, id);
-    else if (action === "suspend") await operationsService.suspendReviewAccount(type, id);
-    else if (action === "commend") await operationsService.commendReviewAccount(type, id);
-    alert(`Action "${action}" completed.`);
+    const label = type === "vendor" ? "vendor" : "rider";
+    const CONFIRM: Record<string, { title: string; description: string; destructive?: boolean }> = {
+      warn: {
+        title: `Send a warning to this ${label}?`,
+        description: "The warning is recorded on their account.",
+      },
+      suspend: {
+        title: `Suspend this ${label}?`,
+        description: `They won't be able to take orders until reactivated.`,
+        destructive: true,
+      },
+      commend: {
+        title: `Commend this ${label}?`,
+        description: "They'll be notified of the commendation.",
+      },
+    };
+    const cfg = CONFIRM[action];
+    if (!cfg) return;
+    if (!(await confirm({ ...cfg, confirmText: action[0].toUpperCase() + action.slice(1) })))
+      return;
+
+    try {
+      if (action === "warn") await operationsService.warnReviewAccount(type, id);
+      else if (action === "suspend") await operationsService.suspendReviewAccount(type, id);
+      else if (action === "commend") await operationsService.commendReviewAccount(type, id);
+      const done = {
+        warn: "Warning sent",
+        suspend: "Account suspended",
+        commend: "Commendation sent",
+      };
+      toast.success(`${done[action as keyof typeof done]} successfully.`);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : `Couldn't ${action} this ${label}.`);
+    }
   };
 
   const capitalised = type.charAt(0).toUpperCase() + type.slice(1);
@@ -190,14 +223,14 @@ export default function ReviewDetailPage() {
       {/* Breadcrumb */}
       <Link
         href={`/reviews/${type}`}
-        className="inline-flex items-center gap-1.5 text-sm text-[#1A3F1C] font-semibold hover:underline mb-5"
+        className="inline-flex items-center gap-1.5 text-sm text-primary font-semibold hover:underline mb-5"
       >
         <ChevronLeft size={16} />
         Back to {capitalised} Reviews
       </Link>
 
       {/* Card */}
-      <div className="bg-[#f0faf0] rounded-2xl shadow p-6 max-w-3xl mx-auto">
+      <div className="bg-secondary/10 rounded-2xl shadow p-6 max-w-3xl mx-auto">
         {/* Title */}
         <div className="flex items-center justify-between mb-4">
           <h1 className="text-lg font-bold text-gray-900">{capitalised}&apos;s Review</h1>
@@ -216,7 +249,7 @@ export default function ReviewDetailPage() {
             <p>{error}</p>
             <button
               onClick={() => router.refresh()}
-              className="mt-3 text-sm text-[#1A3F1C] underline"
+              className="mt-3 text-sm text-primary underline"
             >
               Retry
             </button>
@@ -276,7 +309,7 @@ export default function ReviewDetailPage() {
                       onClick={() => setActiveFilter(activeFilter === "bad" ? "" : "bad")}
                       className={`flex items-center gap-1.5 px-4 py-2 rounded-full border text-sm font-semibold transition-all ${
                         activeFilter === "bad"
-                          ? "bg-[#D0021B] border-[#D0021B] text-white"
+                          ? "bg-destructive border-destructive text-white"
                           : "bg-red-50 border-red-300 text-red-700 hover:bg-red-100"
                       }`}
                     >
@@ -286,7 +319,7 @@ export default function ReviewDetailPage() {
                       onClick={() => setActiveFilter(activeFilter === "good" ? "" : "good")}
                       className={`flex items-center gap-1.5 px-4 py-2 rounded-full border text-sm font-semibold transition-all ${
                         activeFilter === "good"
-                          ? "bg-[#1A3F1C] border-[#1A3F1C] text-white"
+                          ? "bg-primary border-primary text-white"
                           : "bg-green-50 border-green-300 text-green-700 hover:bg-green-100"
                       }`}
                     >

@@ -31,9 +31,9 @@ export function VendorBuyerCard({ buyer, loading = false }: VendorBuyerCardProps
   }
 
   return (
-    <div className="glass-card hover-lift rounded-2xl p-5 sm:p-7 mb-6 w-full flex flex-col sm:flex-row items-start sm:items-center gap-5 bg-gradient-to-br from-[#1a3f1c] to-[#2a5c2d] border border-white/10 shadow-[0_8px_30px_rgb(26,63,28,0.15)] relative overflow-hidden group">
+    <div className="glass-card hover-lift rounded-2xl p-5 sm:p-7 mb-6 w-full flex flex-col sm:flex-row items-start sm:items-center gap-5 bg-gradient-to-br from-primary to-primary/90 border border-white/10 shadow-[0_8px_30px_rgb(26,63,28,0.15)] relative overflow-hidden group">
       {/* Decorative background accent */}
-      <div className="absolute -right-20 -top-20 w-64 h-64 bg-[#ffca3a] rounded-full mix-blend-overlay filter blur-3xl opacity-20 group-hover:opacity-30 transition-opacity duration-500" />
+      <div className="absolute -right-20 -top-20 w-64 h-64 bg-brand-yellow rounded-full mix-blend-overlay filter blur-3xl opacity-20 group-hover:opacity-30 transition-opacity duration-500" />
       {/* Avatar */}
       <div className="flex-shrink-0">
         {buyer.avatar ? (
@@ -44,8 +44,8 @@ export function VendorBuyerCard({ buyer, loading = false }: VendorBuyerCardProps
           />
         ) : (
           <div
-            className="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-[#98EF9B] flex items-center justify-center
-            text-[#1A3F1C] font-bold text-xl flex-shrink-0 border-2 border-white"
+            className="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-secondary flex items-center justify-center
+            text-primary font-bold text-xl flex-shrink-0 border-2 border-white"
           >
             {buyer.name.charAt(0)}
           </div>
@@ -68,10 +68,10 @@ export function VendorBuyerCard({ buyer, loading = false }: VendorBuyerCardProps
 
       {/* Orders count */}
       <div className="bg-white/95 backdrop-blur-sm rounded-xl px-5 sm:px-8 py-4 sm:py-5 text-center flex-shrink-0 self-start sm:self-center shadow-lg border border-white/20 group-hover:scale-105 transition-transform duration-500 z-10">
-        <p className="text-xs font-bold uppercase tracking-widest text-[#1a3f1c]/70 mb-1">
+        <p className="text-xs font-bold uppercase tracking-widest text-primary/70 mb-1">
           Orders Here
         </p>
-        <p className="text-4xl sm:text-5xl font-black text-[#1a3f1c]">
+        <p className="text-4xl sm:text-5xl font-black text-primary">
           {buyer.totalOrders ?? buyer.ordersCount ?? 0}
         </p>
       </div>

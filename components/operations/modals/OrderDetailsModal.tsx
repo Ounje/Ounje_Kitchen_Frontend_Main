@@ -87,8 +87,8 @@
 //                     transition-colors touch-manipulation
 //                     ${
 //                       activeTab === tab.id
-//                         ? "bg-[#1a3f1c] text-white"
-//                         : "bg-[#98ef9b] text-[#1a3f1c] hover:bg-[#88df8b]"
+//                         ? "bg-primary text-white"
+//                         : "bg-secondary text-primary hover:bg-[#88df8b]"
 //                     }
 //                   `}
 //                 >
@@ -98,7 +98,7 @@
 //             </div>
 
 //             {/* Status Bar */}
-//             <div className="bg-[#1a3f1c] text-white text-center py-2 sm:py-3 rounded-lg font-semibold text-sm sm:text-base">
+//             <div className="bg-primary text-white text-center py-2 sm:py-3 rounded-lg font-semibold text-sm sm:text-base">
 //               {order.status === "delivered" ? "SUCCESSFUL" : order.status.toUpperCase()}
 //             </div>
 

@@ -134,8 +134,8 @@ export default function CustomersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#1a3f1c]/10 flex items-center justify-center shrink-0">
-            <Users className="h-5 w-5 text-[#1a3f1c]" />
+          <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center shrink-0">
+            <Users className="h-5 w-5 text-primary" />
           </div>
           <div>
             <h1 className="text-xl font-black text-gray-900">Customers</h1>
@@ -148,7 +148,7 @@ export default function CustomersPage() {
           type="button"
           onClick={handleExportCSV}
           disabled={exporting || loading}
-          className="inline-flex items-center gap-2 h-9 px-4 bg-[#1a3f1c] text-white text-sm font-semibold rounded-lg hover:bg-[#163318] active:scale-[0.98] transition-all disabled:opacity-50 shrink-0"
+          className="inline-flex items-center gap-2 h-9 px-4 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-primary/90 active:scale-[0.98] transition-all disabled:opacity-50 shrink-0"
         >
           {exporting ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -214,7 +214,7 @@ export default function CustomersPage() {
                       <td className="text-gray-400 tabular-nums">{sn}</td>
                       <td>
                         <div className="flex items-center gap-3">
-                          <div className="w-9 h-9 rounded-full overflow-hidden shrink-0 bg-[#98ef9b]/40 ring-2 ring-white shadow-sm flex items-center justify-center">
+                          <div className="w-9 h-9 rounded-full overflow-hidden shrink-0 bg-secondary/40 ring-2 ring-white shadow-sm flex items-center justify-center">
                             {c.avatar ? (
                               <img
                                 src={c.avatar}
@@ -222,7 +222,7 @@ export default function CustomersPage() {
                                 className="w-full h-full object-cover"
                               />
                             ) : (
-                              <span className="text-[10px] font-black text-[#1a3f1c] select-none">
+                              <span className="text-[10px] font-black text-primary select-none">
                                 {(c.name || "?")
                                   .split(" ")
                                   .map((w: string) => w[0])
@@ -249,7 +249,7 @@ export default function CustomersPage() {
                           : "—"}
                       </td>
                       <td className="text-center">
-                        <span className="inline-block text-xs font-black text-[#1a3f1c] bg-[#98ef9b]/40 px-2.5 py-1 rounded-full tabular-nums">
+                        <span className="inline-block text-xs font-black text-primary bg-secondary/40 px-2.5 py-1 rounded-full tabular-nums">
                           {c.totalOrders ?? 0}
                         </span>
                       </td>
@@ -260,7 +260,7 @@ export default function CustomersPage() {
                         <button
                           type="button"
                           onClick={() => router.push(`/operations/customers/${c.id}`)}
-                          className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-full bg-gray-50 text-xs font-bold text-[#1a3f1c] hover:bg-[#1a3f1c] hover:text-white transition-all"
+                          className="inline-flex items-center justify-center gap-1.5 h-8 px-3 rounded-full bg-gray-50 text-xs font-bold text-primary hover:bg-primary hover:text-white transition-all"
                         >
                           Details <ChevronRight className="h-3.5 w-3.5" />
                         </button>

@@ -44,7 +44,7 @@ export const dashboardService = {
    * GET /api/superadmin/dashboard/stats
    */
   async getSystemStats(): Promise<any> {
-    const res = await apiClient.get(`${ENDPOINTS.SUPERADMIN.DASHBOARD}/stats`);
+    const res = await apiClient.get(ENDPOINTS.SUPERADMIN.DASHBOARD); // backend has no /dashboard/stats;
     return res;
   },
 };

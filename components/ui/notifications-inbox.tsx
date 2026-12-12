@@ -8,6 +8,7 @@ import { NotificationDetailModal } from "@/components/ui/notification-detail-mod
 import { Button } from "@/components/ui/button";
 import Pagination from "@/components/Pagination";
 import { toast } from "sonner";
+import { useConfirm } from "@/components/shared/ConfirmDialog";
 
 const BROADCAST_TYPES = new Set(["broadcast", "general"]);
 
@@ -51,6 +52,7 @@ function ItemRow({
   onMarkRead: (id: string) => void;
   onDelete: (id: string) => void;
 }) {
+  const confirm = useConfirm();
   const id = notif._id || notif.id;
   const accent = typeAccent[notif.type] || "border-l-gray-200 bg-white";
   const icon = typeIcon[notif.type] || <Bell className="w-3.5 h-3.5 text-gray-400" />;
@@ -95,8 +97,14 @@ function ItemRow({
           type="button"
           title="Delete"
           className="p-1 rounded text-red-400 hover:bg-red-50 transition-colors"
-          onClick={() => {
-            if (confirm("Delete this notification?")) onDelete(id);
+          aria-label="Delete notification"
+          onClick={async () => {
+            const ok = await confirm({
+              title: "Delete this notification?",
+              confirmText: "Delete",
+              destructive: true,
+            });
+            if (ok) onDelete(id);
           }}
         >
           <Trash2 className="w-3.5 h-3.5" />
@@ -186,7 +194,7 @@ export function NotificationsInbox({ portal }: NotificationsInboxProps) {
             type="button"
             variant="outline"
             size="sm"
-            className="h-7 gap-1 text-xs text-[#1A3F1C] border-[#1A3F1C]/30 hover:bg-[#1A3F1C]/5"
+            className="h-7 gap-1 text-xs text-primary border-primary/30 hover:bg-primary/5"
             onClick={() => markAllMutation.mutate()}
             disabled={markAllMutation.isPending}
           >
@@ -217,8 +225,8 @@ export function NotificationsInbox({ portal }: NotificationsInboxProps) {
               }}
               className={`px-2.5 py-0.5 rounded-full text-xs font-semibold transition-all border ${
                 filter === f.key
-                  ? "bg-[#1A3F1C] text-white border-[#1A3F1C]"
-                  : "bg-white text-gray-600 border-gray-200 hover:border-[#1A3F1C]/40 hover:text-[#1A3F1C]"
+                  ? "bg-primary text-white border-primary"
+                  : "bg-white text-gray-600 border-gray-200 hover:border-primary/40 hover:text-primary"
               }`}
             >
               {f.label}

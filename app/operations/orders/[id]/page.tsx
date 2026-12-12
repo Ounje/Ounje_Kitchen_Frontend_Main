@@ -11,6 +11,13 @@ import { toast } from "sonner";
 import AssignRiderModal from "@/components/operations/modals/AssignRiderModal";
 import { OrderTimeline } from "@/components/operations/OrderTimeline";
 import { PaymentSummary } from "@/components/operations/PaymentSummary";
+import { StatusPill } from "@/components/shared/StatusPill";
+import {
+  TONE_SOLID,
+  orderStatusMeta,
+  orderSubStatusLabel,
+  paymentStatusMeta,
+} from "@/lib/order-status";
 
 type TabType = "content" | "party" | "map" | "journey";
 
@@ -70,48 +77,6 @@ function resolveOrderImage(order: any): string {
   return order.vendor?.photo ?? "";
 }
 
-function statusBarColor(status: string): string {
-  const s = (status ?? "").toLowerCase();
-  if (["delivered", "completed"].includes(s)) return "bg-green-700 text-white";
-  if (["in_transit", "picked_up", "riding"].includes(s)) return "bg-blue-700 text-white";
-  if (["cancelled", "declined"].includes(s)) return "bg-red-700 text-white";
-  return "bg-[#1a3f1c] text-white";
-}
-
-function statusLabel(status: string): string {
-  const map: Record<string, string> = {
-    in_transit: "RIDING",
-    picked_up: "RIDING",
-    delivered: "SUCCESSFUL",
-    completed: "SUCCESSFUL",
-    cancelled: "CANCELLED",
-    declined: "CANCELLED",
-    riding: "RIDING",
-    assigned: "ASSIGNED",
-    confirming: "CONFIRMING",
-    pending: "PENDING",
-    preparing: "PREPARING",
-  };
-  return map[(status ?? "").toLowerCase()] ?? (status ?? "PENDING").toUpperCase();
-}
-
-function paymentBadge(status: string) {
-  const s = (status ?? "").toLowerCase();
-  const color =
-    s === "paid"
-      ? "bg-green-100 text-green-700 border-green-300"
-      : s === "refunded"
-        ? "bg-blue-100 text-blue-700 border-blue-300"
-        : "bg-red-100 text-red-600 border-red-300";
-  return (
-    <span
-      className={`inline-block text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full border ${color}`}
-    >
-      {status ?? "unpaid"}
-    </span>
-  );
-}
-
 function formatOrderTime(dateStr: string): string {
   if (!dateStr) return "—";
   const d = new Date(dateStr);
@@ -124,11 +89,6 @@ function formatOrderTime(dateStr: string): string {
     minute: "2-digit",
     hour12: true,
   });
-}
-
-function formatSubStatus(sub: string): string {
-  if (!sub) return "—";
-  return sub.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
 // ── PartyCard ─────────────────────────────────────────────────────────────────
@@ -151,7 +111,7 @@ function PartyCard({
             className="w-14 h-14 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-gray-200"
           />
         ) : (
-          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-[#98ef9b] flex items-center justify-center text-[#1a3f1c] font-bold text-xl flex-shrink-0">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-secondary flex items-center justify-center text-primary font-bold text-xl flex-shrink-0">
             {(name ?? "?").charAt(0).toUpperCase()}
           </div>
         )}
@@ -272,7 +232,12 @@ export default function OrderDetailsPage({ params }: PageProps) {
   const [alertingRiders, setAlertingRiders] = useState(false);
 
   const handleContactVendor = useCallback(() => {
-    const phone = (order?.vendor?.phone ?? order?.vendor?.phoneNumber ?? "").toString();
+    const phone = (
+      order?.vendor?.owner?.phone ??
+      order?.vendor?.phone ??
+      order?.vendor?.phoneNumber ??
+      ""
+    ).toString();
     if (!phone) {
       toast.error("No vendor phone number available");
       return;
@@ -369,7 +334,7 @@ export default function OrderDetailsPage({ params }: PageProps) {
   if (!shouldRender || Reloading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="h-10 w-10 animate-spin text-[#1a3f1c]" />
+        <Loader2 className="h-10 w-10 animate-spin text-primary" />
       </div>
     );
   }
@@ -380,10 +345,7 @@ export default function OrderDetailsPage({ params }: PageProps) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[400px] gap-4 text-gray-500">
         <p className="text-xl font-medium">Order not found</p>
-        <Button
-          onClick={() => router.push("/operations/orders")}
-          className="bg-[#1a3f1c] text-white"
-        >
+        <Button onClick={() => router.push("/operations/orders")} className="bg-primary text-white">
           Back to Orders
         </Button>
       </div>
@@ -435,9 +397,16 @@ export default function OrderDetailsPage({ params }: PageProps) {
 
   // ── Vendor ──────────────────────────────────────────────────────────────────
   const vendor = order.vendor ?? {};
-  const vendorName = vendor.storeName ?? vendor.businessName ?? vendor.name ?? "—";
-  const vendorPhone = formatNigerianPhone(vendor.phone ?? vendor.phoneNumber ?? "");
-  const vendorAddress = resolveAddress(vendor.address ?? "");
+  const vendorName =
+    vendor.storeDetails?.[0]?.storeName ??
+    vendor.storeName ??
+    vendor.businessName ??
+    vendor.name ??
+    "—";
+  const vendorPhone = formatNigerianPhone(
+    vendor.owner?.phone ?? vendor.phone ?? vendor.phoneNumber ?? ""
+  );
+  const vendorAddress = resolveAddress(vendor.location?.address ?? vendor.address ?? "");
   const vendorRating = vendor.rating ?? vendor.averageRating ?? 0;
   const vendorCount = vendor.ratingCount ?? vendor.totalRatings ?? 0;
   const vendorPhoto = resolvePhoto(vendor);
@@ -468,11 +437,18 @@ export default function OrderDetailsPage({ params }: PageProps) {
   const riderAlertRound = order.riderAlertRound ?? 0;
   const riderAlertLastSentAt = order.riderAlertLastSentAt;
   const riderAlertCappedOut = !!order.riderAlertCappedOut;
-  const canAlertRiders = status === "ready" && !hasRider;
+  // Admin-marked "ready", or an app order that is waiting for a rider.
+  const canAlertRiders =
+    !hasRider &&
+    (status === "ready" ||
+      (status === "riding" &&
+        ["looking_for_rider", "packaged", "ready_for_pickup"].includes(subStatus)));
 
   // ── Map coordinates ─────────────────────────────────────────────────────────
-  const vendorLat = vendor.latitude ?? 6.5244;
-  const vendorLng = vendor.longitude ?? 3.3792;
+  // Vendor location is GeoJSON: coordinates = [longitude, latitude]
+  const vendorCoords = vendor.location?.coordinates;
+  const vendorLat = vendorCoords?.[1] ?? vendor.latitude ?? 6.5244;
+  const vendorLng = vendorCoords?.[0] ?? vendor.longitude ?? 3.3792;
   const custLat = order.deliveryLatitude ?? customer.latitude ?? 6.5144;
   const custLng = order.deliveryLongitude ?? customer.longitude ?? 3.3692;
   const mapHtml = buildMap(vendorLat, vendorLng, vendorAddress, custLat, custLng, customerAddress);
@@ -491,7 +467,7 @@ export default function OrderDetailsPage({ params }: PageProps) {
       <Button
         onClick={() => router.push("/operations/orders")}
         variant="ghost"
-        className="gap-2 hover:bg-[#98ef9b] text-[#1a3f1c] font-semibold"
+        className="gap-2 hover:bg-secondary text-primary font-semibold"
       >
         <ArrowLeft className="h-4 w-4" /> Back to Orders
       </Button>
@@ -523,11 +499,13 @@ export default function OrderDetailsPage({ params }: PageProps) {
           </p>
           <p className="flex flex-wrap items-center gap-2">
             <span className="font-bold">Payment:</span>
-            {paymentBadge(paymentStatus)}
+            <StatusPill tone={paymentStatusMeta(paymentStatus).tone} dot={false}>
+              {paymentStatusMeta(paymentStatus).label}
+            </StatusPill>
           </p>
           <p>
             <span className="font-bold">Sub-status:</span>{" "}
-            <span className="text-gray-600 text-xs">{formatSubStatus(subStatus)}</span>
+            <span className="text-gray-600 text-xs">{orderSubStatusLabel(subStatus)}</span>
           </p>
           <p>
             <span className="font-bold">Placed:</span>{" "}
@@ -544,8 +522,8 @@ export default function OrderDetailsPage({ params }: PageProps) {
             onClick={() => setTab(t.id)}
             className={`py-3 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
               tab === t.id
-                ? "bg-[#1a3f1c] text-white"
-                : "bg-[#98ef9b] text-[#1a3f1c] hover:bg-[#88df8b]"
+                ? "bg-primary text-white"
+                : "bg-secondary text-primary hover:bg-[#88df8b]"
             }`}
           >
             {t.label}
@@ -555,9 +533,9 @@ export default function OrderDetailsPage({ params }: PageProps) {
 
       {/* ── Status bar ── */}
       <div
-        className={`text-center py-2.5 rounded-xl text-sm font-bold tracking-widest ${statusBarColor(status)}`}
+        className={`text-center py-2.5 rounded-xl text-sm font-bold tracking-widest ${TONE_SOLID[orderStatusMeta(status).tone]}`}
       >
-        {statusLabel(status)}
+        {orderStatusMeta(status).label.toUpperCase()}
       </div>
 
       {/* ── Tab content ── */}
@@ -619,7 +597,7 @@ export default function OrderDetailsPage({ params }: PageProps) {
                   {totalFee !== null && (
                     <div className="flex justify-between py-3 font-bold text-base">
                       <span>Total Fee</span>
-                      <span className="text-[#1a3f1c] text-lg">{fmt(totalFee)}</span>
+                      <span className="text-primary text-lg">{fmt(totalFee)}</span>
                     </div>
                   )}
                 </div>
@@ -628,7 +606,7 @@ export default function OrderDetailsPage({ params }: PageProps) {
 
             <Button
               onClick={() => setAssignOpen(true)}
-              className="w-full bg-[#1a3f1c] hover:bg-[#164016] text-white h-11 mt-4"
+              className="w-full bg-primary hover:bg-primary/90 text-white h-11 mt-4"
             >
               {hasRider ? "Reassign Rider" : "Assign a Rider"}
             </Button>
@@ -658,7 +636,7 @@ export default function OrderDetailsPage({ params }: PageProps) {
                 name={vendorName}
                 rows={[
                   {
-                    icon: <Star className="h-3.5 w-3.5 fill-[#FFCA3A] stroke-[#FFCA3A]" />,
+                    icon: <Star className="h-3.5 w-3.5 fill-brand-yellow stroke-brand-yellow" />,
                     text:
                       vendorRating > 0
                         ? `Rating: ${Number(vendorRating).toFixed(1)}${vendorCount > 0 ? ` (${vendorCount})` : ""}`
@@ -674,7 +652,7 @@ export default function OrderDetailsPage({ params }: PageProps) {
                   name={riderName}
                   rows={[
                     {
-                      icon: <Star className="h-3.5 w-3.5 fill-[#FFCA3A] stroke-[#FFCA3A]" />,
+                      icon: <Star className="h-3.5 w-3.5 fill-brand-yellow stroke-brand-yellow" />,
                       text:
                         riderRating > 0
                           ? `Rating: ${Number(riderRating).toFixed(1)}${riderCount > 0 ? ` (${riderCount})` : ""}`
@@ -694,7 +672,7 @@ export default function OrderDetailsPage({ params }: PageProps) {
             </div>
             <Button
               onClick={() => setAssignOpen(true)}
-              className="w-full bg-[#1a3f1c] hover:bg-[#164016] text-white h-11 mt-6"
+              className="w-full bg-primary hover:bg-primary/90 text-white h-11 mt-6"
             >
               {hasRider ? "Reassign Rider" : "Assign a Rider"}
             </Button>
@@ -754,7 +732,7 @@ export default function OrderDetailsPage({ params }: PageProps) {
               </div>
 
               <div className="p-6 rounded-2xl bg-primary dark:bg-surface border-transparent dark:border-border text-primary-foreground dark:text-foreground shadow-lg space-y-4">
-                <h3 className="text-xs font-black uppercase tracking-widest text-[#98ef9b] dark:text-primary">
+                <h3 className="text-xs font-black uppercase tracking-widest text-secondary dark:text-primary">
                   Quick Actions
                 </h3>
                 <p className="text-[10px] text-primary-foreground/60 dark:text-muted-foreground font-medium leading-relaxed">

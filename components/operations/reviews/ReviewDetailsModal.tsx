@@ -28,8 +28,8 @@ function StarTabs({ active, onChange }: { active: number; onChange: (star: numbe
           onClick={() => onChange(s)}
           className={`flex items-center gap-1 px-4 py-2 rounded-full border text-sm font-medium transition-all ${
             active === s
-              ? "bg-[#1A3F1C] text-white border-[#1A3F1C]"
-              : "bg-white text-gray-700 border-gray-300 hover:border-[#1A3F1C] hover:text-[#1A3F1C]"
+              ? "bg-primary text-white border-primary"
+              : "bg-white text-gray-700 border-gray-300 hover:border-primary hover:text-primary"
           }`}
         >
           {s} Star
@@ -48,21 +48,21 @@ function ActionButtons({ onAction }: { onAction: (action: string) => void }) {
       <button
         type="button"
         onClick={() => onAction("warn")}
-        className="py-3 rounded-xl bg-[#D0021B] text-white font-bold text-sm hover:bg-red-700 transition-colors"
+        className="py-3 rounded-xl bg-destructive text-white font-bold text-sm hover:bg-red-700 transition-colors"
       >
         Warn Account
       </button>
       <button
         type="button"
         onClick={() => onAction("suspend")}
-        className="py-3 rounded-xl bg-[#FFCA3A] text-gray-900 font-bold text-sm hover:bg-yellow-400 transition-colors"
+        className="py-3 rounded-xl bg-brand-yellow text-gray-900 font-bold text-sm hover:bg-yellow-400 transition-colors"
       >
         Suspend Account
       </button>
       <button
         type="button"
         onClick={() => onAction("commend")}
-        className="py-3 rounded-xl bg-[#1A3F1C] text-white font-bold text-sm hover:bg-[#16341a] transition-colors"
+        className="py-3 rounded-xl bg-primary text-white font-bold text-sm hover:bg-primary/90 transition-colors"
       >
         Commend Account
       </button>
@@ -183,7 +183,7 @@ function RiderInfoHeader({
           onClick={() => onFilterChange(filter === "bad" ? "" : "bad")}
           className={`flex items-center gap-1.5 px-4 py-2 rounded-full border text-sm font-semibold transition-all ${
             filter === "bad"
-              ? "bg-[#D0021B] border-[#D0021B] text-white"
+              ? "bg-destructive border-destructive text-white"
               : "bg-red-50 border-red-300 text-red-700 hover:bg-red-100"
           }`}
         >
@@ -193,7 +193,7 @@ function RiderInfoHeader({
           onClick={() => onFilterChange(filter === "good" ? "" : "good")}
           className={`flex items-center gap-1.5 px-4 py-2 rounded-full border text-sm font-semibold transition-all ${
             filter === "good"
-              ? "bg-[#1A3F1C] border-[#1A3F1C] text-white"
+              ? "bg-primary border-primary text-white"
               : "bg-green-50 border-green-300 text-green-700 hover:bg-green-100"
           }`}
         >
@@ -304,9 +304,9 @@ export default function ReviewDetailsModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-[#f0faf0] rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div className="bg-secondary/10 rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 pt-5 pb-3 border-b border-gray-200 bg-[#f0faf0]">
+        <div className="flex items-center justify-between px-6 pt-5 pb-3 border-b border-gray-200 bg-secondary/10">
           <h2 className="text-lg font-bold text-gray-900">{title}</h2>
           <button
             type="button"
@@ -366,7 +366,7 @@ export default function ReviewDetailsModal({
         </div>
 
         {/* Bottom Actions */}
-        <div className="px-6 pb-5 bg-[#f0faf0]">
+        <div className="px-6 pb-5 bg-secondary/10">
           <ActionButtons onAction={handleAction} />
         </div>
       </div>

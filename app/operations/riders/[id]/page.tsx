@@ -56,7 +56,7 @@ export default function RiderDetailsPage() {
           <button
             type="button"
             onClick={() => router.back()}
-            className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#1a3f1c]"
+            className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-primary"
           >
             Back to Riders
           </button>
@@ -94,9 +94,9 @@ export default function RiderDetailsPage() {
       label: "Total",
       value: rider.totalDeliveries,
       icon: Hash,
-      color: "text-[#1a3f1c]",
-      bg: "bg-[#98ef9b]/20",
-      border: "border-[#98ef9b]/40",
+      color: "text-primary",
+      bg: "bg-secondary/20",
+      border: "border-secondary/40",
     },
   ];
 
@@ -104,7 +104,7 @@ export default function RiderDetailsPage() {
     <div>
       {/* Page header */}
       <div className="flex items-center justify-between mb-5">
-        <h1 className="text-lg font-black text-[#1a3f1c]">Rider Details</h1>
+        <h1 className="text-lg font-black text-primary">Rider Details</h1>
         <button
           type="button"
           onClick={() => router.back()}
@@ -126,7 +126,7 @@ export default function RiderDetailsPage() {
                 className="w-16 h-16 rounded-xl object-cover ring-2 ring-gray-100"
               />
             ) : (
-              <div className="w-16 h-16 rounded-xl bg-[#98ef9b]/40 flex items-center justify-center text-xl font-bold text-[#1a3f1c]">
+              <div className="w-16 h-16 rounded-xl bg-secondary/40 flex items-center justify-center text-xl font-bold text-primary">
                 {(rider.name ?? "?").charAt(0).toUpperCase()}
               </div>
             )}
@@ -155,7 +155,7 @@ export default function RiderDetailsPage() {
                 <FileText className="w-3.5 h-3.5 text-gray-400 shrink-0" />
                 <Link
                   href={`/operations/riders/${riderId}/document`}
-                  className="text-[#1a3f1c] font-semibold hover:underline text-sm"
+                  className="text-primary font-semibold hover:underline text-sm"
                 >
                   View Document
                 </Link>
@@ -195,8 +195,8 @@ export default function RiderDetailsPage() {
 
       {/* Zone card */}
       {(rider.mostFrequentZone || rider.zone) && (
-        <div className="bg-[#1a3f1c] rounded-xl p-4 mb-4 flex items-center gap-3">
-          <MapPin className="w-5 h-5 text-[#ffca3a] shrink-0" />
+        <div className="bg-primary rounded-xl p-4 mb-4 flex items-center gap-3">
+          <MapPin className="w-5 h-5 text-brand-yellow shrink-0" />
           <div>
             <p className="text-[10px] font-bold uppercase tracking-widest text-white/50">
               Most Frequent Zone
@@ -212,7 +212,7 @@ export default function RiderDetailsPage() {
           <button
             type="button"
             onClick={() => setSuspendModal(true)}
-            className="px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-400 text-[#1a3f1c] hover:opacity-90 transition-opacity"
+            className="px-5 py-2.5 rounded-xl text-sm font-bold bg-amber-400 text-primary hover:opacity-90 transition-opacity"
           >
             Suspend Account
           </button>
@@ -220,7 +220,7 @@ export default function RiderDetailsPage() {
           <button
             type="button"
             onClick={() => setActivateModal(true)}
-            className="px-5 py-2.5 rounded-xl text-sm font-bold bg-[#1a3f1c] text-white hover:opacity-90 transition-opacity"
+            className="px-5 py-2.5 rounded-xl text-sm font-bold bg-primary text-white hover:opacity-90 transition-opacity"
           >
             Activate Account
           </button>

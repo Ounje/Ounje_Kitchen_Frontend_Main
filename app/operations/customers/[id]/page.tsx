@@ -60,7 +60,7 @@ export default function CustomerDetailsPage() {
           <button
             type="button"
             onClick={() => router.back()}
-            className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#1a3f1c]"
+            className="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-primary"
           >
             Back to Customers
           </button>
@@ -72,7 +72,7 @@ export default function CustomerDetailsPage() {
   return (
     <div>
       <div className="flex items-center justify-between mb-5">
-        <h1 className="text-lg font-black text-[#1a3f1c]">Customer Details</h1>
+        <h1 className="text-lg font-black text-primary">Customer Details</h1>
         <button
           type="button"
           onClick={() => router.back()}

@@ -47,7 +47,7 @@ const cards = [
 
 function SkeletonCard() {
   return (
-    <div className="bg-[#e8f8e8] rounded-xl p-4 animate-pulse min-w-0">
+    <div className="bg-secondary/20 rounded-xl p-4 animate-pulse min-w-0">
       <div className="flex items-start justify-between mb-2">
         <div className="h-7 w-20 bg-green-200 rounded" />
         <div className="h-6 w-6 bg-green-200 rounded" />
@@ -77,7 +77,10 @@ export default function StatsCards({ stats, loading }: StatsCardsProps) {
         const isLast = card.key === "badRating";
 
         return (
-          <div key={card.key} className="bg-[#e8f8e8] rounded-xl px-4 py-4 flex flex-col min-w-0">
+          <div
+            key={card.key}
+            className="bg-secondary/20 rounded-xl px-4 py-4 flex flex-col min-w-0"
+          >
             <div className="flex items-start justify-between mb-1">
               <div className="flex items-center gap-2">
                 <span

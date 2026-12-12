@@ -415,7 +415,7 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-screen">
-        <Loader2 className="h-12 w-12 animate-spin text-[#1a3f1c]" />
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
       </div>
     );
   }
@@ -477,7 +477,7 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
           <div className="relative">
             <Avatar className="w-24 h-24 md:w-28 md:h-28 border-4 border-white shadow-lg">
               <AvatarImage src={avatarPreview || undefined} alt={fullName} />
-              <AvatarFallback className="text-2xl font-bold bg-[#1a3f1c] text-white">
+              <AvatarFallback className="text-2xl font-bold bg-primary text-white">
                 {initials}
               </AvatarFallback>
             </Avatar>
@@ -510,7 +510,7 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
         </div>
 
         {/* Profile Form Card */}
-        <Card className="border shadow-sm bg-[#98ef9b]/50">
+        <Card className="border shadow-sm bg-secondary/50">
           <CardContent className="p-6 md:p-8">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
               {/* Name */}
@@ -524,7 +524,7 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
                   onChange={(e) => setEditedData({ ...editedData, firstName: e.target.value })}
                   disabled={!isEditMode}
                   placeholder="#000000"
-                  className={`mt-1 border border-[#000000] ${!isEditMode ? "bg-white text-[#000000]" : "bg-white"}`}
+                  className={`mt-1 border border-foreground ${!isEditMode ? "bg-white text-foreground" : "bg-white"}`}
                 />
                 <Label htmlFor="lastName" className="text-sm font-medium text-gray-700 mt-2">
                   Last Name
@@ -534,7 +534,7 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
                   value={editedData.lastName}
                   onChange={(e) => setEditedData({ ...editedData, lastName: e.target.value })}
                   disabled={!isEditMode}
-                  className={`mt-1 border border-[#000000] ${!isEditMode ? "bg-white" : "bg-white"}`}
+                  className={`mt-1 border border-foreground ${!isEditMode ? "bg-white" : "bg-white"}`}
                 />
               </div>
 
@@ -547,7 +547,7 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
                   id="email"
                   value={profile.email}
                   disabled
-                  className="mt-1 border border-[#000000] bg-white"
+                  className="mt-1 border border-foreground bg-white"
                 />
               </div>
 
@@ -561,7 +561,7 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
                   value={editedData.phone}
                   onChange={(e) => setEditedData({ ...editedData, phone: e.target.value })}
                   disabled={!isEditMode}
-                  className={`mt-1 border border-[#000000] ${!isEditMode ? "bg-white" : "bg-white"}`}
+                  className={`mt-1 border border-foreground ${!isEditMode ? "bg-white" : "bg-white"}`}
                 />
               </div>
 
@@ -575,7 +575,7 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
                     id="department"
                     value={profile.department}
                     disabled
-                    className="mt-1 border border-[#000000] bg-white"
+                    className="mt-1 border border-foreground bg-white"
                   />
                 </div>
               )}
@@ -589,7 +589,7 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
                   id="accessLevel"
                   value={accessLevel}
                   disabled
-                  className="mt-1 border border-[#000000] bg-white"
+                  className="mt-1 border border-foreground bg-white"
                 />
               </div>
 
@@ -602,7 +602,7 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
                   id="role"
                   value={role}
                   disabled
-                  className="mt-1 border border-[#000000] bg-white"
+                  className="mt-1 border border-foreground bg-white"
                 />
               </div>
             </div>
@@ -659,7 +659,7 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
         {/* ── Activity Log ─────────────────────────────────────────────── */}
         <div className="space-y-4">
           <div className="flex items-center gap-2">
-            <ShieldAlert className="h-5 w-5 text-[#1a3f1c]" />
+            <ShieldAlert className="h-5 w-5 text-primary" />
             <h2 className="text-lg font-bold text-gray-900">My Activity</h2>
           </div>
 
@@ -667,7 +667,7 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
             <CardContent className="p-0">
               {activityLoading ? (
                 <div className="flex items-center justify-center py-10">
-                  <Loader2 className="h-6 w-6 animate-spin text-[#1a3f1c]" />
+                  <Loader2 className="h-6 w-6 animate-spin text-primary" />
                 </div>
               ) : activityLogs.length === 0 ? (
                 <div className="flex flex-col items-center justify-center py-12 text-gray-400">

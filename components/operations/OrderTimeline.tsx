@@ -47,9 +47,9 @@ const TimelineStep = ({
               : isDone && title.includes("Declined")
                 ? "bg-red-600 border-red-600 dark:border-red-500 text-white"
                 : isDone
-                  ? "bg-[#1a3f1c] dark:bg-[#98ef9b] border-[#1a3f1c] dark:border-[#98ef9b] text-white dark:text-[#1a3f1c]"
+                  ? "bg-primary dark:bg-secondary border-primary dark:border-secondary text-white dark:text-primary"
                   : isCurrent
-                    ? "bg-[#98ef9b] dark:bg-[#1a3f1c] border-[#1a3f1c] dark:border-[#98ef9b] text-[#1a3f1c] dark:text-[#98ef9b] animate-pulse"
+                    ? "bg-secondary dark:bg-primary border-primary dark:border-secondary text-primary dark:text-secondary animate-pulse"
                     : "bg-gray-100 dark:bg-slate-800 border-gray-200 dark:border-slate-700 text-gray-400 dark:text-slate-500"
           )}
         >
@@ -62,7 +62,7 @@ const TimelineStep = ({
               isDone && (title.includes("Cancelled") || title.includes("Declined"))
                 ? "bg-red-600 dark:bg-red-500"
                 : isDone
-                  ? "bg-[#1a3f1c] dark:bg-[#98ef9b]"
+                  ? "bg-primary dark:bg-secondary"
                   : "bg-gray-200 dark:bg-slate-700"
             )}
           />
@@ -76,9 +76,9 @@ const TimelineStep = ({
               isDone && (title.includes("Cancelled") || title.includes("Declined"))
                 ? "text-red-700 dark:text-red-500"
                 : isDone
-                  ? "text-[#1a3f1c] dark:text-[#98ef9b]"
+                  ? "text-primary dark:text-secondary"
                   : isCurrent
-                    ? "text-[#1a3f1c] dark:text-[#98ef9b]"
+                    ? "text-primary dark:text-secondary"
                     : "text-gray-400 dark:text-slate-500"
             )}
           >
@@ -102,7 +102,7 @@ const TimelineStep = ({
             isDone
               ? "text-gray-600 dark:text-slate-300"
               : isCurrent
-                ? "text-[#1a3f1c] dark:text-[#98ef9b] font-medium"
+                ? "text-primary dark:text-secondary font-medium"
                 : "text-gray-400 dark:text-slate-500"
           )}
         >
@@ -269,7 +269,7 @@ export function OrderTimeline({ order }: { order: any }) {
   return (
     <div className="py-2 px-1 max-w-2xl mx-auto">
       <div className="mb-8">
-        <h2 className="text-xl font-black text-[#1a3f1c] dark:text-gray-50 mb-1 tracking-tight">
+        <h2 className="text-xl font-black text-primary dark:text-gray-50 mb-1 tracking-tight">
           Order Journey
         </h2>
         <p className="text-sm text-slate-500 dark:text-slate-400 italic">

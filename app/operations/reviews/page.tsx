@@ -139,7 +139,7 @@ export default function ReviewsPage() {
     <div className="px-4 sm:px-6 py-6 min-h-screen bg-white">
       {/* Page Header */}
       <div className="flex items-center justify-between mb-5">
-        <h1 className="text-lg font-black text-[#1a3f1c]">Reviews &amp; Ratings</h1>
+        <h1 className="text-lg font-black text-primary">Reviews &amp; Ratings</h1>
 
         {/* Type Dropdown */}
         <div className="relative">
@@ -158,8 +158,8 @@ export default function ReviewsPage() {
                   <button
                     type="button"
                     onClick={() => handleTypeChange(t)}
-                    className={`w-full text-left px-3 py-2 text-sm capitalize hover:bg-[#e8f8e8] transition-colors ${
-                      type === t ? "bg-[#e8f8e8] font-semibold text-[#1A3F1C]" : "text-gray-700"
+                    className={`w-full text-left px-3 py-2 text-sm capitalize hover:bg-secondary/20 transition-colors ${
+                      type === t ? "bg-secondary/20 font-semibold text-primary" : "text-gray-700"
                     }`}
                   >
                     {t === "all" ? "All" : t.charAt(0).toUpperCase() + t.slice(1)}

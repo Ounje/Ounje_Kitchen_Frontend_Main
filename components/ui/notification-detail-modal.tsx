@@ -229,7 +229,7 @@ export function NotificationDetailModal({
               <div className="p-3 grid grid-cols-2 gap-y-2 gap-x-4">
                 <div>
                   <p className="text-[10px] text-gray-400 uppercase font-semibold">Code</p>
-                  <p className="text-sm font-mono font-bold text-[#1A3F1C]">{promoData.code}</p>
+                  <p className="text-sm font-mono font-bold text-primary">{promoData.code}</p>
                 </div>
                 <div>
                   <p className="text-[10px] text-gray-400 uppercase font-semibold">Discount</p>

@@ -52,7 +52,7 @@ export function TopChart({ title, statLabel, items, loading = false }: TopChartP
 
   return (
     <div className="w-full">
-      <p className="text-sm font-bold text-[#1a3f1c] mb-3">
+      <p className="text-sm font-bold text-primary mb-3">
         {title} <span className="text-gray-400 font-normal">| Top Chart</span>
       </p>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">

@@ -138,14 +138,11 @@ function ActivityTable({ orders, onView }: { orders: any[]; onView: (id: string)
   }
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-sm">
+      <table className="modern-table">
         <thead>
           <tr className="border-b border-gray-100 bg-gray-50/80">
             {["Order", "Customer", "Vendor", "Status", "Time", ""].map((h, i) => (
-              <th
-                key={i}
-                className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400"
-              >
+              <th key={i} className="text-left font-black">
                 {h}
               </th>
             ))}
@@ -157,33 +154,33 @@ function ActivityTable({ orders, onView }: { orders: any[]; onView: (id: string)
               key={order._id ?? i}
               className="border-b border-gray-50 hover:bg-gray-50/60 transition-colors"
             >
-              <td className="px-4 py-3.5">
+              <td>
                 <span className="font-mono text-[11px] text-gray-500 bg-gray-100 px-2 py-1 rounded">
                   #{order.orderNumber ?? order._id?.slice(-6)?.toUpperCase() ?? "—"}
                 </span>
               </td>
-              <td className="px-4 py-3.5 font-semibold text-gray-800 text-xs max-w-[130px] truncate">
+              <td className="font-semibold text-gray-800 text-xs max-w-[130px] truncate">
                 {resolveCustomerName(order)}
               </td>
-              <td className="px-4 py-3.5 text-gray-500 text-xs max-w-[120px] truncate">
+              <td className="text-gray-500 text-xs max-w-[120px] truncate">
                 {resolveVendorName(order)}
               </td>
-              <td className="px-4 py-3.5">
+              <td>
                 <span
                   className={`text-[10px] uppercase px-2 py-0.5 rounded-full font-black tracking-wider ${statusBadge(order.status)}`}
                 >
                   {order.status ?? "pending"}
                 </span>
               </td>
-              <td className="px-4 py-3.5 text-gray-400 text-xs whitespace-nowrap">
+              <td className="text-gray-400 text-xs whitespace-nowrap">
                 {timeAgo(order.createdAt)}
               </td>
-              <td className="px-4 py-3.5">
+              <td>
                 <button
                   type="button"
                   aria-label="View order"
                   onClick={() => onView(order._id ?? order.id)}
-                  className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-[#1a3f1c] transition-colors"
+                  className="p-1.5 rounded-lg hover:bg-gray-100 text-gray-400 hover:text-primary transition-colors"
                 >
                   <Eye className="w-3.5 h-3.5" />
                 </button>
@@ -252,7 +249,7 @@ export default function OperationsDashboardPage() {
   if (!shouldRender || Reloading) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <Loader2 className="h-10 w-10 animate-spin text-[#1a3f1c]" />
+        <Loader2 className="h-10 w-10 animate-spin text-primary" />
       </div>
     );
   }
@@ -341,7 +338,7 @@ export default function OperationsDashboardPage() {
           <div className="flex items-center justify-between mb-6">
             <div>
               <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-                <LineChartIcon className="w-5 h-5 text-[#1a3f1c]" />
+                <LineChartIcon className="w-5 h-5 text-primary" />
                 Order Trends
               </h2>
               <p className="text-xs text-muted-foreground">
@@ -350,7 +347,7 @@ export default function OperationsDashboardPage() {
             </div>
             <div className="flex items-center gap-4 text-[10px] font-bold uppercase tracking-widest">
               <div className="flex items-center gap-1.5">
-                <div className="w-2.5 h-2.5 rounded-full bg-[#1a3f1c]" />
+                <div className="w-2.5 h-2.5 rounded-full bg-primary" />
                 <span>Successful</span>
               </div>
               <div className="flex items-center gap-1.5">
@@ -433,7 +430,7 @@ export default function OperationsDashboardPage() {
           <CardContent className="p-0">
             <div className="flex items-center justify-between px-5 py-4 border-b border-gray-100">
               <div className="flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-[#1a3f1c]" />
+                <div className="w-2 h-2 rounded-full bg-primary" />
                 <h2 className="text-base font-bold text-foreground">Recent Activity</h2>
                 <span className="text-xs text-muted-foreground bg-gray-100 px-2 py-0.5 rounded-full font-medium">
                   {recentActivity.length} orders
@@ -525,7 +522,7 @@ export default function OperationsDashboardPage() {
           </Card>
 
           {/* Platform Ratings */}
-          <Card className="border border-border rounded-2xl shadow-sm overflow-hidden bg-[#1a3f1c]">
+          <Card className="border border-border rounded-2xl shadow-sm overflow-hidden bg-primary">
             <CardContent className="p-5">
               <p className="text-[10px] font-black uppercase tracking-widest text-white/50 mb-2">
                 Platform Ratings

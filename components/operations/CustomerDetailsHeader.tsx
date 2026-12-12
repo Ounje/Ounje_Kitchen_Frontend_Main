@@ -27,7 +27,7 @@ export function CustomerDetailsHeader({ customer }: CustomerDetailsHeaderProps) 
               />
             </div>
           ) : (
-            <div className="w-16 h-16 rounded-xl bg-[#98ef9b]/40 flex items-center justify-center text-xl font-bold text-[#1a3f1c]">
+            <div className="w-16 h-16 rounded-xl bg-secondary/40 flex items-center justify-center text-xl font-bold text-primary">
               {initials}
             </div>
           )}
