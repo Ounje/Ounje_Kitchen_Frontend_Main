@@ -105,18 +105,29 @@ export default function AdminDashboard() {
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
-  const handlePeriodSelect = (period: typeof selectedPeriod) => {
-    setSelectedPeriod(period);
-    setShowDropdown(false);
+  const loadPeriodRevenue = (period: typeof selectedPeriod) => {
     setPeriodLoading(true);
     dashboardService
       .getRevenue(period.toLowerCase() as "daily" | "weekly" | "monthly" | "yearly")
       .then((res: any) => {
-        const gross = res?.gross ?? res?.data?.gross ?? res?.revenue?.gross ?? null;
-        if (gross !== null) setPeriodRevenue(gross);
+        // Response: { success, period, data: { totalGrossRevenue, ... } }
+        const gross = res?.data?.totalGrossRevenue ?? null;
+        setPeriodRevenue(typeof gross === "number" ? gross : null);
       })
-      .catch(() => {})
+      .catch(() => setPeriodRevenue(null))
       .finally(() => setPeriodLoading(false));
+  };
+
+  // Load the default period's revenue too, so the card matches its label.
+  useEffect(() => {
+    if (shouldRender) loadPeriodRevenue(selectedPeriod);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shouldRender]);
+
+  const handlePeriodSelect = (period: typeof selectedPeriod) => {
+    setSelectedPeriod(period);
+    setShowDropdown(false);
+    loadPeriodRevenue(period);
   };
 
   // ── Guards ─────────────────────────────────────────────────────────────────

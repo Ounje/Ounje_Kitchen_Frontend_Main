@@ -37,7 +37,7 @@ export default function NotificationsList() {
         <CardContent className="p-3 pt-2">
           {isLoading && (
             <div className="flex items-center justify-center h-32">
-              <div className="w-8 h-8 border-4 border-[#1a3f1c] border-t-transparent rounded-full animate-spin" />
+              <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin" />
             </div>
           )}
 

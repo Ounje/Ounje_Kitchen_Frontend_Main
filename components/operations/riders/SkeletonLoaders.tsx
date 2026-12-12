@@ -16,9 +16,9 @@ export function RidersTableSkeleton() {
   return (
     <div className="bg-white rounded-xl overflow-hidden border border-gray-200 w-full">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[900px]">
+        <table className="modern-table min-w-[900px]">
           <thead>
-            <tr className="bg-gray-50 border-b border-gray-100">
+            <tr>
               {[
                 "S/N",
                 "Name",
@@ -38,28 +38,28 @@ export function RidersTableSkeleton() {
           <tbody>
             {[...Array(8)].map((_, i) => (
               <tr key={i} className="border-b border-gray-100">
-                <td className="px-4 py-4">
+                <td>
                   <div className="h-4 w-6 bg-gray-200 rounded animate-pulse" />
                 </td>
-                <td className="px-4 py-4">
+                <td>
                   <div className="h-4 w-32 bg-gray-200 rounded animate-pulse" />
                 </td>
-                <td className="px-4 py-4">
+                <td>
                   <div className="h-4 w-28 bg-gray-200 rounded animate-pulse" />
                 </td>
-                <td className="px-4 py-4">
+                <td>
                   <div className="h-4 w-24 bg-gray-200 rounded animate-pulse" />
                 </td>
-                <td className="px-4 py-4">
+                <td>
                   <div className="h-6 w-16 bg-gray-200 rounded animate-pulse" />
                 </td>
-                <td className="px-4 py-4">
+                <td>
                   <div className="h-6 w-14 bg-gray-200 rounded animate-pulse" />
                 </td>
-                <td className="px-4 py-4">
+                <td>
                   <div className="h-4 w-24 bg-gray-200 rounded animate-pulse" />
                 </td>
-                <td className="px-4 py-4">
+                <td>
                   <div className="flex items-center gap-2">
                     {[1, 2, 3].map((j) => (
                       <div key={j} className="w-8 h-8 rounded-full bg-gray-200 animate-pulse" />

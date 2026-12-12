@@ -81,7 +81,12 @@ function normaliseCustomer(raw: any): Customer {
   const phone = raw.user?.phone ?? raw.phone ?? "";
   const avatar = raw.user?.img ?? raw.user?.avatar ?? raw.img ?? raw.avatar ?? raw.photo ?? "";
   const address =
-    raw.savedAddresses?.[0]?.address ?? raw.savedAddresses?.[0]?.label ?? raw.address ?? "";
+    raw.savedAddresses?.[0]?.address ??
+    raw.savedAddresses?.[0]?.label ??
+    raw.primaryAddress ??
+    raw.user?.address ??
+    raw.address ??
+    "";
 
   const mv = raw.mostUsedVendor;
   const mostUsedVendor: Vendor | null = mv
@@ -119,7 +124,7 @@ function normaliseCustomer(raw: any): Customer {
 // Backend returns:
 // list → { success, count, total, page, pages, customers: [...] }
 // single → { success, data: { customer: {...}, recentOrders: [...] } }
-function normaliseList(res: any): PaginatedCustomers {
+function normaliseList(res: any, requestedLimit?: number): PaginatedCustomers {
   const d = res?.data ?? res;
   const rows: any[] = d?.customers ?? d?.data ?? [];
   const pag = d?.pagination ?? d;
@@ -127,7 +132,7 @@ function normaliseList(res: any): PaginatedCustomers {
     data: rows.map(normaliseCustomer),
     total: pag?.total ?? rows.length,
     page: pag?.page ?? 1,
-    limit: pag?.limit ?? rows.length,
+    limit: pag?.limit ?? requestedLimit ?? (rows.length || 10),
     totalPages: pag?.pages ?? 1,
   };
 }
@@ -142,13 +147,20 @@ export const customerService = {
     // Sending both isActive AND isSuspended at once can produce wrong results
     // if the controller applies them independently (active=true AND suspended=false
     // would exclude customers where isSuspended is simply undefined in the DB).
-    if (accountStatus === "active") query.isActive = "true";
+    // Mirrors deriveStatus(): suspended wins, then inactive = unverified
+    if (accountStatus === "active") {
+      query.isActive = "true";
+      query.isSuspended = "false";
+    }
     if (accountStatus === "suspended") query.isSuspended = "true";
-    if (accountStatus === "unverified") query.isActive = "false";
+    if (accountStatus === "unverified") {
+      query.isActive = "false";
+      query.isSuspended = "false";
+    }
     // No filter set → returns all customers (correct default for the list page)
 
     const res = (await apiClient.get(ENDPOINTS.OPERATIONS.CUSTOMERS, { params: query })) as any;
-    return normaliseList(res);
+    return normaliseList(res, params.limit);
   },
 
   async getCustomerById(id: string): Promise<Customer> {

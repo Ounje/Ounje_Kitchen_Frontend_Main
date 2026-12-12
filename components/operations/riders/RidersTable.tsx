@@ -18,7 +18,6 @@ interface RidersTableProps {
 const MODE_LABEL: Record<string, string> = {
   motorcycle: "Motorcycle",
   bicycle: "Bicycle",
-  car: "Car",
 };
 
 export function RidersTable({ riders, currentPage, pageLimit }: RidersTableProps) {

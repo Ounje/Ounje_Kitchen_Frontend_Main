@@ -226,18 +226,13 @@ export default function PermissionsPage() {
 
             {/* Feature table */}
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="modern-table">
                 <thead>
                   <tr className="border-b border-border bg-muted/40">
-                    <th
-                      className="px-5 py-2.5 text-left text-[10px] font-black uppercase tracking-widest text-muted-foreground w-48"
-                      style={{ color: role.color }}
-                    >
+                    <th className="text-left font-black w-48" style={{ color: role.color }}>
                       Area / Module
                     </th>
-                    <th className="px-5 py-2.5 text-left text-[10px] font-black uppercase tracking-widest text-muted-foreground">
-                      Features / Capabilities
-                    </th>
+                    <th className="text-left font-black">Features / Capabilities</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -246,10 +241,10 @@ export default function PermissionsPage() {
                       key={f.area}
                       className={`border-b border-border/50 last:border-0 ${i % 2 === 0 ? "" : "bg-muted/20"}`}
                     >
-                      <td className="px-5 py-3 font-semibold text-foreground whitespace-nowrap align-top">
+                      <td className="font-semibold text-foreground whitespace-nowrap align-top">
                         {f.area}
                       </td>
-                      <td className="px-5 py-3 text-muted-foreground">{f.capabilities}</td>
+                      <td className="text-muted-foreground">{f.capabilities}</td>
                     </tr>
                   ))}
                 </tbody>

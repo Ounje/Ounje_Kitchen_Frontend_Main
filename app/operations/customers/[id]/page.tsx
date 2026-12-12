@@ -22,32 +22,28 @@ export default function CustomerDetailsPage() {
   const [vendorLoading, setVendorLoading] = useState(true);
 
   useEffect(() => {
-    const fetchCustomerDetails = async () => {
+    let cancelled = false;
+    (async () => {
       try {
         setLoading(true);
-        const data = await customerService.getCustomerById(customerId);
-        setCustomer(data);
-      } catch (error: any) {
-        toast.error(error.message || "Failed to load customer details");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    const fetchMostUsedVendor = async () => {
-      try {
         setVendorLoading(true);
-        const data = await customerService.getMostUsedVendor(customerId);
-        setVendor(data);
+        // mostUsedVendor comes back on the same customer record — one request
+        const data = await customerService.getCustomerById(customerId);
+        if (cancelled) return;
+        setCustomer(data);
+        setVendor(data.mostUsedVendor ?? null);
       } catch (error: any) {
-        console.error("Failed to load vendor:", error);
+        if (!cancelled) toast.error(error.message || "Failed to load customer details");
       } finally {
-        setVendorLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+          setVendorLoading(false);
+        }
       }
+    })();
+    return () => {
+      cancelled = true;
     };
-
-    fetchCustomerDetails();
-    fetchMostUsedVendor();
   }, [customerId]);
 
   if (loading) return <CustomerDetailsSkeleton />;

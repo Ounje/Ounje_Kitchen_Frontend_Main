@@ -26,6 +26,15 @@ const STATUS_CONFIG: Record<string, { label: string; className: string }> = {
   declined: { label: "Declined", className: "bg-red-100 text-red-700" },
 };
 
+/** ISO/Date → value for <input type="datetime-local"> in the user's local time. */
+function toLocalInput(value?: string | Date | null): string {
+  if (!value) return "";
+  const d = new Date(value);
+  if (Number.isNaN(d.getTime())) return "";
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
 export default function PromosPage() {
   const queryClient = useQueryClient();
   const confirm = useConfirm();
@@ -78,9 +87,9 @@ export default function PromosPage() {
 
   const updateMutation = useMutation({
     mutationFn: ({ id, data }: { id: string; data: any }) => promoService.updatePromo(id, data),
-    onSuccess: () => {
+    onSuccess: (res: any) => {
       queryClient.invalidateQueries({ queryKey: ["promos"] });
-      toast.success("Promo updated successfully");
+      toast.success(res?.message || "Promo updated successfully");
       setIsDialogOpen(false);
     },
     onError: (err: any) => toast.error(err.message || "Failed to update promo"),
@@ -88,9 +97,9 @@ export default function PromosPage() {
 
   const toggleMutation = useMutation({
     mutationFn: (id: string) => promoService.togglePromo(id),
-    onSuccess: () => {
+    onSuccess: (res: any) => {
       queryClient.invalidateQueries({ queryKey: ["promos"] });
-      toast.success("Status toggled");
+      toast.success(res?.message || "Status updated");
     },
     onError: (err: any) => toast.error(err.message || "Failed to toggle status"),
   });
@@ -128,15 +137,16 @@ export default function PromosPage() {
         name: promo.name || "",
         eventName: promo.eventName || "",
         code: promo.code || "",
-        validUntil: promo.validUntil ? new Date(promo.validUntil).toISOString().slice(0, 16) : "",
+        validUntil: toLocalInput(promo.expiresAt ?? promo.validUntil),
         type: promo.type || promo.discountType || "percentage",
         value: promo.value || promo.discountValue || "",
         usageLimit: promo.usageLimit || promo.maxTotalUses || "100",
         maxUsesPerUser: promo.maxUsesPerUser || "1",
         minOrderValue: promo.minOrderValue || "0",
-        applicableTo: promo.applicableTo || "all",
+        applicableTo:
+          (Array.isArray(promo.applicableTo) ? promo.applicableTo[0] : promo.applicableTo) || "all",
       });
-      setIsDateConfirmed(!!promo.validUntil);
+      setIsDateConfirmed(!!(promo.expiresAt ?? promo.validUntil));
     } else {
       setFormData({
         name: "",
@@ -463,15 +473,18 @@ export default function PromosPage() {
                           ({promo.type})
                         </span>
                         <div className="text-[10px] text-primary font-normal uppercase">
-                          Applies to: {promo.applicableTo || "all"}
+                          Applies to:{" "}
+                          {(Array.isArray(promo.applicableTo)
+                            ? promo.applicableTo.join(", ")
+                            : promo.applicableTo) || "all"}
                         </div>
                       </td>
                       <td className="text-gray-600 text-xs">₦{promo.minOrderValue}</td>
                       <td className="text-gray-500 text-xs whitespace-nowrap">
-                        {promo.validUntil ? (
+                        {(promo.expiresAt ?? promo.validUntil) ? (
                           <span className="flex items-center gap-1">
                             <Calendar className="w-3 h-3" />
-                            {new Date(promo.validUntil).toLocaleDateString()}
+                            {new Date(promo.expiresAt ?? promo.validUntil).toLocaleDateString()}
                           </span>
                         ) : (
                           "—"
@@ -508,8 +521,19 @@ export default function PromosPage() {
                             size="sm"
                             className="h-8 w-8 p-0 text-gray-400 hover:text-primary hover:bg-primary/5"
                             onClick={() => toggleMutation.mutate(promo.id || promo._id)}
-                            disabled={toggleMutation.isPending}
-                            title="Toggle status"
+                            disabled={
+                              toggleMutation.isPending ||
+                              !["active", "inactive"].includes(promo.status ?? "active")
+                            }
+                            title={
+                              promo.status === "pending_approval"
+                                ? "Awaiting Super Admin approval"
+                                : promo.status === "declined"
+                                  ? "Declined — edit to resubmit"
+                                  : promo.isActive !== false
+                                    ? "Deactivate"
+                                    : "Activate"
+                            }
                           >
                             {promo.isActive !== false ? (
                               <ToggleRight className="w-4 h-4 text-green-500" />

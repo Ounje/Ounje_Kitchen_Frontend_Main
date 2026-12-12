@@ -44,7 +44,7 @@ export default function RiderDocumentPage() {
         <div className="flex items-start justify-between mb-6">
           <div className="flex-1 min-w-0">
             <h1 className="text-2xl sm:text-3xl font-bold text-primary">Document Upload</h1>
-            <div className="h-1 w-full mt-2 rounded" style={{ backgroundColor: "#1E90FF" }} />
+            <div className="h-1 w-full mt-2 rounded bg-sky-500" />
           </div>
           <button
             onClick={() => router.back()}

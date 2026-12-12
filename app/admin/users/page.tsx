@@ -1,5 +1,6 @@
 "use client";
 
+import { NativeSelect } from "@/components/ui/native-select";
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -404,16 +405,16 @@ export default function UsersPage() {
         {/* Header */}
         <div className="flex items-center justify-between gap-4">
           <h1 className="text-3xl md:text-4xl font-bold text-foreground">Users & Staff</h1>
-          <select
+          <NativeSelect
+            className="w-auto min-w-40"
             value={userType}
             onChange={(e) => handleTypeChange(e.target.value as UserType)}
-            className="px-4 py-2 rounded-lg bg-secondary text-secondary-foreground font-semibold border border-border cursor-pointer outline-none"
           >
             <option value="riders">Riders</option>
             <option value="vendors">Vendors</option>
             <option value="customers">Customers</option>
             <option value="staff">Staff</option>
-          </select>
+          </NativeSelect>
           <Button
             variant="outline"
             onClick={handleExportCSV}
@@ -493,10 +494,10 @@ export default function UsersPage() {
               <label className="block text-sm font-medium text-foreground mb-2">
                 Account Status
               </label>
-              <select
+              <NativeSelect
                 value={filterStatus}
                 onChange={(e) => setFilterStatus(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg border border-border bg-background text-foreground outline-none focus:ring-2 focus:ring-primary/30 text-sm cursor-pointer"
+                className="w-full"
               >
                 <option value="">All statuses</option>
                 <option value="active">Active</option>
@@ -505,7 +506,7 @@ export default function UsersPage() {
                   <option value="pending">Pending</option>
                 )}
                 {userType === "staff" && <option value="deactivated">Deactivated</option>}
-              </select>
+              </NativeSelect>
             </div>
           </div>
         </div>
@@ -528,78 +529,42 @@ export default function UsersPage() {
         {/* Table */}
         <div className="bg-card rounded-xl border border-border overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="modern-table">
               <thead>
-                <tr className="bg-secondary border-b border-border">
-                  <th className="px-6 py-4 text-left font-semibold text-secondary-foreground w-14">
-                    S/N
-                  </th>
-                  <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                    Name
-                  </th>
+                <tr>
+                  <th className="text-left w-14">S/N</th>
+                  <th className="text-left">Name</th>
 
                   {userType === "riders" && (
                     <>
-                      <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                        Delivery Type
-                      </th>
-                      <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                        Address
-                      </th>
-                      <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                        Status
-                      </th>
-                      <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                        Total Deliveries
-                      </th>
+                      <th className="text-left">Delivery Type</th>
+                      <th className="text-left">Address</th>
+                      <th className="text-left">Status</th>
+                      <th className="text-left">Total Deliveries</th>
                     </>
                   )}
                   {userType === "vendors" && (
                     <>
-                      <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                        Delivery Type
-                      </th>
-                      <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                        Address
-                      </th>
-                      <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                        Status
-                      </th>
-                      <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                        Total Orders
-                      </th>
+                      <th className="text-left">Delivery Type</th>
+                      <th className="text-left">Address</th>
+                      <th className="text-left">Status</th>
+                      <th className="text-left">Total Orders</th>
                     </>
                   )}
                   {userType === "customers" && (
                     <>
-                      <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                        Email
-                      </th>
-                      <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                        Address
-                      </th>
-                      <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                        Status
-                      </th>
-                      <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                        Total Orders
-                      </th>
+                      <th className="text-left">Email</th>
+                      <th className="text-left">Address</th>
+                      <th className="text-left">Status</th>
+                      <th className="text-left">Total Orders</th>
                     </>
                   )}
                   {userType === "staff" && (
                     <>
-                      <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                        Email
-                      </th>
-                      <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                        Department
-                      </th>
-                      <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                        Status
-                      </th>
-                      <th className="px-6 py-4 text-left font-semibold text-secondary-foreground">
-                        Line Manager
-                      </th>
+                      <th className="text-left">Email</th>
+                      <th className="text-left">Department</th>
+                      <th className="text-left">Status</th>
+                      <th className="text-left">Line Manager</th>
                     </>
                   )}
                 </tr>

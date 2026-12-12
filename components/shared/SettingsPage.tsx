@@ -500,8 +500,7 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
             <Button
               onClick={handleAvatarClick}
               disabled={uploadingAvatar}
-              className="gap-2"
-              style={{ backgroundColor: "#1a3f1c" }}
+              className="gap-2 bg-primary"
             >
               <Camera className="h-4 w-4" />
               Change Picture
@@ -613,17 +612,12 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           {!isEditMode ? (
             <>
-              <Button
-                onClick={handleEditClick}
-                className="px-8 py-6 text-base"
-                style={{ backgroundColor: "#1a3f1c" }}
-              >
+              <Button onClick={handleEditClick} className="px-8 py-6 text-base bg-primary">
                 Edit Information
               </Button>
               <Button
                 onClick={handlePasswordChangeClick}
-                className="px-8 py-6 text-base"
-                style={{ backgroundColor: "#ffca3a", color: "#1a3f1c" }}
+                className="px-8 py-6 text-base bg-brand-yellow text-primary"
               >
                 Change Password
               </Button>
@@ -640,8 +634,7 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
               <Button
                 onClick={handleSaveChanges}
                 disabled={saving}
-                className="px-8 py-6 text-base"
-                style={{ backgroundColor: "#1a3f1c" }}
+                className="px-8 py-6 text-base bg-primary"
               >
                 {saving ? (
                   <>
@@ -676,21 +669,13 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
                 </div>
               ) : (
                 <div className="overflow-x-auto">
-                  <table className="w-full text-sm">
+                  <table className="modern-table">
                     <thead>
                       <tr className="border-b border-gray-100 bg-gray-50/80">
-                        <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                          Date &amp; Time
-                        </th>
-                        <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                          Action
-                        </th>
-                        <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                          IP Address
-                        </th>
-                        <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                          Status
-                        </th>
+                        <th className="text-left font-black">Date &amp; Time</th>
+                        <th className="text-left font-black">Action</th>
+                        <th className="text-left font-black">IP Address</th>
+                        <th className="text-left font-black">Status</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -701,10 +686,10 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
                             key={log._id}
                             className="border-b border-gray-50 hover:bg-gray-50/50 transition-colors"
                           >
-                            <td className="px-4 py-3 text-gray-500 text-xs whitespace-nowrap">
+                            <td className="text-gray-500 text-xs whitespace-nowrap">
                               {formatActivityDate(log.createdAt)}
                             </td>
-                            <td className="px-4 py-3">
+                            <td>
                               <Badge
                                 variant="outline"
                                 className={`text-[10px] font-bold uppercase tracking-wider border ${ACTIVITY_ACTION_COLORS[log.action] ?? "bg-gray-100 text-gray-600 border-gray-200"}`}
@@ -712,10 +697,10 @@ export default function SettingsPage({ apiService, onAvatarUpdate }: SettingsPag
                                 {log.action?.replace(/_/g, " ")}
                               </Badge>
                             </td>
-                            <td className="px-4 py-3 text-gray-500 text-xs font-mono">
+                            <td className="text-gray-500 text-xs font-mono">
                               {log.ipAddress || "—"}
                             </td>
-                            <td className="px-4 py-3">
+                            <td>
                               <Badge
                                 variant="outline"
                                 className={`text-[10px] font-bold border ${status.cls}`}

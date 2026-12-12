@@ -118,6 +118,39 @@ export function OrderTimeline({ order }: { order: any }) {
 
   const status = (order.status || "").toLowerCase();
   const paymentStatus = (order.paymentStatus || "").toLowerCase();
+  const subStatus = (order.subStatus || "").toLowerCase();
+
+  // How far the order has got. subStatus is the precise stage (status "riding"
+  // covers everything from looking_for_rider to on_the_way); the status map is
+  // the fallback for old orders without one.
+  const SUB_STAGE: Record<string, number> = {
+    confirming: 0,
+    pending: 0,
+    confirmed: 1,
+    packaging: 2,
+    preparing: 2,
+    packaged: 3,
+    ready: 3,
+    looking_for_rider: 3,
+    ready_for_pickup: 3,
+    rider_assigned: 4,
+    picked_up: 5,
+    on_the_way: 6,
+    rider_arrived: 6,
+    delivered: 7,
+  };
+  const STATUS_STAGE: Record<string, number> = {
+    confirming: 0,
+    pending: 0,
+    packaging: 2,
+    preparing: 2,
+    ready: 3,
+    assigned: 4,
+    riding: 5,
+    delivered: 7,
+    completed: 7,
+  };
+  const stage = SUB_STAGE[subStatus] ?? STATUS_STAGE[status] ?? 0;
 
   // Helper to determine step status
   const getStepStatus = (
@@ -165,9 +198,8 @@ export function OrderTimeline({ order }: { order: any }) {
       icon: <Store className="w-5 h-5" />,
       status: getStepStatus(
         3,
-        !!order.acceptedAt ||
-          ["preparing", "ready", "picked_up", "riding", "delivered"].includes(status),
-        status === "pending" && paymentStatus === "paid"
+        !!order.acceptedAt || stage >= 1,
+        stage === 0 && paymentStatus === "paid"
       ),
       timestamp: order.acceptedAt,
     },
@@ -175,55 +207,35 @@ export function OrderTimeline({ order }: { order: any }) {
       title: "Vendor Preparing",
       description: "Kitchen is preparing your meal.",
       icon: <ChefHat className="w-5 h-5" />,
-      status: getStepStatus(
-        4,
-        !!order.preparingAt || ["ready", "picked_up", "riding", "delivered"].includes(status),
-        status === "preparing"
-      ),
+      status: getStepStatus(4, !!order.preparingAt || stage >= 3, stage === 1 || stage === 2),
       timestamp: order.preparingAt,
     },
     {
       title: "Order Ready",
       description: "Meal is ready for pickup.",
       icon: <CheckCircle2 className="w-5 h-5" />,
-      status: getStepStatus(
-        5,
-        !!order.readyAt || ["picked_up", "riding", "delivered"].includes(status),
-        status === "ready"
-      ),
+      status: getStepStatus(5, !!order.readyAt || stage >= 3, false),
       timestamp: order.readyAt,
     },
     {
       title: "Rider Assigned",
       description: order.rider ? `Rider has been assigned.` : "Waiting for rider assignment.",
       icon: <Bike className="w-5 h-5" />,
-      status: getStepStatus(
-        6,
-        !!order.riderAssignedAt || !!order.rider,
-        status === "ready" && !order.rider
-      ),
+      status: getStepStatus(6, !!order.riderAssignedAt || !!order.rider || stage >= 4, stage === 3),
       timestamp: order.riderAssignedAt,
     },
     {
       title: "Order Picked Up",
       description: "Rider has collected the order from vendor.",
       icon: <Package className="w-5 h-5" />,
-      status: getStepStatus(
-        7,
-        !!order.pickedUpAt || ["riding", "delivered"].includes(status),
-        status === "picked_up"
-      ),
+      status: getStepStatus(7, !!order.pickedUpAt || stage >= 5, stage === 4),
       timestamp: order.pickedUpAt,
     },
     {
       title: "On The Way",
       description: "Rider is en route to customer location.",
       icon: <MapPin className="w-5 h-5" />,
-      status: getStepStatus(
-        8,
-        !!order.inTransitAt || status === "riding" || status === "delivered",
-        status === "riding"
-      ),
+      status: getStepStatus(8, !!order.inTransitAt || stage >= 6, stage === 5),
       timestamp: order.inTransitAt,
     },
     {
@@ -233,7 +245,7 @@ export function OrderTimeline({ order }: { order: any }) {
       status: getStepStatus(
         9,
         !!order.codeSentAt || status === "delivered",
-        status === "riding" && !!order.deliveryOtpSentAt
+        stage >= 5 && stage < 7 && !!order.deliveryOtpSentAt
       ),
       timestamp: order.codeSentAt || order.deliveryOtpSentAt,
     },

@@ -1,5 +1,6 @@
 "use client";
 
+import { NativeSelect } from "@/components/ui/native-select";
 import { useState, useEffect, useCallback } from "react";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -387,16 +388,16 @@ export default function RevenuePage() {
       {/* Header */}
       <div className="flex items-center justify-between gap-4">
         <h1 className="text-3xl md:text-4xl font-bold text-foreground">Finance</h1>
-        <select
+        <NativeSelect
+          className="w-auto min-w-36"
           value={period}
           onChange={(e) => setPeriod(e.target.value as Period)}
-          className="px-4 py-2 rounded-lg bg-secondary text-secondary-foreground font-semibold border border-border cursor-pointer outline-none"
         >
           <option value="daily">Daily</option>
           <option value="weekly">Weekly</option>
           <option value="monthly">Monthly</option>
           <option value="yearly">Yearly</option>
-        </select>
+        </NativeSelect>
       </div>
 
       {/* Tabs */}

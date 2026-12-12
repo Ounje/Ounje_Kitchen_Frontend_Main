@@ -193,6 +193,7 @@ export const ENDPOINTS = {
 
     // Vendors
     VENDORS: "/api/operations/vendors",
+    VENDORS_TOP: "/api/operations/vendors/top",
     VENDOR_BY_ID: (id: string) => `/api/operations/vendors/${id}`,
     VENDOR_VERIFY: (id: string) => `/api/operations/vendors/${id}/verify`,
     VENDOR_SUSPEND: (id: string) => `/api/operations/vendors/${id}/suspend`,
@@ -202,6 +203,7 @@ export const ENDPOINTS = {
 
     // Riders
     RIDERS: "/api/operations/riders",
+    RIDERS_TOP: "/api/operations/riders/top",
     RIDER_BY_ID: (id: string) => `/api/operations/riders/${id}`,
     RIDER_SUSPEND: (id: string) => `/api/operations/riders/${id}/suspend`,
     RIDER_ACTIVATE: (id: string) => `/api/operations/riders/${id}/activate`,

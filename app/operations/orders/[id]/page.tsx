@@ -437,7 +437,8 @@ export default function OrderDetailsPage({ params }: PageProps) {
   const riderAlertRound = order.riderAlertRound ?? 0;
   const riderAlertLastSentAt = order.riderAlertLastSentAt;
   const riderAlertCappedOut = !!order.riderAlertCappedOut;
-  // Admin-marked "ready", or an app order that is waiting for a rider.
+  // Mirrors the backend's isAwaitingRider: an order in the "riding" stage still
+  // waiting for a rider (older admin updates stored status "ready").
   const canAlertRiders =
     !hasRider &&
     (status === "ready" ||
@@ -523,7 +524,7 @@ export default function OrderDetailsPage({ params }: PageProps) {
             className={`py-3 px-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors ${
               tab === t.id
                 ? "bg-primary text-white"
-                : "bg-secondary text-primary hover:bg-[#88df8b]"
+                : "bg-secondary text-primary hover:bg-secondary/80"
             }`}
           >
             {t.label}

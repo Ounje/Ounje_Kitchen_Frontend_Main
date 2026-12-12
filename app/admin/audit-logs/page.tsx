@@ -237,11 +237,11 @@ export default function AdminAuditLogsPage() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-[#1a3f1c] flex items-center justify-center">
-            <ShieldAlert className="w-5 h-5 text-[#ffca3a]" />
+          <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center">
+            <ShieldAlert className="w-5 h-5 text-brand-yellow" />
           </div>
           <div>
-            <h1 className="text-xl font-black text-[#1a3f1c]">Audit Logs</h1>
+            <h1 className="text-xl font-black text-primary">Audit Logs</h1>
             <p className="text-xs text-gray-500">Complete activity trail across all portals</p>
           </div>
         </div>
@@ -311,7 +311,7 @@ export default function AdminAuditLogsPage() {
                       value={userEmailSearch}
                       onChange={(e) => setUserEmailSearch(e.target.value)}
                       onClick={(e) => e.stopPropagation()}
-                      className="w-full pl-6 pr-2 py-1 text-xs border border-gray-200 rounded-lg outline-none focus:ring-1 focus:ring-[#1a3f1c]/30"
+                      className="w-full pl-6 pr-2 py-1 text-xs border border-gray-200 rounded-lg outline-none focus:ring-1 focus:ring-primary/30"
                     />
                   </div>
                 </div>
@@ -409,27 +409,15 @@ export default function AdminAuditLogsPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="modern-table">
               <thead>
                 <tr className="border-b border-gray-100 bg-gray-50/80">
-                  <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400 whitespace-nowrap">
-                    Date &amp; Time
-                  </th>
-                  <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                    User Email
-                  </th>
-                  <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                    Portal / Role
-                  </th>
-                  <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                    Action
-                  </th>
-                  <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                    IP Address
-                  </th>
-                  <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                    Status
-                  </th>
+                  <th className="text-left font-black whitespace-nowrap">Date &amp; Time</th>
+                  <th className="text-left font-black">User Email</th>
+                  <th className="text-left font-black">Portal / Role</th>
+                  <th className="text-left font-black">Action</th>
+                  <th className="text-left font-black">IP Address</th>
+                  <th className="text-left font-black">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -442,16 +430,16 @@ export default function AdminAuditLogsPage() {
                           key={log._id}
                           className="border-b border-gray-50 hover:bg-gray-50/50 transition-colors"
                         >
-                          <td className="px-4 py-3 text-gray-400 text-xs whitespace-nowrap">
+                          <td className="text-gray-400 text-xs whitespace-nowrap">
                             {formatDate(log.createdAt)}
                           </td>
-                          <td className="px-4 py-3 text-gray-700 font-medium text-xs truncate max-w-40">
+                          <td className="text-gray-700 font-medium text-xs truncate max-w-40">
                             {resolveEmail(log.performedBy)}
                           </td>
-                          <td className="px-4 py-3 text-gray-500 text-xs capitalize">
+                          <td className="text-gray-500 text-xs capitalize">
                             {resolveRole(log.performedBy)}
                           </td>
-                          <td className="px-4 py-3">
+                          <td>
                             <Badge
                               variant="outline"
                               className={`text-[10px] font-bold uppercase tracking-wider border ${ACTION_COLORS[log.action] ?? "bg-gray-100 text-gray-600 border-gray-200"}`}
@@ -459,10 +447,10 @@ export default function AdminAuditLogsPage() {
                               {actionLabel(log.action)}
                             </Badge>
                           </td>
-                          <td className="px-4 py-3 text-gray-500 text-xs font-mono">
+                          <td className="text-gray-500 text-xs font-mono">
                             {log.ipAddress || "—"}
                           </td>
-                          <td className="px-4 py-3">
+                          <td>
                             <Badge
                               variant="outline"
                               className={`text-[10px] font-bold border ${status.cls}`}

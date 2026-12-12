@@ -133,7 +133,7 @@ export default function OTPVerificationModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-md" style={{ backgroundColor: "#e8f7e8" }}>
+      <DialogContent className="sm:max-w-md bg-secondary/20">
         {/* Close button */}
         <button
           onClick={() => onOpenChange(false)}

@@ -48,8 +48,11 @@ export const notificationService = {
     return await apiClient.delete(ENDPOINTS.SHARED.NOTIFICATION_DELETE(id));
   },
 
-  async deleteAll() {
-    return await apiClient.delete(ENDPOINTS.SHARED.NOTIFICATIONS + "/delete-all");
+  /** Clears one portal's own notifications (broadcasts and other portals are kept). */
+  async deleteAll(targetPortal: string) {
+    return await apiClient.delete(ENDPOINTS.SHARED.NOTIFICATIONS + "/delete-all", {
+      params: { targetPortal },
+    });
   },
 };
 

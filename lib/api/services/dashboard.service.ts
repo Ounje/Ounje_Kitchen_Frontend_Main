@@ -18,8 +18,12 @@ export const dashboardService = {
   async getRevenue(
     period: "daily" | "weekly" | "monthly" | "yearly" = "weekly"
   ): Promise<RevenueData> {
+    // Backend expects today | week | month | year (anything else = all time).
+    const backendPeriod = { daily: "today", weekly: "week", monthly: "month", yearly: "year" }[
+      period
+    ];
     const res = await apiClient.get<RevenueData>(ENDPOINTS.SUPERADMIN.REVENUE, {
-      params: { period },
+      params: { period: backendPeriod },
     });
     return res;
   },

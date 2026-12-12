@@ -19,9 +19,16 @@ export interface CatalogItem extends CatalogItemData {
 
 export interface CustomerRewardEntry {
   _id: string;
-  customer: { _id: string; name: string; email: string; phone: string };
+  customer: {
+    _id: string;
+    name?: string;
+    email?: string;
+    phone?: string;
+    // name/email/phone live on the linked app user
+    user?: { _id: string; name?: string; email?: string; phone?: string };
+  };
   catalogItem: { _id: string; label: string; category: string; rewardType: string };
-  order?: { _id: string; orderRef: string; totalPrice: number };
+  order?: { _id: string; orderNumber?: string; totalPrice: number };
   category: string;
   rewardType: string;
   label: string;

@@ -16,10 +16,7 @@ export default function ConfirmPasswordChangeModal({
 }: ConfirmPasswordChangeModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        className="sm:max-w-sm p-0 overflow-hidden"
-        style={{ backgroundColor: "#1a3f1c", borderRadius: "1rem" }}
-      >
+      <DialogContent className="sm:max-w-sm p-0 overflow-hidden bg-primary rounded-2xl">
         {/* ✅ ADD THIS - Hidden but accessible to screen readers */}
         <DialogTitle className="sr-only">Confirm Password Change</DialogTitle>
 
@@ -31,15 +28,13 @@ export default function ConfirmPasswordChangeModal({
           <div className="flex gap-4 justify-center">
             <Button
               onClick={() => onOpenChange(false)}
-              className="px-8 py-6 text-base font-semibold"
-              style={{ backgroundColor: "#ffca3a", color: "#1a3f1c" }}
+              className="px-8 py-6 text-base font-semibold bg-brand-yellow text-primary"
             >
               No
             </Button>
             <Button
               onClick={onConfirm}
-              className="px-8 py-6 text-base font-semibold"
-              style={{ backgroundColor: "#98ef9b", color: "#1a3f1c" }}
+              className="px-8 py-6 text-base font-semibold bg-secondary text-primary"
             >
               Yes
             </Button>

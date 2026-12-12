@@ -488,6 +488,7 @@ export default function SurgePricingPage() {
                     </div>
                     <div className="flex items-center gap-2 text-sm text-gray-500">
                       <NativeSelect
+                        className="w-24"
                         title="Start hour"
                         value={slot.startHour}
                         onChange={(e) => updateSlot(i, { startHour: Number(e.target.value) })}
@@ -500,6 +501,7 @@ export default function SurgePricingPage() {
                       </NativeSelect>
                       <span>to</span>
                       <NativeSelect
+                        className="w-24"
                         title="End hour"
                         value={slot.endHour}
                         onChange={(e) => updateSlot(i, { endHour: Number(e.target.value) })}
