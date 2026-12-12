@@ -35,13 +35,22 @@ const GROUPBY_MAP: Record<Period, string> = {
   yearly: "month",
 };
 
-// How many trend data points to request per period
-const TREND_LIMIT: Record<Period, number> = {
-  daily: 24, // 24 hours
-  weekly: 7, // 7 days
-  monthly: 30, // ~30 days
-  yearly: 12, // 12 months
-};
+// How many trend points to request, so the chart covers the same span as the
+// totals: today (24 hours), the last 7 days, this month (days so far) and this
+// year (months so far).
+function trendLimit(period: Period): number {
+  const now = new Date();
+  switch (period) {
+    case "daily":
+      return 24;
+    case "weekly":
+      return 7;
+    case "monthly":
+      return now.getDate();
+    case "yearly":
+      return now.getMonth() + 1;
+  }
+}
 
 const TAB_CONFIG: { id: RevenueTab; label: string }[] = [
   { id: "gross", label: "Gross Revenue" },
@@ -236,10 +245,12 @@ function PerformerCard({
   title,
   performer,
   subtitle,
+  countLabel = "orders",
 }: {
   title: string;
   performer: TopPerformer;
   subtitle?: string;
+  countLabel?: string;
 }) {
   return (
     <div className="bg-secondary rounded-xl p-6 border border-border space-y-4">
@@ -264,12 +275,14 @@ function PerformerCard({
             </p>
           )}
           {performer.orders != null && (
-            <p className="text-xs text-muted-foreground">{performer.orders} orders</p>
+            <p className="text-xs text-muted-foreground">
+              {performer.orders} {countLabel}
+            </p>
           )}
         </div>
       </div>
       <div className="bg-primary text-primary-foreground rounded-xl p-4 text-center">
-        <p className="text-sm font-medium mb-1">Total Revenue</p>
+        <p className="text-sm font-medium mb-1">Earned</p>
         <p className="text-xl font-bold">{fmtCurrency(performer.revenue)}</p>
       </div>
     </div>
@@ -295,7 +308,7 @@ export default function RevenuePage() {
   const [trendsLoading, setTrendsLoading] = useState(true);
   const [trendsError, setTrendsError] = useState<string | null>(null);
 
-  // Top performers state (only loaded for monthly/yearly)
+  // Top performers state
   const [topVendors, setTopVendors] = useState<TopPerformer[]>([]);
   const [topRiders, setTopRiders] = useState<TopPerformer[]>([]);
   const [performersLoading, setPerformersLoading] = useState(false);
@@ -328,7 +341,7 @@ export default function RevenuePage() {
     try {
       const res = await superAdminApi.dashboard.getRevenueTrends({
         groupBy: gb,
-        limit: TREND_LIMIT[p],
+        limit: trendLimit(p),
       });
       setTrends(res.data ?? []);
     } catch (err: any) {
@@ -367,19 +380,14 @@ export default function RevenuePage() {
   useEffect(() => {
     fetchAnalytics(period);
     fetchTrends(period);
-    if (period === "monthly" || period === "yearly") {
-      fetchTopPerformers(period);
-    } else {
-      setTopVendors([]);
-      setTopRiders([]);
-    }
+    fetchTopPerformers(period);
   }, [period, fetchAnalytics, fetchTrends, fetchTopPerformers]);
 
   // ── Derived values ───────────────────────────────────────────────────────
 
   const tabValue = analytics ? getTabValue(analytics, activeTab) : null;
   const duration = periodDurationLabel(period);
-  const showTopPerformers = period === "monthly" || period === "yearly";
+  const hasSales = (analytics?.count ?? 0) > 0;
 
   // ── Render ───────────────────────────────────────────────────────────────
 
@@ -387,7 +395,12 @@ export default function RevenuePage() {
     <div className="space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between gap-4">
-        <h1 className="text-3xl md:text-4xl font-bold text-foreground">Finance</h1>
+        <div>
+          <h1 className="text-3xl md:text-4xl font-bold text-foreground">Revenue</h1>
+          <p className="text-sm text-muted-foreground mt-1">
+            From paid orders · same figures as the Finance portal
+          </p>
+        </div>
         <NativeSelect
           className="w-auto min-w-36"
           value={period}
@@ -464,23 +477,20 @@ export default function RevenuePage() {
               <p className="text-foreground font-medium">
                 Revenue Generated: {fmtCurrency(analytics.totalGrossRevenue)}
               </p>
-              {analytics.count > 0 && (
-                <p className="text-foreground font-medium">
-                  Total Records: {analytics.count.toLocaleString()}
-                </p>
-              )}
+              <p className="text-foreground font-medium">
+                Paid Orders: {analytics.count.toLocaleString()}
+              </p>
             </>
           )}
 
           {activeTab === "expenses" && (
             <>
               <p className="text-foreground font-medium">
-                Expenses Paid: {fmtCurrency(analytics.totalExpenses)}
+                Owed to vendors and riders: {fmtCurrency(analytics.totalExpenses)}
               </p>
-              <div className="pt-2 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+              <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                 <ExpenseBreakdown label="Vendor Payouts" value={analytics.totalVendorPayouts} />
                 <ExpenseBreakdown label="Rider Payouts" value={analytics.totalRiderPayouts} />
-                <ExpenseBreakdown label="Platform Fees" value={analytics.totalPlatformFees} />
               </div>
             </>
           )}
@@ -491,9 +501,15 @@ export default function RevenuePage() {
                 Net Revenue: {fmtCurrency(analytics.totalNetRevenue)}
               </p>
               <p className="text-sm text-muted-foreground">
-                Gross {fmtCurrency(analytics.totalGrossRevenue)} − Expenses{" "}
-                {fmtCurrency(analytics.totalExpenses)}
+                The platform&apos;s share: menu markups plus service fees.
               </p>
+              <div className="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                <ExpenseBreakdown label="Service Fees" value={analytics.totalPlatformFees} />
+                <ExpenseBreakdown
+                  label="Markups"
+                  value={Math.max(0, analytics.totalNetRevenue - analytics.totalPlatformFees)}
+                />
+              </div>
             </>
           )}
         </div>
@@ -512,12 +528,16 @@ export default function RevenuePage() {
             Retry
           </button>
         </div>
-      ) : trends.length > 0 ? (
+      ) : trends.some((p) => p.orders > 0) ? (
         <TrendChart points={trends} tab={activeTab} groupBy={groupBy} />
-      ) : null}
+      ) : (
+        <div className="bg-secondary rounded-xl p-6 border border-border text-sm text-muted-foreground text-center">
+          No paid orders in this period yet.
+        </div>
+      )}
 
       {/* Top performers */}
-      {showTopPerformers && (
+      {(performersLoading || performersError || hasSales) && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {performersLoading ? (
             <>
@@ -526,16 +546,14 @@ export default function RevenuePage() {
             </>
           ) : performersError ? (
             <div className="col-span-full bg-secondary rounded-xl p-4 border border-border text-sm text-muted-foreground text-center">
-              {/* ⚠️ BACKEND REQUIREMENT: Add GET /api/superadmin/revenue/top-vendors
-                  and GET /api/superadmin/revenue/top-riders endpoints.
-                  These currently exist only in the Finance portal (/api/finance/...).
-                  Until they are added to the superadmin portal, this section stays empty. */}
               Top performer data unavailable
             </div>
           ) : (
             <>
               {topVendors[0] && <PerformerCard title="Top Vendor" performer={topVendors[0]} />}
-              {topRiders[0] && <PerformerCard title="Top Rider" performer={topRiders[0]} />}
+              {topRiders[0] && (
+                <PerformerCard title="Top Rider" performer={topRiders[0]} countLabel="deliveries" />
+              )}
             </>
           )}
         </div>

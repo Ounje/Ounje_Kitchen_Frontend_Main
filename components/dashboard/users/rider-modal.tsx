@@ -14,10 +14,17 @@ export function RiderModalContent({ rider: rowData, onClose }: RiderModalContent
   const [rider, setRider] = useState<Rider>(rowData);
   const [loading, setLoading] = useState(true);
 
+  // List rows from the backend carry only _id (staff rows also have id).
+  const rowId = rowData.id ?? (rowData as { _id?: string })._id;
+
   useEffect(() => {
+    if (!rowId) {
+      setLoading(false);
+      return;
+    }
     let cancelled = false;
     superAdminApi.riders
-      .getById(rowData.id)
+      .getById(rowId)
       .then((res) => {
         if (!cancelled) setRider(res.data.rider);
       })
@@ -30,7 +37,7 @@ export function RiderModalContent({ rider: rowData, onClose }: RiderModalContent
     return () => {
       cancelled = true;
     };
-  }, [rowData.id]);
+  }, [rowId]);
 
   const phone = rider.phoneNumber ?? rider.phone ?? "—";
   const status = rider.statusOfAccount ?? rider.status ?? "—";

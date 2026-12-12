@@ -336,9 +336,15 @@ export default function OperationsTransactionsPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <StatCard
           icon={<TrendingUp className="h-5 w-5 text-white" />}
-          label="Total Revenue"
+          label="Payments Received"
           value={statsLoading ? "—" : fmt(stats?.totalRevenue)}
-          sub={statsLoading ? "" : `${stats?.successful ?? 0} successful payments`}
+          sub={
+            statsLoading
+              ? ""
+              : stats?.refundedAmount > 0
+                ? `${fmt(stats.refundedAmount)} later refunded`
+                : `${stats?.successful ?? 0} successful payments`
+          }
           color="bg-primary"
         />
         <StatCard

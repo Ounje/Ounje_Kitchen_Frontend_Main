@@ -14,10 +14,17 @@ export function VendorModalContent({ vendor: rowData, onClose }: VendorModalCont
   const [vendor, setVendor] = useState<Vendor>(rowData);
   const [loading, setLoading] = useState(true);
 
+  // List rows from the backend carry only _id (staff rows also have id).
+  const rowId = rowData.id ?? (rowData as { _id?: string })._id;
+
   useEffect(() => {
+    if (!rowId) {
+      setLoading(false);
+      return;
+    }
     let cancelled = false;
     superAdminApi.vendors
-      .getById(rowData.id)
+      .getById(rowId)
       .then((res) => {
         if (!cancelled) setVendor(res.data.vendor);
       })
@@ -30,7 +37,7 @@ export function VendorModalContent({ vendor: rowData, onClose }: VendorModalCont
     return () => {
       cancelled = true;
     };
-  }, [rowData.id]);
+  }, [rowId]);
 
   const phone = vendor.phoneNumber ?? vendor.phone ?? "—";
   const status = vendor.statusOfAccount ?? vendor.status ?? "—";

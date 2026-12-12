@@ -202,7 +202,7 @@ function CreateUserModal({ onClose, onCreated }: CreateUserModalProps) {
             <Label className="text-xs font-bold text-gray-700">
               Temporary Password{" "}
               <span className="font-normal text-gray-400">
-                (optional — defaults to Change@1234)
+                (optional — a random one is generated and emailed if left blank)
               </span>
             </Label>
             <Input
