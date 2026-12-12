@@ -14,10 +14,17 @@ export function CustomerModalContent({ customer: rowData, onClose }: CustomerMod
   const [customer, setCustomer] = useState<Customer>(rowData);
   const [loading, setLoading] = useState(true);
 
+  // List rows from the backend carry only _id (staff rows also have id).
+  const rowId = rowData.id ?? (rowData as { _id?: string })._id;
+
   useEffect(() => {
+    if (!rowId) {
+      setLoading(false);
+      return;
+    }
     let cancelled = false;
     superAdminApi.customers
-      .getById(rowData.id)
+      .getById(rowId)
       .then((res) => {
         if (!cancelled) setCustomer(res.data.customer);
       })
@@ -30,7 +37,7 @@ export function CustomerModalContent({ customer: rowData, onClose }: CustomerMod
     return () => {
       cancelled = true;
     };
-  }, [rowData.id]);
+  }, [rowId]);
 
   const phone = customer.phoneNumber ?? customer.phone ?? "—";
   const address = customer.address ?? "—";

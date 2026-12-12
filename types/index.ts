@@ -130,11 +130,13 @@ export interface DashboardUsers {
 export interface DashboardOrders {
   total: number;
   active: number;
-  delivered: number;
+  deliveredOrders: number;
 }
 
 export interface DashboardRatings {
-  total: number;
+  totalRatings: number;
+  excellentRatings: number;
+  goodRatings: number;
 }
 
 export interface DashboardQueries {

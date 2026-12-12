@@ -203,7 +203,15 @@ export default function AdminDashboard() {
 
       {/* Stats grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <StatsCard icon={Users} value={(users?.total ?? 0).toLocaleString()} label="Total Users" />
+        <StatsCard
+          icon={Users}
+          value={(
+            (users?.customers ?? 0) +
+            (users?.vendors ?? 0) +
+            (users?.riders ?? 0)
+          ).toLocaleString()}
+          label="Total Users"
+        />
         <StatsCard
           icon={ShoppingCart}
           value={(orders?.total ?? 0).toLocaleString()}
@@ -225,11 +233,11 @@ export default function AdminDashboard() {
         <StatsCard
           icon={HelpCircle}
           value={(queries?.open ?? 0).toLocaleString()}
-          label="Total Queries"
+          label="Open Queries"
         />
         <StatsCard
           icon={Star}
-          value={(ratings?.total ?? 0).toLocaleString()}
+          value={(ratings?.totalRatings ?? 0).toLocaleString()}
           label="Total Ratings"
         />
       </div>

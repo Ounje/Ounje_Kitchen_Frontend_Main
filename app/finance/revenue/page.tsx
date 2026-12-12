@@ -38,7 +38,7 @@ function RevenueStatCard({
       <div className="flex items-center gap-2 mb-1">
         <span className="text-xl">{icon}</span>
         <span className="text-2xl sm:text-3xl font-bold text-[#1a3f1c]">
-          {value >= 1000 ? value.toLocaleString() : value}
+          ₦{(Number(value) || 0).toLocaleString("en-NG", { maximumFractionDigits: 2 })}
         </span>
       </div>
       <p className="text-sm font-semibold mb-1 text-[#1a3f1c]">{label}</p>
@@ -48,7 +48,12 @@ function RevenueStatCard({
         </p>
       )}
       {change !== undefined && (
-        <p className="text-xs font-semibold mt-1 text-[#1a3f1c]">↑ +{change}%</p>
+        <p
+          className={`text-xs font-semibold mt-1 ${change < 0 ? "text-red-700" : "text-[#1a3f1c]"}`}
+        >
+          {change < 0 ? `↓ ${change}%` : change > 0 ? `↑ +${change}%` : "No change"} vs previous
+          period
+        </p>
       )}
     </div>
   );

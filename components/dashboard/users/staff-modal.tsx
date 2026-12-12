@@ -14,10 +14,17 @@ export function StaffModalContent({ staff: rowData, onClose }: StaffModalContent
   const [staff, setStaff] = useState<Staff>(rowData);
   const [loading, setLoading] = useState(true);
 
+  // List rows from the backend carry only _id (staff rows also have id).
+  const rowId = rowData.id ?? (rowData as { _id?: string })._id;
+
   useEffect(() => {
+    if (!rowId) {
+      setLoading(false);
+      return;
+    }
     let cancelled = false;
     superAdminApi.staff
-      .getById(rowData.id)
+      .getById(rowId)
       .then((res) => {
         if (!cancelled) setStaff(res.data);
       })
@@ -30,7 +37,7 @@ export function StaffModalContent({ staff: rowData, onClose }: StaffModalContent
     return () => {
       cancelled = true;
     };
-  }, [rowData.id]);
+  }, [rowId]);
 
   const phone = staff.phoneNumber ?? staff.phone ?? "—";
   const status = staff.statusOfAccount ?? staff.status ?? "—";
