@@ -1,4 +1,5 @@
 "use client";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
@@ -298,16 +299,14 @@ export default function ReviewDetailsModal({
   const title = type === "vendor" ? "Vendor's Review" : "Rider's Review";
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/35"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div className="bg-secondary/10 rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent
+        showCloseButton={false}
+        className="p-0 gap-0  rounded-2xl shadow-2xl sm:max-w-3xl max-h-[90vh] flex flex-col overflow-hidden"
+      >
         {/* Header */}
         <div className="flex items-center justify-between px-6 pt-5 pb-3 border-b border-gray-200 bg-secondary/10">
-          <h2 className="text-lg font-bold text-gray-900">{title}</h2>
+          <DialogTitle className="text-lg font-bold text-gray-900">{title}</DialogTitle>
           <button
             type="button"
             aria-label="Close"
@@ -369,7 +368,7 @@ export default function ReviewDetailsModal({
         <div className="px-6 pb-5 bg-secondary/10">
           <ActionButtons onAction={handleAction} />
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

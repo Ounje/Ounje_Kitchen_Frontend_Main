@@ -72,7 +72,7 @@ export function NotificationBell({ className, portal }: NotificationBellProps) {
   });
 
   const clearMutation = useMutation({
-    mutationFn: () => notificationService.deleteAll(),
+    mutationFn: () => notificationService.deleteAll(portal ?? "Admin"),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["notifications"] });
       setOpen(false);

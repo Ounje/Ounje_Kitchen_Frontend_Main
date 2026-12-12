@@ -23,33 +23,29 @@ export default function VendorDetailsPage() {
   const [isExplorer, setIsExplorer] = useState(false);
 
   useEffect(() => {
-    const fetchVendorDetails = async () => {
+    let cancelled = false;
+    (async () => {
       try {
         setLoading(true);
+        setBuyerLoading(true);
+        // mostFrequentBuyer comes back on the same vendor record — one request
         const data = await vendorService.getVendorById(vendorId);
+        if (cancelled) return;
         setVendor(data);
+        setBuyer(data.mostFrequentBuyer ?? null);
         setIsExplorer(data.isExplorer);
       } catch (error: any) {
-        toast.error(error.message || "Failed to load vendor details");
+        if (!cancelled) toast.error(error.message || "Failed to load vendor details");
       } finally {
-        setLoading(false);
+        if (!cancelled) {
+          setLoading(false);
+          setBuyerLoading(false);
+        }
       }
+    })();
+    return () => {
+      cancelled = true;
     };
-
-    const fetchMostFrequentBuyer = async () => {
-      try {
-        setBuyerLoading(true);
-        const data = await vendorService.getMostFrequentBuyer(vendorId);
-        setBuyer(data);
-      } catch (error: any) {
-        console.error("Failed to load buyer:", error);
-      } finally {
-        setBuyerLoading(false);
-      }
-    };
-
-    fetchVendorDetails();
-    fetchMostFrequentBuyer();
   }, [vendorId]);
 
   if (loading) return <VendorDetailsSkeleton />;

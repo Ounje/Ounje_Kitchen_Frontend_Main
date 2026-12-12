@@ -24,10 +24,7 @@ export default function PasswordChangeSuccessModal({
 
   return (
     <Dialog open={open} onOpenChange={() => {}}>
-      <DialogContent
-        className="sm:max-w-sm p-0 overflow-hidden"
-        style={{ backgroundColor: "#1a3f1c" }}
-      >
+      <DialogContent className="sm:max-w-sm p-0 overflow-hidden bg-primary">
         <DialogTitle className="sr-only">Password Changed Successfully</DialogTitle>
 
         <div className="p-8 text-center space-y-6">
@@ -44,8 +41,7 @@ export default function PasswordChangeSuccessModal({
 
           <Button
             onClick={handleContinue}
-            className="w-full py-6 text-base font-semibold"
-            style={{ backgroundColor: "#98ef9b", color: "#1a3f1c" }}
+            className="w-full py-6 text-base font-semibold bg-secondary text-primary"
           >
             Continue to Login
           </Button>

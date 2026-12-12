@@ -77,10 +77,14 @@ function normaliseVendor(raw: any): Vendor {
   const isActive = raw.isActive !== false;
   const accountStatus: Vendor["accountStatus"] = isSuspended ? "suspended" : "active";
 
-  // Business status
+  const store = Array.isArray(raw.storeDetails) ? (raw.storeDetails[0] ?? {}) : {};
+  const cacNumber = store.CACNumber ?? raw.cacNumber ?? raw.cac ?? "";
+
+  // Business status: verified by ops → registered; CAC submitted but not yet
+  // verified → pending; no CAC at all → unregistered
   let businessStatus: Vendor["businessStatus"] = "unregistered";
-  if (raw.isVerified === true) businessStatus = "registered";
-  else if (raw.isVerified === null) businessStatus = "pending";
+  if (raw.isVerified === true || store.isVerifiedBusiness === true) businessStatus = "registered";
+  else if (cacNumber || store.needsCACSupport) businessStatus = "pending";
 
   // Phone — vendor profile stores it at top level or via owner populate
   const phone = String(raw.owner?.phone ?? raw.phone ?? raw.phoneNumber ?? "");
@@ -89,7 +93,8 @@ function normaliseVendor(raw: any): Vendor {
   const address = raw.location?.address ?? raw.address ?? "";
 
   // Avatar / photo
-  const avatar = raw.photo ?? raw.logo ?? raw.image ?? raw.owner?.avatar ?? "";
+  const avatar =
+    raw.profileImage || raw.logoUrl || raw.photo || raw.owner?.img || raw.owner?.avatar || "";
 
   // Ratings
   const rating = raw.averageRating ?? raw.rating ?? 0;
@@ -117,7 +122,7 @@ function normaliseVendor(raw: any): Vendor {
   return {
     id,
     _id: id,
-    name: raw.name ?? "",
+    name: store.storeName || raw.name || "",
     phone,
     address,
     avatar,
@@ -126,8 +131,8 @@ function normaliseVendor(raw: any): Vendor {
     isActive,
     isSuspended,
     isVerified: raw.isVerified,
-    cacNumber: raw.cacNumber ?? raw.cac ?? "",
-    serviceType: raw.serviceType ?? raw.businessType ?? "",
+    cacNumber,
+    serviceType: store.storeType ?? store.servicesOffered ?? raw.serviceType ?? "",
     rating,
     ratingCount,
     successfulOrders,
@@ -141,7 +146,7 @@ function normaliseVendor(raw: any): Vendor {
   };
 }
 
-function normaliseList(res: any): PaginatedVendors {
+function normaliseList(res: any, requestedLimit?: number): PaginatedVendors {
   // Operations vendorController returns FLAT shape:
   // { success, count, total, page, pages, data: [...vendors] }
   // IT vendorController returns WRAPPED shape:
@@ -156,7 +161,7 @@ function normaliseList(res: any): PaginatedVendors {
     total = res.total ?? rows.length;
     page = res.page ?? 1;
     pages = res.pages ?? 1;
-    limit = res.limit ?? rows.length;
+    limit = res.limit ?? requestedLimit ?? (rows.length || 10);
   } else {
     // Wrapped: data is an object containing vendors + pagination
     const d = res?.data ?? res;
@@ -165,7 +170,7 @@ function normaliseList(res: any): PaginatedVendors {
     total = pag?.total ?? rows.length;
     page = pag?.page ?? 1;
     pages = pag?.pages ?? 1;
-    limit = pag?.limit ?? rows.length;
+    limit = pag?.limit ?? requestedLimit ?? (rows.length || 10);
   }
 
   return {
@@ -182,33 +187,30 @@ export const vendorService = {
   async getVendors(params: VendorFilters = {}): Promise<PaginatedVendors> {
     const { accountStatus, businessStatus, ...rest } = params;
     const query: Record<string, any> = { ...rest };
-    if (accountStatus === "active") query.isActive = "true";
+    if (accountStatus === "active") query.isSuspended = "false";
     if (accountStatus === "suspended") query.isSuspended = "true";
     if (businessStatus === "registered") query.isVerified = "true";
     if (businessStatus === "unregistered") query.isVerified = "false";
 
     const res = (await apiClient.get(ENDPOINTS.OPERATIONS.VENDORS, { params: query })) as any;
-    return normaliseList(res);
+    return normaliseList(res, params.limit);
   },
 
-  // Top 3 vendors by completed orders — derived client-side (no dedicated endpoint)
+  // Top 3 vendors by delivered orders — server-side aggregate over all orders
   async getTopVendors(): Promise<TopVendor[]> {
-    const res = (await apiClient.get(ENDPOINTS.OPERATIONS.VENDORS, {
-      params: { isActive: "true", page: 1, limit: 20 },
+    const res = (await apiClient.get(ENDPOINTS.OPERATIONS.VENDORS_TOP, {
+      params: { limit: 3 },
     })) as any;
-    const { vendors } = normaliseList(res);
-    return vendors
-      .sort((a, b) => b.successfulOrders - a.successfulOrders)
-      .slice(0, 3)
-      .map((v, i) => ({
-        id: v.id,
-        name: v.name,
-        phone: v.phone,
-        location: v.address,
-        avatar: v.avatar,
-        completedOrders: v.successfulOrders,
-        rank: (i + 1) as 1 | 2 | 3,
-      }));
+    const rows: any[] = res?.data ?? [];
+    return rows.map((r: any, i: number) => ({
+      id: String(r.id ?? r._id ?? ""),
+      name: r.name ?? "",
+      phone: r.phone ?? "",
+      location: r.location ?? "",
+      avatar: r.avatar ?? "",
+      completedOrders: r.completedOrders ?? 0,
+      rank: (i + 1) as 1 | 2 | 3,
+    }));
   },
 
   async getVendorById(id: string): Promise<Vendor> {

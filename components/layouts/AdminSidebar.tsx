@@ -94,13 +94,13 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
           <div className="flex items-center gap-3">
             <Avatar className="h-10 w-10 shrink-0 ring-2 ring-white/20">
               {avatarUrl && <AvatarImage src={avatarUrl} alt={fullName} className="object-cover" />}
-              <AvatarFallback className="bg-[#98ef9b] text-[#1a3f1c] font-bold text-sm">
+              <AvatarFallback className="bg-secondary text-primary font-bold text-sm">
                 {initials}
               </AvatarFallback>
             </Avatar>
             <div className="min-w-0">
               <p className="text-white font-semibold text-sm truncate">{fullName}</p>
-              <span className="inline-block mt-0.5 text-[10px] font-bold uppercase tracking-wider bg-[#ffca3a]/20 text-[#ffca3a] px-2 py-0.5 rounded-full">
+              <span className="inline-block mt-0.5 text-[10px] font-bold uppercase tracking-wider bg-brand-yellow/20 text-brand-yellow px-2 py-0.5 rounded-full">
                 Super Admin
               </span>
             </div>
@@ -127,10 +127,10 @@ export default function AdminSidebar({ isOpen, onClose }: AdminSidebarProps) {
                       if (window.innerWidth < 1024) onClose();
                     }}
                     className={`relative flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-150 group
-                      ${isActive ? "bg-[#ffca3a] text-[#1a3f1c] font-bold shadow-sm" : "text-white/65 hover:text-white hover:bg-white/8"}`}
+                      ${isActive ? "bg-brand-yellow text-primary font-bold shadow-sm" : "text-white/65 hover:text-white hover:bg-white/8"}`}
                   >
                     <Icon
-                      className={`h-4 w-4 shrink-0 ${isActive ? "text-[#1a3f1c]" : "text-white/50 group-hover:text-white/80"}`}
+                      className={`h-4 w-4 shrink-0 ${isActive ? "text-primary" : "text-white/50 group-hover:text-white/80"}`}
                     />
                     <span className="truncate">{item.name}</span>
                   </Link>

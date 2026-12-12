@@ -63,7 +63,7 @@ export default function Header({ onMenuClick }: HeaderProps) {
             {user?.avatar && (
               <AvatarImage src={user.avatar} alt={fullName} className="object-cover" />
             )}
-            <AvatarFallback className="bg-[#98ef9b] text-[#1a3f1c] font-bold text-xs">
+            <AvatarFallback className="bg-secondary text-primary font-bold text-xs">
               {initials}
             </AvatarFallback>
           </Avatar>

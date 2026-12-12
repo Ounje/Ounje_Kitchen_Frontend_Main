@@ -39,7 +39,7 @@ export default function NotificationItem({ notification }: NotificationItemProps
       {/* Avatar with type icon overlay */}
       <div className="relative shrink-0">
         <Avatar className="h-10 w-10">
-          <AvatarFallback className="bg-[#1A3F1C]/10 text-[#1A3F1C] text-xs font-bold">
+          <AvatarFallback className="bg-primary/10 text-primary text-xs font-bold">
             {initials}
           </AvatarFallback>
         </Avatar>

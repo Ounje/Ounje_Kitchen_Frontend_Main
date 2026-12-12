@@ -1,4 +1,5 @@
 "use client";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 import { useState, useEffect, useCallback } from "react";
 import { apiClient } from "@/lib/client";
@@ -122,15 +123,18 @@ function CreateUserModal({ onClose, onCreated }: CreateUserModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md">
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent
+        showCloseButton={false}
+        className="p-0 gap-0 bg-white rounded-2xl shadow-2xl sm:max-w-md"
+      >
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-[#1a3f1c] flex items-center justify-center">
-              <Plus className="w-4 h-4 text-[#ffca3a]" />
+            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+              <Plus className="w-4 h-4 text-brand-yellow" />
             </div>
-            <h2 className="text-base font-black text-[#1a3f1c]">Create New User</h2>
+            <DialogTitle className="text-base font-black text-primary">Create New User</DialogTitle>
           </div>
           <button
             type="button"
@@ -223,8 +227,7 @@ function CreateUserModal({ onClose, onCreated }: CreateUserModalProps) {
             <Button
               type="submit"
               disabled={submitting}
-              className="flex-1 h-10 rounded-xl text-sm font-bold"
-              style={{ backgroundColor: "#1a3f1c" }}
+              className="flex-1 h-10 rounded-xl text-sm font-bold bg-primary"
             >
               {submitting ? (
                 <>
@@ -237,8 +240,8 @@ function CreateUserModal({ onClose, onCreated }: CreateUserModalProps) {
             </Button>
           </div>
         </form>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -272,14 +275,17 @@ function ResetPasswordModal({ user, onClose }: ResetPasswordModalProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-sm">
+    <Dialog open onOpenChange={(o) => !o && onClose()}>
+      <DialogContent
+        showCloseButton={false}
+        className="p-0 gap-0 bg-white rounded-2xl shadow-2xl sm:max-w-sm"
+      >
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded-lg bg-yellow-100 flex items-center justify-center">
               <KeyRound className="w-4 h-4 text-yellow-700" />
             </div>
-            <h2 className="text-base font-black text-gray-900">Reset Password</h2>
+            <DialogTitle className="text-base font-black text-gray-900">Reset Password</DialogTitle>
           </div>
           <button
             type="button"
@@ -328,8 +334,8 @@ function ResetPasswordModal({ user, onClose }: ResetPasswordModalProps) {
             </Button>
           </div>
         </form>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 
@@ -413,11 +419,11 @@ export default function UserManagementPage() {
         {/* Header */}
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#1a3f1c] flex items-center justify-center">
-              <Users className="w-5 h-5 text-[#ffca3a]" />
+            <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center">
+              <Users className="w-5 h-5 text-brand-yellow" />
             </div>
             <div>
-              <h1 className="text-xl font-black text-[#1a3f1c]">User Management</h1>
+              <h1 className="text-xl font-black text-primary">User Management</h1>
               <p className="text-xs text-gray-500">Manage portal user accounts</p>
             </div>
           </div>
@@ -435,8 +441,7 @@ export default function UserManagementPage() {
             <Button
               size="sm"
               onClick={() => setShowCreateModal(true)}
-              className="gap-2 font-bold"
-              style={{ backgroundColor: "#1a3f1c" }}
+              className="gap-2 font-bold bg-primary"
             >
               <Plus className="w-4 h-4" />
               Create User
@@ -497,27 +502,15 @@ export default function UserManagementPage() {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="modern-table">
                 <thead>
                   <tr className="border-b border-gray-100 bg-gray-50/80">
-                    <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                      Email
-                    </th>
-                    <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                      Portal / Role
-                    </th>
-                    <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                      Status
-                    </th>
-                    <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                      Must Change PW
-                    </th>
-                    <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                      Date Created
-                    </th>
-                    <th className="px-4 py-3 text-left text-[10px] font-black uppercase tracking-widest text-gray-400">
-                      Actions
-                    </th>
+                    <th className="text-left font-black">Email</th>
+                    <th className="text-left font-black">Portal / Role</th>
+                    <th className="text-left font-black">Status</th>
+                    <th className="text-left font-black">Must Change PW</th>
+                    <th className="text-left font-black">Date Created</th>
+                    <th className="text-left font-black">Actions</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -530,7 +523,7 @@ export default function UserManagementPage() {
                             key={user.id}
                             className="border-b border-gray-50 hover:bg-gray-50/50 transition-colors"
                           >
-                            <td className="px-4 py-3">
+                            <td>
                               <div>
                                 <p className="text-gray-800 font-medium text-xs">{user.email}</p>
                                 <p className="text-gray-400 text-[11px]">
@@ -538,7 +531,7 @@ export default function UserManagementPage() {
                                 </p>
                               </div>
                             </td>
-                            <td className="px-4 py-3">
+                            <td>
                               <Badge
                                 variant="outline"
                                 className="text-[10px] font-bold uppercase tracking-wider border bg-gray-100 text-gray-600 border-gray-200"
@@ -546,7 +539,7 @@ export default function UserManagementPage() {
                                 {ROLE_LABELS[user.role] ?? user.role}
                               </Badge>
                             </td>
-                            <td className="px-4 py-3">
+                            <td>
                               <Badge
                                 variant="outline"
                                 className={`text-[10px] font-bold border ${
@@ -558,7 +551,7 @@ export default function UserManagementPage() {
                                 {user.isActive ? "Active" : "Inactive"}
                               </Badge>
                             </td>
-                            <td className="px-4 py-3">
+                            <td>
                               <Badge
                                 variant="outline"
                                 className={`text-[10px] font-bold border ${
@@ -570,10 +563,10 @@ export default function UserManagementPage() {
                                 {user.mustChangePassword ? "Yes" : "No"}
                               </Badge>
                             </td>
-                            <td className="px-4 py-3 text-gray-400 text-xs whitespace-nowrap">
+                            <td className="text-gray-400 text-xs whitespace-nowrap">
                               {formatDate(user.createdAt)}
                             </td>
-                            <td className="px-4 py-3">
+                            <td>
                               <div className="flex items-center gap-1.5 flex-wrap">
                                 {user.isActive ? (
                                   <button

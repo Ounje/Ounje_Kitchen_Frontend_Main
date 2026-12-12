@@ -1,4 +1,5 @@
 "use client";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 
 import { NativeSelect } from "@/components/ui/native-select";
 import { useState, useCallback, useEffect } from "react";
@@ -16,7 +17,6 @@ import {
   CheckCircle,
   RefreshCw,
   Users,
-  ChevronDown,
   Compass,
   Info,
 } from "lucide-react";
@@ -461,28 +461,16 @@ function CatalogTab() {
       </div>
 
       {/* Delete confirmation */}
-      {deleteConfirmId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white rounded-2xl p-6 max-w-sm w-full mx-4 space-y-4 shadow-xl">
-            <h3 className="font-semibold text-gray-900">Delete reward item?</h3>
-            <p className="text-sm text-gray-500">
-              This is permanent. Consider deactivating instead to preserve history.
-            </p>
-            <div className="flex gap-3">
-              <Button variant="outline" className="flex-1" onClick={() => setDeleteConfirmId(null)}>
-                Cancel
-              </Button>
-              <Button
-                className="flex-1 bg-red-600 hover:bg-red-700 text-white"
-                disabled={deleteMutation.isPending}
-                onClick={() => deleteMutation.mutate(deleteConfirmId)}
-              >
-                {deleteMutation.isPending ? "Deleting…" : "Delete"}
-              </Button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        open={!!deleteConfirmId}
+        onOpenChange={(o) => !o && setDeleteConfirmId(null)}
+        loading={deleteMutation.isPending}
+        onConfirm={() => deleteConfirmId && deleteMutation.mutate(deleteConfirmId)}
+        destructive
+        title="Delete this reward item?"
+        description="This is permanent. Consider deactivating it instead to preserve history."
+        confirmText="Delete"
+      />
     </div>
   );
 }
@@ -561,13 +549,16 @@ function LedgerTab() {
       {/* Filter */}
       <div className="flex items-center gap-3">
         <div className="relative">
-          <NativeSelect value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+          <NativeSelect
+            className="w-auto min-w-40"
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+          >
             <option value="">All statuses</option>
             <option value="unlocked">Unlocked</option>
             <option value="redeemed">Redeemed</option>
             <option value="expired">Expired</option>
           </NativeSelect>
-          <ChevronDown className="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" />
         </div>
         <span className="text-sm text-gray-400">{pagination.total} records</span>
       </div>
@@ -608,8 +599,12 @@ function LedgerTab() {
                 <tr key={entry._id} className="hover:bg-gray-50 transition-colors">
                   <td>
                     <div>
-                      <p className="font-medium text-gray-900">{entry.customer?.name ?? "—"}</p>
-                      <p className="text-xs text-gray-400">{entry.customer?.phone ?? ""}</p>
+                      <p className="font-medium text-gray-900">
+                        {entry.customer?.name || entry.customer?.user?.name || "—"}
+                      </p>
+                      <p className="text-xs text-gray-400">
+                        {entry.customer?.user?.phone ?? entry.customer?.phone ?? ""}
+                      </p>
                     </div>
                   </td>
                   <td className="text-gray-700">{entry.label}</td>
@@ -725,7 +720,7 @@ function LuckyOrderTab() {
     setDrawing(true);
     try {
       const res = await rewardsService.runLuckyOrderDraw();
-      toast.success(`🎉 Winner selected: ${res.data?.winner?.name}`);
+      toast.success(`🎉 Winner selected: ${res.data?.winner?.name ?? "a customer"}`);
       refetchToday();
       refetchPool();
       loadHistory(1);

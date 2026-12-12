@@ -5,6 +5,7 @@ import { useState, useEffect, useCallback } from "react";
 import { operationsService } from "@/lib/api/services/operations.service";
 import { Star, Phone, MapPin, X, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 interface Rider {
@@ -208,10 +209,9 @@ function RiderCard({
                      transition-opacity flex items-center gap-2
                      ${
                        availability.canAssign
-                         ? "hover:opacity-90 disabled:opacity-50"
-                         : "cursor-not-allowed opacity-40"
+                         ? "bg-primary hover:opacity-90 disabled:opacity-50"
+                         : "bg-gray-500 cursor-not-allowed opacity-40"
                      }`}
-          style={{ backgroundColor: availability.canAssign ? "#1a3f1c" : "#6b7280" }}
         >
           {assigning ? <Loader2 className="h-4 w-4 animate-spin" /> : "Assign"}
         </button>
@@ -349,21 +349,17 @@ export default function AssignRiderModal({ open, orderId, orderZone, onClose, on
   const unavailableCount = filtered.length - availableCount;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ backgroundColor: "rgba(0,0,0,0.45)" }}
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
-      }}
-    >
-      <div
-        className="w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col"
-        style={{ backgroundColor: "#e8f7e8", maxHeight: "90vh" }}
+    <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
+      <DialogContent
+        showCloseButton={false}
+        className="sm:max-w-2xl p-0 gap-0 rounded-2xl overflow-hidden flex flex-col max-h-[90vh] bg-[color-mix(in_oklab,var(--secondary)_20%,white)]"
       >
         {/* Header */}
         <div className="px-6 pt-5 pb-3 flex items-center justify-between flex-shrink-0">
           <div className="flex-1" />
-          <h2 className="text-xl font-bold text-gray-900 text-center flex-1">Assign a Rider</h2>
+          <DialogTitle className="text-xl font-bold text-gray-900 text-center flex-1">
+            Assign a Rider
+          </DialogTitle>
           <div className="flex-1 flex justify-end">
             <button
               onClick={onClose}
@@ -409,8 +405,7 @@ export default function AssignRiderModal({ open, orderId, orderZone, onClose, on
 
           <button
             onClick={handleSearch}
-            className="h-9 px-5 rounded-lg text-sm font-bold text-white flex items-center gap-2 hover:opacity-90 transition-opacity"
-            style={{ backgroundColor: "#1a3f1c" }}
+            className="h-9 px-5 rounded-lg text-sm font-bold text-white flex items-center gap-2 hover:opacity-90 transition-opacity bg-primary"
           >
             Search
           </button>
@@ -466,7 +461,7 @@ export default function AssignRiderModal({ open, orderId, orderZone, onClose, on
             ))
           )}
         </div>
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

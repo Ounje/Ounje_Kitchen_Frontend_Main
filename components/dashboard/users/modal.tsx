@@ -1,21 +1,27 @@
 "use client";
 
 import { ReactNode } from "react";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
   children: ReactNode;
+  /** Screen-reader title; the content renders its own visible heading. */
+  title?: string;
 }
 
-export function Modal({ isOpen, onClose, children }: ModalProps) {
-  if (!isOpen) return null;
-
+/** Details modal shell — standard Dialog (Escape/overlay close, focus trap). */
+export function Modal({ isOpen, onClose, children, title = "Details" }: ModalProps) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-      <div className="bg-card rounded-lg shadow-2xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto relative">
+    <Dialog open={isOpen} onOpenChange={(o) => !o && onClose()}>
+      <DialogContent
+        showCloseButton={false}
+        className="max-h-[90vh] w-full gap-0 overflow-y-auto p-0 sm:max-w-2xl"
+      >
+        <DialogTitle className="sr-only">{title}</DialogTitle>
         {children}
-      </div>
-    </div>
+      </DialogContent>
+    </Dialog>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 
 import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -521,49 +522,24 @@ export default function RegionsPage() {
       </div>
 
       {/* Delete confirmation dialog */}
-      {deleteConfirmId &&
-        (() => {
-          const target = regions.find((r) => r._id === deleteConfirmId);
-          return (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm">
-              <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl p-6 max-w-sm w-full mx-4 space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0">
-                    <Trash2 className="w-5 h-5 text-red-600" />
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-gray-900 dark:text-white">Delete Region</h3>
-                    <p className="text-xs text-gray-500">This cannot be undone</p>
-                  </div>
-                </div>
-                <p className="text-sm text-gray-700 dark:text-gray-300">
-                  Are you sure you want to permanently delete{" "}
-                  <span className="font-semibold text-gray-900 dark:text-white">
-                    {target?.name}
-                  </span>
-                  ? All vendor assignments to this region will be unlinked.
-                </p>
-                <div className="flex gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setDeleteConfirmId(null)}
-                    className="flex-1 px-4 py-2 rounded-xl border border-gray-200 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="button"
-                    disabled={deleteMutation.isPending}
-                    onClick={() => deleteMutation.mutate(deleteConfirmId)}
-                    className="flex-1 px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold transition-colors disabled:opacity-60"
-                  >
-                    {deleteMutation.isPending ? "Deleting…" : "Yes, Delete"}
-                  </button>
-                </div>
-              </div>
-            </div>
-          );
-        })()}
+      <ConfirmDialog
+        open={!!deleteConfirmId}
+        onOpenChange={(o) => !o && setDeleteConfirmId(null)}
+        loading={deleteMutation.isPending}
+        onConfirm={() => deleteConfirmId && deleteMutation.mutate(deleteConfirmId)}
+        destructive
+        title="Delete this region?"
+        description={
+          <>
+            <span className="font-semibold text-foreground">
+              {regions.find((r) => r._id === deleteConfirmId)?.name}
+            </span>{" "}
+            will be permanently deleted and all vendor assignments to it will be unlinked. This
+            cannot be undone.
+          </>
+        }
+        confirmText="Delete region"
+      />
 
       {/* Vendor Assignment Panel — shown below table when a region is selected */}
       {expandedRegion &&

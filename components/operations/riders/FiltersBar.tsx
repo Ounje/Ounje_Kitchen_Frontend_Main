@@ -76,7 +76,6 @@ export function FiltersBar({ onSearch, onReset }: FiltersBarProps) {
             <option value="">All Modes</option>
             <option value="motorcycle">Motorcycle</option>
             <option value="bicycle">Bicycle</option>
-            <option value="car">Car</option>
           </NativeSelect>
         </div>
 

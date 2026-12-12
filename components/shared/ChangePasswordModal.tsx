@@ -101,10 +101,7 @@ export default function ChangePasswordModal({
 
   return (
     <Dialog open={open} onOpenChange={isForced ? undefined : onOpenChange}>
-      <DialogContent
-        className="sm:max-w-md max-h-[90vh] flex flex-col"
-        style={{ backgroundColor: "#e8f7e8" }}
-      >
+      <DialogContent className="sm:max-w-md max-h-[90vh] flex flex-col bg-secondary/20">
         {/* Close button */}
         {!isForced && (
           <button
@@ -238,8 +235,7 @@ export default function ChangePasswordModal({
           {!isForced && (
             <Button
               onClick={() => onOpenChange(false)}
-              className="flex-1 py-6"
-              style={{ backgroundColor: "#ffca3a", color: "#1a3f1c" }}
+              className="flex-1 py-6 bg-brand-yellow text-primary"
             >
               Discard
             </Button>

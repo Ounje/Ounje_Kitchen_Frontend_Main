@@ -89,11 +89,13 @@ export const operationsService = {
   // ==================== ORDERS ====================
   async getOrders(
     params?: PaginationParams & {
-      name?: string;
-      vendor?: string;
+      search?: string; // order number
+      customerName?: string;
+      vendorName?: string;
       zone?: string;
-      orderId?: string;
       status?: string;
+      paymentStatus?: string;
+      failedPayment?: string;
       startDate?: string;
       endDate?: string;
     }

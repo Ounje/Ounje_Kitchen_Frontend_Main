@@ -26,6 +26,8 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import { useRouter } from "next/navigation";
+import { StatusPill } from "@/components/shared/StatusPill";
+import { orderStatusMeta } from "@/lib/order-status";
 
 // ── Types matching dashboardController response exactly ───────────────────────
 interface DashboardOverview {
@@ -54,28 +56,17 @@ interface DashboardData {
 }
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
-function safeStr(val: any): string {
-  if (!val) return "—";
-  if (typeof val === "string") return val;
-  if (typeof val === "object") return val.address ?? val.name ?? val.label ?? "—";
-  return String(val);
-}
-
 function resolveCustomerName(order: any): string {
   return order.customer?.user?.name ?? order.customer?.name ?? "Unknown customer";
 }
 
 function resolveVendorName(order: any): string {
-  return order.vendor?.storeName ?? order.vendor?.name ?? "Unknown vendor";
-}
-
-function statusBadge(status: string) {
-  const s = (status ?? "").toLowerCase();
-  if (["delivered", "completed"].includes(s)) return "bg-green-100 text-green-800";
-  if (["pending", "preparing", "in_transit", "assigned"].includes(s))
-    return "bg-yellow-100 text-yellow-800";
-  if (["cancelled", "declined"].includes(s)) return "bg-red-100 text-red-800";
-  return "bg-blue-100 text-blue-800";
+  return (
+    order.vendor?.storeDetails?.[0]?.storeName ??
+    order.vendor?.storeName ??
+    order.vendor?.name ??
+    "Unknown vendor"
+  );
 }
 
 function timeAgo(dateStr: string): string {
@@ -95,13 +86,11 @@ function StatCard({
   value,
   sub,
   icon: Icon,
-  bg,
 }: {
   title: string;
   value: number | string;
   sub: string;
   icon: any;
-  bg: string;
 }) {
   return (
     <Card className="border border-border rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 bg-surface relative overflow-hidden group">
@@ -140,7 +129,7 @@ function ActivityTable({ orders, onView }: { orders: any[]; onView: (id: string)
     <div className="overflow-x-auto">
       <table className="modern-table">
         <thead>
-          <tr className="border-b border-gray-100 bg-gray-50/80">
+          <tr>
             {["Order", "Customer", "Vendor", "Status", "Time", ""].map((h, i) => (
               <th key={i} className="text-left font-black">
                 {h}
@@ -166,11 +155,9 @@ function ActivityTable({ orders, onView }: { orders: any[]; onView: (id: string)
                 {resolveVendorName(order)}
               </td>
               <td>
-                <span
-                  className={`text-[10px] uppercase px-2 py-0.5 rounded-full font-black tracking-wider ${statusBadge(order.status)}`}
-                >
-                  {order.status ?? "pending"}
-                </span>
+                <StatusPill tone={orderStatusMeta(order.status).tone}>
+                  {orderStatusMeta(order.status).label}
+                </StatusPill>
               </td>
               <td className="text-gray-400 text-xs whitespace-nowrap">
                 {timeAgo(order.createdAt)}
@@ -286,28 +273,24 @@ export default function OperationsDashboardPage() {
       value: overview.orders ?? 0,
       sub: `${overview.activeOrders ?? 0} active · ${overview.deliveredOrders ?? 0} delivered`,
       icon: ShoppingCart,
-      bg: "#98ef9b",
     },
     {
       title: "Total Vendors",
       value: overview.vendors ?? 0,
       sub: `${alerts.suspendedVendors ?? 0} suspended`,
       icon: Store,
-      bg: "#98ef9b",
     },
     {
       title: "Total Riders",
       value: overview.riders ?? 0,
       sub: `${alerts.suspendedRiders ?? 0} suspended`,
       icon: Bike,
-      bg: "#98ef9b",
     },
     {
       title: "Total Customers",
       value: overview.customers ?? 0,
       sub: `${alerts.suspendedCustomers ?? 0} suspended`,
       icon: Users,
-      bg: "#98ef9b",
     },
   ];
 
@@ -368,8 +351,8 @@ export default function OperationsDashboardPage() {
                 <AreaChart data={orderTrends} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <defs>
                     <linearGradient id="colorSuc" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#1a3f1c" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#1a3f1c" stopOpacity={0} />
+                      <stop offset="5%" stopColor="var(--primary)" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="var(--primary)" stopOpacity={0} />
                     </linearGradient>
                     <linearGradient id="colorCan" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="5%" stopColor="#f87171" stopOpacity={0.3} />
@@ -384,7 +367,7 @@ export default function OperationsDashboardPage() {
                     tick={{ fontSize: 10, fontWeight: 600 }}
                     dy={10}
                     tickFormatter={(val) =>
-                      new Date(val).toLocaleDateString("en-US", { weekday: "short" })
+                      new Date(`${val}T12:00:00`).toLocaleDateString("en-US", { weekday: "short" })
                     }
                   />
                   <YAxis
@@ -399,11 +382,18 @@ export default function OperationsDashboardPage() {
                       boxShadow: "0 10px 15px -3px rgba(0,0,0,0.1)",
                     }}
                     labelStyle={{ fontWeight: "bold", fontSize: "12px", marginBottom: "4px" }}
+                    labelFormatter={(val) =>
+                      new Date(`${val}T12:00:00`).toLocaleDateString("en-NG", {
+                        weekday: "short",
+                        day: "numeric",
+                        month: "short",
+                      })
+                    }
                   />
                   <Area
                     type="monotone"
                     dataKey="successful"
-                    stroke="#1a3f1c"
+                    stroke="var(--primary)"
                     strokeWidth={3}
                     fillOpacity={1}
                     fill="url(#colorSuc)"
@@ -496,14 +486,15 @@ export default function OperationsDashboardPage() {
                   label: "Open Queries",
                   count: alerts.openQueries ?? 0,
                   bar: "bg-blue-500",
-                  path: "/operations/orders",
+                  path: null,
                 },
               ].map((item, i) => (
                 <button
                   key={i}
                   type="button"
-                  onClick={() => router.push(item.path)}
-                  className="w-full flex items-center justify-between px-5 py-3.5 border-b border-gray-50 hover:bg-gray-50 transition-colors text-left last:border-0 group"
+                  disabled={!item.path}
+                  onClick={() => item.path && router.push(item.path)}
+                  className="w-full flex items-center justify-between px-5 py-3.5 border-b border-gray-50 enabled:hover:bg-gray-50 transition-colors text-left last:border-0 group disabled:cursor-default"
                 >
                   <div className="flex items-center gap-3">
                     <div className={`w-1 h-7 rounded-full ${item.bar}`} />

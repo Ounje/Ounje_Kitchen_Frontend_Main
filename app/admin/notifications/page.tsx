@@ -1,5 +1,6 @@
 "use client";
 
+import { NativeSelect } from "@/components/ui/native-select";
 import { useState, useEffect, useRef } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { notificationService } from "@/lib/api/services/notification.service";
@@ -30,6 +31,7 @@ import {
 } from "lucide-react";
 import { NotificationDetailModal } from "@/components/ui/notification-detail-modal";
 import Pagination from "@/components/Pagination";
+import { useConfirm } from "@/components/shared/ConfirmDialog";
 
 const AUDIENCE_COLORS: Record<string, string> = {
   All: "bg-gray-100 text-gray-700",
@@ -54,6 +56,7 @@ type Recipient = { _id: string; type: string; name: string; email: string; phone
 
 export default function AdminNotificationsPage() {
   const queryClient = useQueryClient();
+  const confirm = useConfirm();
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<any | null>(null);
   const [page, setPage] = useState(1);
@@ -205,7 +208,7 @@ export default function AdminNotificationsPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#1A3F1C]">System Broadcasts</h1>
+          <h1 className="text-2xl font-bold text-primary">System Broadcasts</h1>
           <p className="text-sm text-gray-500 mt-0.5">
             Send targeted notifications to any portal or audience
           </p>
@@ -218,15 +221,15 @@ export default function AdminNotificationsPage() {
           }}
         >
           <DialogTrigger asChild>
-            <Button className="bg-[#1A3F1C] hover:bg-[#1A3F1C]/90 gap-2 shadow-sm cursor-pointer">
+            <Button className="bg-primary hover:bg-primary/90 gap-2 shadow-sm cursor-pointer">
               <Plus className="w-4 h-4" /> New Broadcast
             </Button>
           </DialogTrigger>
           <DialogContent className="sm:max-w-[520px] bg-white rounded-xl shadow-2xl flex flex-col max-h-[90vh]">
             <DialogHeader className="shrink-0">
               <div className="flex items-center gap-2">
-                <Bell className="w-5 h-5 text-[#1A3F1C]" />
-                <DialogTitle className="text-[#1A3F1C]">Send Broadcast Notification</DialogTitle>
+                <Bell className="w-5 h-5 text-primary" />
+                <DialogTitle className="text-primary">Send Broadcast Notification</DialogTitle>
               </div>
             </DialogHeader>
             <form
@@ -246,7 +249,7 @@ export default function AdminNotificationsPage() {
                       setSelectedRecipient(null);
                       setSearchQuery("");
                     }}
-                    className={`flex-1 py-2 text-sm font-medium transition ${!isIndividual ? "bg-[#1A3F1C] text-white" : "bg-gray-50 text-gray-600 hover:bg-gray-100"}`}
+                    className={`flex-1 py-2 text-sm font-medium transition ${!isIndividual ? "bg-primary text-white" : "bg-gray-50 text-gray-600 hover:bg-gray-100"}`}
                   >
                     <Users className="w-3.5 h-3.5 inline mr-1.5" />
                     Group
@@ -254,7 +257,7 @@ export default function AdminNotificationsPage() {
                   <button
                     type="button"
                     onClick={() => setIsIndividual(true)}
-                    className={`flex-1 py-2 text-sm font-medium transition ${isIndividual ? "bg-[#1A3F1C] text-white" : "bg-gray-50 text-gray-600 hover:bg-gray-100"}`}
+                    className={`flex-1 py-2 text-sm font-medium transition ${isIndividual ? "bg-primary text-white" : "bg-gray-50 text-gray-600 hover:bg-gray-100"}`}
                   >
                     <User className="w-3.5 h-3.5 inline mr-1.5" />
                     Individual
@@ -271,12 +274,12 @@ export default function AdminNotificationsPage() {
                   >
                     Audience
                   </Label>
-                  <select
+                  <NativeSelect
                     id="audience"
                     name="audience"
                     required
                     aria-label="Select audience"
-                    className="h-10 w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#1A3F1C]/30 focus:border-[#1A3F1C] transition"
+                    className="w-full"
                   >
                     <option value="All">📢 All</option>
                     <option value="Customers">👤 Customers</option>
@@ -285,7 +288,7 @@ export default function AdminNotificationsPage() {
                     <option value="Operations">⚙️ Operations</option>
                     <option value="IT">💻 IT</option>
                     <option value="Finance">💰 Finance</option>
-                  </select>
+                  </NativeSelect>
                 </div>
               )}
 
@@ -306,7 +309,7 @@ export default function AdminNotificationsPage() {
                           setSearchQuery("");
                           setSearchResults([]);
                         }}
-                        className={`flex-1 py-1.5 text-xs font-semibold rounded-lg border transition ${recipientType === t ? "bg-[#1A3F1C] text-white border-[#1A3F1C]" : "bg-gray-50 text-gray-600 border-gray-200 hover:bg-gray-100"}`}
+                        className={`flex-1 py-1.5 text-xs font-semibold rounded-lg border transition ${recipientType === t ? "bg-primary text-white border-primary" : "bg-gray-50 text-gray-600 border-gray-200 hover:bg-gray-100"}`}
                       >
                         {t}
                       </button>
@@ -343,7 +346,7 @@ export default function AdminNotificationsPage() {
                           value={searchQuery}
                           onChange={(e) => setSearchQuery(e.target.value)}
                           placeholder={`Search ${recipientType.toLowerCase()} by name, email or phone...`}
-                          className="pl-9 bg-gray-50 border-gray-200 focus:border-[#1A3F1C]"
+                          className="pl-9 bg-gray-50 border-gray-200 focus:border-primary"
                         />
                       </div>
                       {showDropdown && (
@@ -393,7 +396,7 @@ export default function AdminNotificationsPage() {
                   name="title"
                   required
                   placeholder="Notification title..."
-                  className="bg-gray-50 border-gray-200 focus:border-[#1A3F1C]"
+                  className="bg-gray-50 border-gray-200 focus:border-primary"
                 />
               </div>
 
@@ -410,7 +413,7 @@ export default function AdminNotificationsPage() {
                   name="message"
                   required
                   placeholder="Write your broadcast message..."
-                  className="min-h-[90px] bg-gray-50 border-gray-200 focus:border-[#1A3F1C] resize-none"
+                  className="min-h-[90px] bg-gray-50 border-gray-200 focus:border-primary resize-none"
                 />
               </div>
 
@@ -431,7 +434,7 @@ export default function AdminNotificationsPage() {
                   ].map((ch) => (
                     <label
                       key={ch.key}
-                      className={`flex items-center gap-2 flex-1 justify-center py-2 rounded-lg border cursor-pointer text-xs font-semibold transition select-none ${channels.includes(ch.key) ? "bg-[#1A3F1C] text-white border-[#1A3F1C]" : "bg-gray-50 text-gray-600 border-gray-200 hover:bg-gray-100"}`}
+                      className={`flex items-center gap-2 flex-1 justify-center py-2 rounded-lg border cursor-pointer text-xs font-semibold transition select-none ${channels.includes(ch.key) ? "bg-primary text-white border-primary" : "bg-gray-50 text-gray-600 border-gray-200 hover:bg-gray-100"}`}
                     >
                       <input
                         type="checkbox"
@@ -455,7 +458,7 @@ export default function AdminNotificationsPage() {
                   <button
                     type="button"
                     onClick={() => setScheduledAt("")}
-                    className={`flex-1 py-2 text-sm font-medium transition ${!scheduledAt ? "bg-[#1A3F1C] text-white" : "bg-gray-50 text-gray-600 hover:bg-gray-100"}`}
+                    className={`flex-1 py-2 text-sm font-medium transition ${!scheduledAt ? "bg-primary text-white" : "bg-gray-50 text-gray-600 hover:bg-gray-100"}`}
                   >
                     <Zap className="w-3.5 h-3.5 inline mr-1.5" />
                     Send Now
@@ -463,7 +466,7 @@ export default function AdminNotificationsPage() {
                   <button
                     type="button"
                     onClick={() => setScheduledAt(getDefaultScheduleTime())}
-                    className={`flex-1 py-2 text-sm font-medium transition ${scheduledAt ? "bg-[#1A3F1C] text-white" : "bg-gray-50 text-gray-600 hover:bg-gray-100"}`}
+                    className={`flex-1 py-2 text-sm font-medium transition ${scheduledAt ? "bg-primary text-white" : "bg-gray-50 text-gray-600 hover:bg-gray-100"}`}
                   >
                     <Clock className="w-3.5 h-3.5 inline mr-1.5" />
                     Schedule
@@ -481,7 +484,7 @@ export default function AdminNotificationsPage() {
                       value={scheduledAt}
                       min={toLocalDateTimeString(new Date())}
                       onChange={(e) => setScheduledAt(e.target.value)}
-                      className="h-10 w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#1A3F1C]/30 focus:border-[#1A3F1C] transition"
+                      className="h-10 w-full rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition"
                     />
                   </>
                 )}
@@ -490,7 +493,7 @@ export default function AdminNotificationsPage() {
               <Button
                 type="submit"
                 disabled={createMutation.isPending}
-                className="w-full bg-[#1A3F1C] hover:bg-[#1A3F1C]/90 gap-2"
+                className="w-full bg-primary hover:bg-primary/90 gap-2"
               >
                 {scheduledAt ? <Clock className="w-4 h-4" /> : <Bell className="w-4 h-4" />}
                 {createMutation.isPending
@@ -522,27 +525,15 @@ export default function AdminNotificationsPage() {
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+            <table className="modern-table">
               <thead>
-                <tr className="bg-gray-50 border-b border-gray-100">
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                    Date
-                  </th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                    Title
-                  </th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                    Message
-                  </th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                    Audience
-                  </th>
-                  <th className="text-left px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                    Channels
-                  </th>
-                  <th className="text-right px-4 py-3 text-xs font-semibold text-gray-500 uppercase tracking-wide">
-                    Actions
-                  </th>
+                <tr>
+                  <th className="text-left">Date</th>
+                  <th className="text-left">Title</th>
+                  <th className="text-left">Message</th>
+                  <th className="text-left">Audience</th>
+                  <th className="text-left">Channels</th>
+                  <th className="text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-50">
@@ -554,7 +545,7 @@ export default function AdminNotificationsPage() {
                       className="hover:bg-gray-50/80 transition-colors cursor-pointer"
                       onClick={() => setSelected(notif)}
                     >
-                      <td className="px-4 py-3.5 whitespace-nowrap text-xs">
+                      <td className="whitespace-nowrap text-xs">
                         {notif.status === "scheduled" ? (
                           <div className="space-y-0.5">
                             <div className="flex items-center gap-1 text-amber-600 font-semibold">
@@ -575,11 +566,11 @@ export default function AdminNotificationsPage() {
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3.5 font-semibold text-gray-800">{notif.title}</td>
-                      <td className="px-4 py-3.5 text-gray-500 max-w-[180px]">
+                      <td className="font-semibold text-gray-800">{notif.title}</td>
+                      <td className="text-gray-500 max-w-[180px]">
                         <p className="truncate">{notif.message}</p>
                       </td>
-                      <td className="px-4 py-3.5">
+                      <td>
                         <span
                           className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold ${AUDIENCE_COLORS[notif.audience] || "bg-gray-100 text-gray-700"}`}
                         >
@@ -593,7 +584,7 @@ export default function AdminNotificationsPage() {
                             : notif.audience}
                         </span>
                       </td>
-                      <td className="px-4 py-3.5">
+                      <td>
                         <div className="flex items-center gap-1">
                           {notifChannels.map((ch) => (
                             <span
@@ -606,16 +597,22 @@ export default function AdminNotificationsPage() {
                           ))}
                         </div>
                       </td>
-                      <td className="px-4 py-3.5 text-right" onClick={(e) => e.stopPropagation()}>
+                      <td className="text-right" onClick={(e) => e.stopPropagation()}>
                         <Button
                           variant="ghost"
                           size="sm"
                           className="h-8 w-8 p-0 text-red-400 hover:text-red-600 hover:bg-red-50"
-                          onClick={() => {
-                            if (confirm("Delete this broadcast?")) {
-                              deleteMutation.mutate(notif.id || notif._id);
-                            }
+                          onClick={async () => {
+                            const ok = await confirm({
+                              title: "Delete this broadcast?",
+                              description:
+                                "It will be removed for everyone. This cannot be undone.",
+                              confirmText: "Delete",
+                              destructive: true,
+                            });
+                            if (ok) deleteMutation.mutate(notif.id || notif._id);
                           }}
+                          aria-label="Delete broadcast"
                           disabled={deleteMutation.isPending}
                         >
                           <Trash2 className="w-4 h-4" />

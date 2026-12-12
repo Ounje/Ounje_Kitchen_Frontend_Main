@@ -220,8 +220,8 @@ export default function OperationsOrdersPage() {
             params.paymentStatus = activeFilters.paymentStatus;
         }
         if (activeFilters.orderId) params.search = activeFilters.orderId;
-        if (activeFilters.name) params.search = activeFilters.name;
-        if (activeFilters.vendor) params.search = activeFilters.vendor;
+        if (activeFilters.name) params.customerName = activeFilters.name;
+        if (activeFilters.vendor) params.vendorName = activeFilters.vendor;
         if (activeFilters.zone) params.zone = activeFilters.zone;
 
         const res: any = await operationsService.getOrders(params);
@@ -261,8 +261,8 @@ export default function OperationsOrdersPage() {
         if (filters.paymentStatus !== "all") params.paymentStatus = filters.paymentStatus;
       }
       if (filters.orderId) params.search = filters.orderId;
-      if (filters.name) params.search = filters.name;
-      if (filters.vendor) params.search = filters.vendor;
+      if (filters.name) params.customerName = filters.name;
+      if (filters.vendor) params.vendorName = filters.vendor;
       if (filters.zone) params.zone = filters.zone;
 
       const res: any = await operationsService.getOrders(params);
@@ -277,7 +277,7 @@ export default function OperationsOrdersPage() {
         Status: orderStatusMeta(o.status).label,
         "Sub-Status": orderSubStatusLabel(o.subStatus),
         Payment: o.paymentStatus ?? "unpaid",
-        "Total (NGN)": o.totalFee ?? o.total ?? o.totalPrice ?? 0,
+        "Total (NGN)": o.totalPrice ?? o.grandTotal ?? 0,
         Date: o.createdAt ? new Date(o.createdAt).toLocaleString("en-NG") : "",
       }));
 
