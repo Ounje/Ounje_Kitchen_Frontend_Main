@@ -22,12 +22,14 @@ import {
   MapPin,
   Bell,
   Gift,
+  PieChart,
 } from "lucide-react";
 
 const navigation = [
   { name: "Home", href: "/operations", icon: Home },
   { name: "Orders", href: "/operations/orders", icon: ShoppingCart },
   { name: "Users", href: "/operations/users", icon: Users },
+  { name: "Customer Insights", href: "/operations/customer-insights", icon: PieChart },
   { name: "Account Setup", href: "/operations/account-setup", icon: UserPlus },
   { name: "Review & Rating", href: "/operations/reviews", icon: Star },
   { name: "Promo Codes", href: "/operations/promos", icon: Tag },
