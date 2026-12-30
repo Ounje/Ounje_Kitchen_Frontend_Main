@@ -1,5 +1,5 @@
 import { apiClient } from "@/lib/client";
-import { ENDPOINTS } from "@/lib/config";
+import { API_CONFIG, ENDPOINTS } from "@/lib/config";
 import type { LoginCredentials, LoginResponse, User, ChangePasswordData } from "@/types";
 
 // ─── cookie helpers (private to this module) ─────────────────────────────────
@@ -59,7 +59,7 @@ class AuthService {
     return apiClient.post<LoginResponse>(
       ENDPOINTS.AUTH.LOGIN,
       { email: credentials.email, password: credentials.password },
-      { requiresAuth: false }
+      { requiresAuth: false, timeoutMs: API_CONFIG.TIMEOUT }
     );
   }
 
@@ -69,7 +69,9 @@ class AuthService {
    * We unwrap .data here so callers just get the User object.
    */
   async getMe(): Promise<User> {
-    const res = await apiClient.get<{ success: boolean; data: User }>(ENDPOINTS.AUTH.ME);
+    const res = await apiClient.get<{ success: boolean; data: User }>(ENDPOINTS.AUTH.ME, {
+      timeoutMs: API_CONFIG.TIMEOUT,
+    });
     return res.data;
   }
 

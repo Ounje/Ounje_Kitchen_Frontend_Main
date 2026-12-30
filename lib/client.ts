@@ -8,6 +8,17 @@ export class PasswordChangeRequiredError extends Error {
   }
 }
 
+/**
+ * The server could not be reached or could not answer (network failure, timeout,
+ * 429 or 5xx). It says nothing about whether the user's session is valid.
+ */
+export class ServerUnavailableError extends Error {
+  constructor(message: string = "Network error: unable to reach the server") {
+    super(message);
+    this.name = "ServerUnavailableError";
+  }
+}
+
 // Lazy import so there is no circular dependency at module-load time.
 // authService is the single owner of the token; client.ts just asks for it.
 let _authService: typeof import("@/lib/api/services/auth.service").authService;
@@ -22,6 +33,7 @@ async function getAuthService() {
 interface RequestOptions extends RequestInit {
   requiresAuth?: boolean;
   params?: Record<string, any>; // Query parameters
+  timeoutMs?: number; // Give up after this long; no limit when omitted
 }
 
 class APIClient {
@@ -87,6 +99,10 @@ class APIClient {
         throw new PasswordChangeRequiredError(message);
       }
 
+      if (response.status === 429 || response.status >= 500) {
+        throw new ServerUnavailableError(message);
+      }
+
       throw new Error(message);
     }
 
@@ -96,7 +112,7 @@ class APIClient {
   }
 
   async request<T>(endpoint: string, options: RequestOptions = {}): Promise<T> {
-    const { requiresAuth = true, headers: extra, params, body, ...rest } = options;
+    const { requiresAuth = true, headers: extra, params, body, timeoutMs, ...rest } = options;
 
     const headers: Record<string, string> = {
       ...((extra as Record<string, string>) || {}),
@@ -119,13 +135,31 @@ class APIClient {
 
     console.log("[API Client] Request:", { url, method: rest.method || "GET", params });
 
-    const response = await fetch(url, {
-      ...rest,
-      body, // ✅ Pass body as-is (could be FormData or string)
-      headers,
-    });
+    if (!timeoutMs) {
+      const response = await fetch(url, {
+        ...rest,
+        body, // ✅ Pass body as-is (could be FormData or string)
+        headers,
+      });
+      return this.handleResponse<T>(response, options);
+    }
 
-    return this.handleResponse<T>(response, options);
+    // Some networks drop traffic silently, which would leave fetch pending for
+    // minutes. The timer also covers reading the response body.
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const response = await fetch(url, { ...rest, body, headers, signal: controller.signal });
+      return await this.handleResponse<T>(response, options);
+    } catch (err) {
+      // fetch reports network failures as TypeError
+      if (controller.signal.aborted || err instanceof TypeError) {
+        throw new ServerUnavailableError();
+      }
+      throw err;
+    } finally {
+      clearTimeout(timer);
+    }
   }
 
   // ── convenience ─────────────────────────────────────────────────────────────
