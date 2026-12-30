@@ -2,6 +2,8 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { authService } from "@/lib/api/services/auth.service";
+import { ServerUnavailableError } from "@/lib/client";
+import { ConnectionErrorScreen } from "@/components/shared/ConnectionErrorScreen";
 import { usePushNotifications } from "@/hooks/usePushNotifications";
 import type { User, LoginCredentials, LoginResponse } from "@/types";
 
@@ -34,6 +36,7 @@ export function getPortalRoute(user: User): string {
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [unreachable, setUnreachable] = useState(false);
 
   usePushNotifications(!!user);
 
@@ -49,7 +52,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     authService
       .getMe()
       .then((userData) => setUser(userData))
-      .catch(() => authService.clearToken())
+      .catch((error) => {
+        // A bad connection is not a bad session: keep the token and offer a retry.
+        if (error instanceof ServerUnavailableError) setUnreachable(true);
+        else authService.clearToken();
+      })
       .finally(() => setLoading(false));
   }, []);
 
@@ -100,6 +107,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(userData);
     } catch (error) {
       console.error("Failed to refresh user:", error);
+      if (error instanceof ServerUnavailableError) return;
       authService.clearToken();
       setUser(null);
     }
@@ -109,7 +117,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     <AuthContext.Provider
       value={{ user, loading, login, logout, refreshUser, isAuthenticated: !!user }}
     >
-      {children}
+      {unreachable ? <ConnectionErrorScreen /> : children}
     </AuthContext.Provider>
   );
 }
